@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/react-starter-kit",
+    "name": "infinity-innovations/app",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Infinity Innovations pioneers sustainable health solutions in Africa with a focus on menstrual hygiene and pain relief.",
     "keywords": [
         "laravel",
         "framework"
