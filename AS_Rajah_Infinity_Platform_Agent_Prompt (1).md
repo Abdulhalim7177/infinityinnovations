@@ -115,6 +115,17 @@ This is **not** a simple shop. It is a full brand + commerce ecosystem:
 | Font | Inter / System Sans |
 | Icons | Lucide React |
 
+## PRODUCT ASSETS
+
+### No Pain Pal
+- **Logo:** `/images/no-pain-pal/logo.png`
+- **Hero:** `/images/no-pain-pal/hero.png`
+- **Gallery:** `/images/no-pain-pal/product-1.jpeg`, `/images/no-pain-pal/product-2.jpeg`
+
+### Infinity Reusable Pad
+- **Hero:** `/images/infinity-pads/hero.jpeg`
+- **Gallery:** `/images/infinity-pads/product-1.jpeg`, `/images/infinity-pads/product-2.jpeg`, `/images/infinity-pads/product-3.jpeg`
+
 ---
 
 ## PROJECT STATUS (AS OF MAY 2026)

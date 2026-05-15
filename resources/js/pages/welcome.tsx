@@ -1,4 +1,4 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, usePage, router } from '@inertiajs/react';
 import { dashboard, login, register } from '@/routes';
 import { 
     ArrowRight, 
@@ -7,12 +7,12 @@ import {
     Zap, 
     Globe, 
     Heart, 
-    Menu, 
-    X,
     Droplets,
-    Activity
+    Activity,
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import MarketingNavbar from '@/components/marketing-navbar';
 import AppLogoIcon from '@/components/app-logo-icon';
 
 export default function Welcome({
@@ -21,7 +21,6 @@ export default function Welcome({
     canRegister?: boolean;
 }) {
     const { auth } = usePage().props;
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
@@ -31,110 +30,71 @@ export default function Welcome({
     }, []);
 
     const navLinks = [
-        { name: 'Products', href: '#products' },
         { name: 'Impact', href: '#impact' },
         { name: 'Mission', href: '#mission' },
     ];
 
+    const products = [
+        { name: 'No Pain Pal', href: '/nopainpal', icon: Activity, color: 'text-brand-terracotta' },
+        { name: 'Infinity Pads', href: '/infinitypads', icon: Droplets, color: 'text-brand-moss' },
+    ];
+
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.2
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: { opacity: 0, y: 20 },
+        visible: { opacity: 1, y: 0 }
+    };
+
     return (
-        <div className="min-h-screen bg-[#FDFDFC] text-[#1b1b18] selection:bg-brand-moss selection:text-white dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
+        <div className="min-h-screen bg-white text-[#1b1b18] selection:bg-brand-moss selection:text-white dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
             <Head title="Sustainable Health Solutions" />
 
-            {/* Navigation */}
-            <nav className={`fixed top-0 z-50 w-full transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm dark:bg-black/80' : 'bg-transparent'}`}>
-                <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-                    <div className="flex items-center gap-2">
-                        <AppLogoIcon className="h-8 w-8 text-brand-moss dark:text-brand-mint" />
-                        <span className="text-xl font-bold tracking-tight">Infinity Innovations</span>
-                    </div>
-
-                    {/* Desktop Nav */}
-                    <div className="hidden items-center gap-8 lg:flex">
-                        {navLinks.map((link) => (
-                            <a 
-                                key={link.name} 
-                                href={link.href} 
-                                className="text-sm font-medium opacity-70 transition-opacity hover:opacity-100"
-                            >
-                                {link.name}
-                            </a>
-                        ))}
-                        <div className="h-4 w-px bg-neutral-200 dark:bg-neutral-800" />
-                        {auth.user ? (
-                            <Link
-                                href={dashboard()}
-                                className="rounded-full bg-brand-moss px-5 py-2 text-sm font-medium text-white transition-transform hover:scale-105 active:scale-95 dark:bg-brand-mint dark:text-black"
-                            >
-                                Dashboard
-                            </Link>
-                        ) : (
-                            <div className="flex items-center gap-4">
-                                <Link href={login()} className="text-sm font-medium opacity-70 hover:opacity-100">
-                                    Log in
-                                </Link>
-                                {canRegister && (
-                                    <Link
-                                        href={register()}
-                                        className="rounded-full bg-brand-moss px-5 py-2 text-sm font-medium text-white transition-transform hover:scale-105 active:scale-95 dark:bg-brand-mint dark:text-black"
-                                    >
-                                        Get Started
-                                    </Link>
-                                )}
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Mobile Menu Toggle */}
-                    <button className="lg:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                        {isMenuOpen ? <X /> : <Menu />}
-                    </button>
-                </div>
-
-                {/* Mobile Nav */}
-                {isMenuOpen && (
-                    <div className="absolute top-full left-0 w-full bg-white p-6 shadow-xl animate-in slide-in-from-top-4 lg:hidden dark:bg-[#161615]">
-                        <div className="flex flex-col gap-4">
-                            {navLinks.map((link) => (
-                                <a 
-                                    key={link.name} 
-                                    href={link.href} 
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="text-lg font-medium"
-                                >
-                                    {link.name}
-                                </a>
-                            ))}
-                            <hr className="border-neutral-100 dark:border-neutral-800" />
-                            {auth.user ? (
-                                <Link href={dashboard()} className="font-medium text-brand-moss dark:text-brand-mint">Dashboard</Link>
-                            ) : (
-                                <>
-                                    <Link href={login()} className="font-medium">Log in</Link>
-                                    {canRegister && <Link href={register()} className="font-medium text-brand-moss dark:text-brand-mint">Register</Link>}
-                                </>
-                            )}
-                        </div>
-                    </div>
-                )}
-            </nav>
+            <MarketingNavbar />
 
             {/* Hero Section */}
             <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
                 <div className="absolute top-0 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-brand-moss/5 blur-[120px] dark:bg-brand-mint/5" />
                 
-                <div className="mx-auto max-w-7xl px-6 text-center">
-                    <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-moss/10 px-4 py-1.5 text-sm font-medium text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint">
+                <motion.div 
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    variants={containerVariants}
+                    className="mx-auto max-w-7xl px-6 text-center"
+                >
+                    <motion.div 
+                        variants={itemVariants}
+                        className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-moss/10 px-4 py-1.5 text-sm font-medium text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint"
+                    >
                         <Leaf className="h-4 w-4" />
                         Eco-Friendly Health Innovation
-                    </div>
-                    <h1 className="mb-6 text-5xl font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
+                    </motion.div>
+                    <motion.h1 
+                        variants={itemVariants}
+                        className="mb-6 text-5xl font-extrabold tracking-tight sm:text-7xl lg:text-8xl"
+                    >
                         Sustainable Health, <br />
                         <span className="text-brand-moss dark:text-brand-mint">Redefined for Africa.</span>
-                    </h1>
-                    <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed opacity-70 sm:text-xl">
+                    </motion.h1>
+                    <motion.p 
+                        variants={itemVariants}
+                        className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed opacity-70 sm:text-xl"
+                    >
                         Pioneering eco-friendly menstrual hygiene and pain relief solutions with a focus on community empowerment and environmental sustainability.
-                    </p>
-                    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                    </motion.p>
+                    <motion.div 
+                        variants={itemVariants}
+                        className="flex flex-col items-center justify-center gap-4 sm:flex-row"
+                    >
                         <a 
                             href="#products" 
                             className="group flex items-center gap-2 rounded-full bg-brand-moss px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-brand-moss/20 transition-all hover:scale-105 hover:shadow-xl active:scale-95 dark:bg-brand-mint dark:text-black"
@@ -148,71 +108,122 @@ export default function Welcome({
                         >
                             Our Mission
                         </a>
-                    </div>
-                </div>
+                    </motion.div>
+                </motion.div>
             </section>
 
             {/* Products Bento Grid */}
             <section id="products" className="py-24 lg:py-32">
                 <div className="mx-auto max-w-7xl px-6">
-                    <div className="mb-16 text-center">
+                    <motion.div 
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="mb-16 text-center"
+                    >
                         <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Flagship Innovations</h2>
                         <p className="mx-auto max-w-xl opacity-60">Technologically advanced, environmentally conscious health solutions for a better tomorrow.</p>
-                    </div>
+                    </motion.div>
 
-                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                        {/* Reusable Pad */}
-                        <div className="group relative overflow-hidden rounded-3xl bg-white p-8 shadow-sm transition-all hover:shadow-xl lg:col-span-2 dark:bg-[#161615]">
-                            <div className="relative z-10 flex h-full flex-col justify-between">
-                                <div>
-                                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-moss/10 text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint">
-                                        <Droplets className="h-6 w-6" />
-                                    </div>
-                                    <h3 className="mb-4 text-2xl font-bold">Infinity Reusable Pad</h3>
-                                    <p className="mb-6 max-w-md opacity-70">
-                                        Crafted from banana fibers, plastic waste, and fabric scraps. A cost-effective, high-performance solution that addresses menstrual poverty while cleaning the environment.
-                                    </p>
-                                    <ul className="grid gap-3 text-sm font-medium sm:grid-cols-2">
-                                        <li className="flex items-center gap-2">
-                                            <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
-                                            100% Biodegradable Core
-                                        </li>
-                                        <li className="flex items-center gap-2">
-                                            <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
-                                            Plastic-Neutral Production
-                                        </li>
-                                        <li className="flex items-center gap-2">
-                                            <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
-                                            High Absorbency Fiber
-                                        </li>
-                                        <li className="flex items-center gap-2">
-                                            <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
-                                            Reusable for 2+ Years
-                                        </li>
-                                    </ul>
+                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+                        {/* Infinity Reusable Pad */}
+                        <motion.div 
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            onClick={() => router.visit('/infinitypads')}
+                            className="group relative overflow-hidden rounded-3xl bg-white shadow-sm transition-all hover:shadow-xl dark:bg-[#161615] cursor-pointer"
+                        >
+                            <div className="aspect-video w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                                <img 
+                                    src="/images/infinity-pads/hero.jpeg" 
+                                    alt="Infinity Reusable Pad" 
+                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                />
+                            </div>
+                            <div className="p-8">
+                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-moss/10 text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint">
+                                    <Droplets className="h-6 w-6" />
+                                </div>
+                                <h3 className="mb-4 text-2xl font-bold">Infinity Reusable Pad</h3>
+                                <p className="mb-6 opacity-70">
+                                    Crafted from banana fibers, plastic waste, and fabric scraps. A cost-effective, high-performance solution that addresses menstrual poverty while cleaning the environment.
+                                </p>
+                                <ul className="mb-8 grid gap-3 text-sm font-medium sm:grid-cols-2">
+                                    <li className="flex items-center gap-2">
+                                        <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
+                                        100% Biodegradable Core
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
+                                        Plastic-Neutral Production
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
+                                        High Absorbency Fiber
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
+                                        Reusable for 2+ Years
+                                    </li>
+                                </ul>
+                                <div className="flex gap-4">
+                                    <img src="/images/infinity-pads/product-1.jpeg" alt="Detail 1" className="h-16 w-16 rounded-lg object-cover" />
+                                    <img src="/images/infinity-pads/product-2.jpeg" alt="Detail 2" className="h-16 w-16 rounded-lg object-cover" />
+                                    <img src="/images/infinity-pads/product-3.jpeg" alt="Detail 3" className="h-16 w-16 rounded-lg object-cover" />
                                 </div>
                             </div>
-                            <div className="absolute top-0 right-0 -z-0 h-64 w-64 translate-x-1/4 -translate-y-1/4 rounded-full bg-brand-moss/5 blur-3xl transition-transform group-hover:scale-110" />
-                        </div>
+                        </motion.div>
 
                         {/* No Pain Pal */}
-                        <div className="group relative overflow-hidden rounded-3xl bg-brand-terracotta p-8 text-white shadow-sm transition-all hover:shadow-xl">
-                            <div className="relative z-10 flex h-full flex-col justify-between">
-                                <div>
-                                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20">
-                                        <Activity className="h-6 w-6" />
-                                    </div>
-                                    <h3 className="mb-4 text-2xl font-bold">No Pain Pal</h3>
-                                    <p className="opacity-90">
-                                        Innovative pain relief for injections. Designed to promote patient comfort and safety in medical procedures across underserved communities.
-                                    </p>
+                        <motion.div 
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.1 }}
+                            onClick={() => router.visit('/nopainpal')}
+                            className="group relative overflow-hidden rounded-3xl bg-white shadow-sm transition-all hover:shadow-xl dark:bg-[#161615] cursor-pointer"
+                        >
+                            <div className="aspect-video w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                                <img 
+                                    src="/images/no-pain-pal/hero.png" 
+                                    alt="No Pain Pal" 
+                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                />
+                            </div>
+                            <div className="p-8">
+                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-terracotta/10 text-brand-terracotta">
+                                    <Activity className="h-6 w-6" />
                                 </div>
-                                <div className="mt-8 flex items-center gap-2 text-sm font-bold uppercase tracking-widest">
-                                    Clinical Safety <Zap className="h-4 w-4" />
+                                <h3 className="mb-4 text-2xl font-bold">No Pain Pal</h3>
+                                <p className="mb-6 opacity-70">
+                                    Innovative pain relief for injections. Uses cold, vibration, and pressure to block pain signals. Ideal for children and needle-phobic adults.
+                                </p>
+                                <ul className="mb-8 grid gap-3 text-sm font-medium sm:grid-cols-2">
+                                    <li className="flex items-center gap-2">
+                                        <Zap className="h-4 w-4 text-brand-terracotta" />
+                                        Instant Pain Relief
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <Zap className="h-4 w-4 text-brand-terracotta" />
+                                        Drug-Free Technology
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <Zap className="h-4 w-4 text-brand-terracotta" />
+                                        Reusable & Safe
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <Zap className="h-4 w-4 text-brand-terracotta" />
+                                        Clinically Effective
+                                    </li>
+                                </ul>
+                                <div className="flex gap-4">
+                                    <img src="/images/no-pain-pal/product-1.jpeg" alt="Detail 1" className="h-16 w-16 rounded-lg object-cover" />
+                                    <img src="/images/no-pain-pal/product-2.jpeg" alt="Detail 2" className="h-16 w-16 rounded-lg object-cover" />
+                                    <img src="/images/no-pain-pal/logo.png" alt="Logo" className="h-16 w-16 rounded-lg object-contain bg-neutral-50" />
                                 </div>
                             </div>
-                            <div className="absolute bottom-0 left-0 -z-0 h-48 w-48 -translate-x-1/4 translate-y-1/4 rounded-full bg-white/10 blur-3xl transition-transform group-hover:scale-110" />
-                        </div>
+                        </motion.div>
                     </div>
                 </div>
             </section>
