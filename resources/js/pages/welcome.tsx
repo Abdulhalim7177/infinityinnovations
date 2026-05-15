@@ -35,8 +35,8 @@ export default function Welcome({
     ];
 
     const products = [
-        { name: 'No Pain Pal', href: '/nopainpal', icon: Activity, color: 'text-brand-terracotta' },
-        { name: 'Infinity Pads', href: '/infinitypads', icon: Droplets, color: 'text-brand-moss' },
+        { name: 'No Pain Pal', href: '/nopainpal', icon: Activity, color: 'text-brand-blue' },
+        { name: 'Infinity Pads', href: '/infinitypads', icon: Droplets, color: 'text-brand-pink' },
     ];
 
     const containerVariants = {
@@ -142,7 +142,7 @@ export default function Welcome({
                                 />
                             </div>
                             <div className="p-8">
-                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-moss/10 text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint">
+                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-pink/10 text-brand-pink">
                                     <Droplets className="h-6 w-6" />
                                 </div>
                                 <h3 className="mb-4 text-2xl font-bold">Infinity Reusable Pad</h3>
@@ -150,21 +150,21 @@ export default function Welcome({
                                     Crafted from banana fibers, plastic waste, and fabric scraps. A cost-effective, high-performance solution that addresses menstrual poverty while cleaning the environment.
                                 </p>
                                 <ul className="mb-8 grid gap-3 text-sm font-medium sm:grid-cols-2">
-                                    <li className="flex items-center gap-2">
-                                        <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
-                                        100% Biodegradable Core
+                                    <li className="flex items-center gap-2 text-brand-pink">
+                                        <ShieldCheck className="h-4 w-4" />
+                                        <span className="text-foreground">100% Biodegradable Core</span>
                                     </li>
-                                    <li className="flex items-center gap-2">
-                                        <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
-                                        Plastic-Neutral Production
+                                    <li className="flex items-center gap-2 text-brand-pink">
+                                        <ShieldCheck className="h-4 w-4" />
+                                        <span className="text-foreground">Plastic-Neutral Production</span>
                                     </li>
-                                    <li className="flex items-center gap-2">
-                                        <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
-                                        High Absorbency Fiber
+                                    <li className="flex items-center gap-2 text-brand-pink">
+                                        <ShieldCheck className="h-4 w-4" />
+                                        <span className="text-foreground">High Absorbency Fiber</span>
                                     </li>
-                                    <li className="flex items-center gap-2">
-                                        <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
-                                        Reusable for 2+ Years
+                                    <li className="flex items-center gap-2 text-brand-pink">
+                                        <ShieldCheck className="h-4 w-4" />
+                                        <span className="text-foreground">Reusable for 2+ Years</span>
                                     </li>
                                 </ul>
                                 <div className="flex gap-4">
@@ -192,7 +192,7 @@ export default function Welcome({
                                 />
                             </div>
                             <div className="p-8">
-                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-terracotta/10 text-brand-terracotta">
+                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-blue/10 text-brand-blue">
                                     <Activity className="h-6 w-6" />
                                 </div>
                                 <h3 className="mb-4 text-2xl font-bold">No Pain Pal</h3>
@@ -200,21 +200,21 @@ export default function Welcome({
                                     Innovative pain relief for injections. Uses cold, vibration, and pressure to block pain signals. Ideal for children and needle-phobic adults.
                                 </p>
                                 <ul className="mb-8 grid gap-3 text-sm font-medium sm:grid-cols-2">
-                                    <li className="flex items-center gap-2">
-                                        <Zap className="h-4 w-4 text-brand-terracotta" />
-                                        Instant Pain Relief
+                                    <li className="flex items-center gap-2 text-brand-blue">
+                                        <Zap className="h-4 w-4" />
+                                        <span className="text-foreground">Instant Pain Relief</span>
                                     </li>
-                                    <li className="flex items-center gap-2">
-                                        <Zap className="h-4 w-4 text-brand-terracotta" />
-                                        Drug-Free Technology
+                                    <li className="flex items-center gap-2 text-brand-blue">
+                                        <Zap className="h-4 w-4" />
+                                        <span className="text-foreground">Drug-Free Technology</span>
                                     </li>
-                                    <li className="flex items-center gap-2">
-                                        <Zap className="h-4 w-4 text-brand-terracotta" />
-                                        Reusable & Safe
+                                    <li className="flex items-center gap-2 text-brand-blue">
+                                        <Zap className="h-4 w-4" />
+                                        <span className="text-foreground">Reusable & Safe</span>
                                     </li>
-                                    <li className="flex items-center gap-2">
-                                        <Zap className="h-4 w-4 text-brand-terracotta" />
-                                        Clinically Effective
+                                    <li className="flex items-center gap-2 text-brand-blue">
+                                        <Zap className="h-4 w-4" />
+                                        <span className="text-foreground">Clinically Effective</span>
                                     </li>
                                 </ul>
                                 <div className="flex gap-4">

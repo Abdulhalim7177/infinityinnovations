@@ -33,8 +33,8 @@ export default function MarketingNavbar() {
     ];
 
     const products = [
-        { name: 'No Pain Pal', href: '/nopainpal', icon: Activity, color: 'text-brand-terracotta' },
-        { name: 'Infinity Pads', href: '/infinitypads', icon: Droplets, color: 'text-brand-moss' },
+        { name: 'No Pain Pal', href: '/nopainpal', icon: Activity, color: 'text-brand-blue' },
+        { name: 'Infinity Pads', href: '/infinitypads', icon: Droplets, color: 'text-brand-pink' },
     ];
 
     const toggleTheme = () => {

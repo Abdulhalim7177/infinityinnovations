@@ -27,11 +27,11 @@ export default function InfinityPads() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-moss/10 px-4 py-1.5 text-sm font-medium text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint">
+                        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-pink/10 px-4 py-1.5 text-sm font-medium text-brand-pink dark:bg-brand-pink/20">
                             <Leaf className="h-4 w-4" />
                             Eco-Friendly Innovation
                         </div>
-                        <h1 className="text-5xl font-extrabold mb-6">Infinity Pads: <span className="text-brand-moss dark:text-brand-mint">Sustainable Protection.</span></h1>
+                        <h1 className="text-5xl font-extrabold mb-6">Infinity Pads: <span className="text-gradient-pads">Sustainable Protection.</span></h1>
                         <p className="text-xl opacity-70 mb-8 leading-relaxed">
                             Crafted from banana fibers, plastic waste, and fabric scraps. A cost-effective solution that addresses menstrual poverty while cleaning the environment.
                         </p>
@@ -44,15 +44,15 @@ export default function InfinityPads() {
                                 "Empowering Girls - Reducing absenteeism"
                             ].map((item, i) => (
                                 <div key={i} className="flex items-center gap-3">
-                                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-moss/10 dark:bg-brand-mint/10">
-                                        <ShieldCheck className="h-4 w-4 text-brand-moss dark:text-brand-mint" />
+                                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-pink/10 dark:bg-brand-purple/20">
+                                        <ShieldCheck className="h-4 w-4 text-brand-pink" />
                                     </div>
                                     <span className="font-medium">{item}</span>
                                 </div>
                             ))}
                         </div>
 
-                        <button className="rounded-full bg-brand-moss px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-moss/20 transition-transform hover:scale-105 active:scale-95 dark:bg-brand-mint dark:text-black">
+                        <button className="rounded-full bg-gradient-pads px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-pink/20 transition-transform hover:scale-105 active:scale-95">
                             Shop Now
                         </button>
                     </motion.div>
@@ -86,14 +86,14 @@ export default function InfinityPads() {
                                     onClick={() => setActiveImage(url)}
                                     className={`relative h-24 w-24 shrink-0 rounded-2xl overflow-hidden border-2 transition-all ${
                                         activeImage === url 
-                                            ? 'border-brand-moss ring-4 ring-brand-moss/10 dark:border-brand-mint dark:ring-brand-mint/10' 
+                                            ? 'border-brand-pink ring-4 ring-brand-pink/10 dark:ring-brand-purple/10' 
                                             : 'border-transparent hover:border-neutral-200'
                                     }`}
                                 >
                                     <img src={url} className="h-full w-full object-cover" />
                                     {activeImage === url && (
-                                        <div className="absolute inset-0 bg-brand-moss/10 dark:bg-brand-mint/10 flex items-center justify-center">
-                                            <div className="bg-brand-moss dark:bg-brand-mint text-white dark:text-black p-1 rounded-full">
+                                        <div className="absolute inset-0 bg-brand-pink/10 dark:bg-brand-purple/10 flex items-center justify-center">
+                                            <div className="bg-brand-pink dark:bg-brand-purple text-white p-1 rounded-full">
                                                 <CheckCircle2 className="h-3 w-3" />
                                             </div>
                                         </div>
@@ -111,7 +111,7 @@ export default function InfinityPads() {
                         viewport={{ once: true }}
                         className="p-8 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800"
                     >
-                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-moss/10 text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint">
+                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-pink/10 text-brand-pink dark:bg-brand-purple/20">
                             <Recycle className="h-5 w-5" />
                         </div>
                         <h3 className="text-xl font-bold mb-4">Sustainable Loop</h3>
@@ -126,7 +126,7 @@ export default function InfinityPads() {
                         transition={{ delay: 0.1 }}
                         className="p-8 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800"
                     >
-                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-moss/10 text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint">
+                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-pink/10 text-brand-pink dark:bg-brand-purple/20">
                             <Heart className="h-5 w-5" />
                         </div>
                         <h3 className="text-xl font-bold mb-4">Social Impact</h3>
@@ -141,7 +141,7 @@ export default function InfinityPads() {
                         transition={{ delay: 0.2 }}
                         className="p-8 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800"
                     >
-                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-moss/10 text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint">
+                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-pink/10 text-brand-pink dark:bg-brand-purple/20">
                             <Globe className="h-5 w-5" />
                         </div>
                         <h3 className="text-xl font-bold mb-4">Environmental Footprint</h3>
@@ -151,7 +151,7 @@ export default function InfinityPads() {
                     </motion.div>
                 </div>
 
-                <div className="rounded-[3rem] bg-brand-moss py-20 px-12 text-white relative overflow-hidden dark:bg-brand-mint dark:text-black">
+                <div className="rounded-[3rem] bg-gradient-pads py-20 px-12 text-white relative overflow-hidden">
                     <div className="max-w-3xl relative z-10">
                         <h2 className="text-4xl font-bold mb-8">Why it Matters</h2>
                         <div className="grid sm:grid-cols-2 gap-12">
@@ -159,15 +159,15 @@ export default function InfinityPads() {
                                 <h4 className="text-lg font-bold opacity-60 uppercase tracking-widest">The Problem</h4>
                                 <ul className="space-y-4">
                                     <li className="flex gap-3">
-                                        <X className="h-5 w-5 shrink-0 text-red-400 dark:text-red-900" />
+                                        <X className="h-5 w-5 shrink-0 text-white/50" />
                                         <span>Disposable pads cost money every single month.</span>
                                     </li>
                                     <li className="flex gap-3">
-                                        <X className="h-5 w-5 shrink-0 text-red-400 dark:text-red-900" />
+                                        <X className="h-5 w-5 shrink-0 text-white/50" />
                                         <span>Sanitary waste fills landfills and clogs drainage systems.</span>
                                     </li>
                                     <li className="flex gap-3">
-                                        <X className="h-5 w-5 shrink-0 text-red-400 dark:text-red-900" />
+                                        <X className="h-5 w-5 shrink-0 text-white/50" />
                                         <span>Period poverty leads to school absenteeism.</span>
                                     </li>
                                 </ul>
@@ -176,22 +176,22 @@ export default function InfinityPads() {
                                 <h4 className="text-lg font-bold opacity-60 uppercase tracking-widest">The Infinity Solution</h4>
                                 <ul className="space-y-4 font-medium">
                                     <li className="flex gap-3">
-                                        <CheckCircle2 className="h-5 w-5 shrink-0" />
+                                        <CheckCircle2 className="h-5 w-5 shrink-0 text-white" />
                                         <span>One-time cost for 2+ years of reliable protection.</span>
                                     </li>
                                     <li className="flex gap-3">
-                                        <CheckCircle2 className="h-5 w-5 shrink-0" />
+                                        <CheckCircle2 className="h-5 w-5 shrink-0 text-white" />
                                         <span>Zero-waste production and biodegradable core.</span>
                                     </li>
                                     <li className="flex gap-3">
-                                        <CheckCircle2 className="h-5 w-5 shrink-0" />
+                                        <CheckCircle2 className="h-5 w-5 shrink-0 text-white" />
                                         <span>Empowering girls to stay in school and reach their potential.</span>
                                     </li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-                    <Droplets className="absolute -bottom-20 -right-20 h-96 w-96 opacity-10 rotate-12" />
+                    <Droplets className="absolute -bottom-20 -right-20 h-96 w-96 opacity-10 rotate-12 text-white" />
                 </div>
             </main>
         </div>

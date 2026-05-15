@@ -33,11 +33,11 @@ export default function NoPainPal() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-terracotta/10 px-4 py-1.5 text-sm font-medium text-brand-terracotta">
+                        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-blue/10 px-4 py-1.5 text-sm font-medium text-brand-blue dark:bg-brand-blue/20">
                             <Activity className="h-4 w-4" />
                             Clinical Safety
                         </div>
-                        <h1 className="text-5xl font-extrabold mb-6">No Pain Pal: <span className="text-brand-terracotta">No More Injection Fear.</span></h1>
+                        <h1 className="text-5xl font-extrabold mb-6">No Pain Pal: <span className="text-gradient-painpal">No More Injection Fear.</span></h1>
                         <p className="text-xl opacity-70 mb-8 leading-relaxed">
                             A small, handheld medical device that takes away the pain of injections and cannulation using cold, vibration, and light pressure.
                         </p>
@@ -50,8 +50,8 @@ export default function NoPainPal() {
                                 "Perfect for clinics and home use"
                             ].map((item, i) => (
                                 <div key={i} className="flex items-center gap-3">
-                                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-terracotta/10">
-                                        <Zap className="h-4 w-4 text-brand-terracotta" />
+                                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-blue/10 dark:bg-brand-sky/20">
+                                        <Zap className="h-4 w-4 text-brand-blue" />
                                     </div>
                                     <span className="font-medium">{item}</span>
                                 </div>
@@ -59,12 +59,12 @@ export default function NoPainPal() {
                         </div>
 
                         <div className="flex flex-wrap gap-4">
-                            <button className="rounded-full bg-brand-terracotta px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-terracotta/20 transition-transform hover:scale-105 active:scale-95">
+                            <button className="rounded-full bg-gradient-painpal px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-blue/20 transition-transform hover:scale-105 active:scale-95">
                                 Order Now
                             </button>
                             <button 
                                 onClick={handlePlayDemo}
-                                className="flex items-center gap-2 rounded-full border-2 border-brand-terracotta px-8 py-4 text-lg font-bold text-brand-terracotta transition-all hover:bg-brand-terracotta hover:text-white active:scale-95"
+                                className="flex items-center gap-2 rounded-full border-2 border-brand-blue px-8 py-4 text-lg font-bold text-brand-blue transition-all hover:bg-brand-blue hover:text-white active:scale-95 dark:border-brand-sky dark:text-brand-sky dark:hover:bg-brand-sky dark:hover:text-black"
                             >
                                 <Play className="h-5 w-5" />
                                 Watch Demo
@@ -117,14 +117,14 @@ export default function NoPainPal() {
                                     }}
                                     className={`relative h-24 w-24 shrink-0 rounded-2xl overflow-hidden border-2 transition-all ${
                                         activeMedia.url === item.url 
-                                            ? 'border-brand-terracotta ring-4 ring-brand-terracotta/10' 
+                                            ? 'border-brand-blue ring-4 ring-brand-blue/10 dark:border-brand-sky dark:ring-brand-sky/10' 
                                             : 'border-transparent hover:border-neutral-200'
                                     }`}
                                 >
                                     <img src={item.url} className="h-full w-full object-cover" />
                                     {activeMedia.url === item.url && (
-                                        <div className="absolute inset-0 bg-brand-terracotta/10 flex items-center justify-center">
-                                            <div className="bg-brand-terracotta text-white p-1 rounded-full">
+                                        <div className="absolute inset-0 bg-brand-blue/10 dark:bg-brand-sky/10 flex items-center justify-center">
+                                            <div className="bg-brand-blue dark:bg-brand-sky text-white dark:text-black p-1 rounded-full">
                                                 <CheckCircle2 className="h-3 w-3" />
                                             </div>
                                         </div>
@@ -176,12 +176,12 @@ export default function NoPainPal() {
                     </motion.div>
                 </div>
 
-                <div className="rounded-[3rem] bg-brand-terracotta/5 border border-brand-terracotta/10 p-12 overflow-hidden relative">
+                <div className="rounded-[3rem] bg-gradient-painpal py-20 px-12 text-white relative overflow-hidden">
                     <div className="max-w-2xl relative z-10">
                         <h2 className="text-3xl font-bold mb-6">Better than Current Methods</h2>
                         <div className="grid sm:grid-cols-2 gap-8">
                             <div className="space-y-4">
-                                <div className="flex items-center gap-2 text-red-500 font-bold">
+                                <div className="flex items-center gap-2 text-white/60 font-bold uppercase tracking-widest text-sm">
                                     <ShieldAlert className="h-5 w-5" />
                                     Current Methods
                                 </div>
@@ -191,20 +191,20 @@ export default function NoPainPal() {
                                 </ul>
                             </div>
                             <div className="space-y-4">
-                                <div className="flex items-center gap-2 text-brand-terracotta font-bold">
+                                <div className="flex items-center gap-2 text-white font-bold">
                                     <CheckCircle2 className="h-5 w-5" />
                                     No Pain Pal
-                                    <span className="text-[10px] bg-brand-terracotta text-white px-2 py-0.5 rounded-full uppercase tracking-tighter">Recommended</span>
+                                    <span className="text-[10px] bg-white text-brand-blue px-2 py-0.5 rounded-full uppercase tracking-tighter">Recommended</span>
                                 </div>
-                                <ul className="space-y-3 opacity-70 text-sm">
-                                    <li className="flex gap-2 font-medium underline underline-offset-4 decoration-brand-terracotta/30">Works instantly on application</li>
-                                    <li className="flex gap-2 font-medium underline underline-offset-4 decoration-brand-terracotta/30">100% drug-free and safe</li>
-                                    <li className="flex gap-2 font-medium underline underline-offset-4 decoration-brand-terracotta/30">Reduces clinic procedure time</li>
+                                <ul className="space-y-3 opacity-90 text-sm">
+                                    <li className="flex gap-2 font-medium underline underline-offset-4 decoration-white/30">Works instantly on application</li>
+                                    <li className="flex gap-2 font-medium underline underline-offset-4 decoration-white/30">100% drug-free and safe</li>
+                                    <li className="flex gap-2 font-medium underline underline-offset-4 decoration-white/30">Reduces clinic procedure time</li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-                    <Activity className="absolute -bottom-20 -right-20 h-96 w-96 text-brand-terracotta/5 rotate-12" />
+                    <Activity className="absolute -bottom-20 -right-20 h-96 w-96 text-white/10 rotate-12" />
                 </div>
             </main>
         </div>

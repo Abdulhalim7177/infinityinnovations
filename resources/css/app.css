@@ -63,6 +63,34 @@
     --color-brand-moss: #4A5D4E;
     --color-brand-terracotta: #C27D60;
     --color-brand-mint: #A3E635;
+
+    /* Infinity Pads - Pink/Purple Palette */
+    --color-brand-pink: #EC4899;
+    --color-brand-purple: #A855F7;
+    
+    /* No Pain Pal - Blue Palette */
+    --color-brand-blue: #3B82F6;
+    --color-brand-sky: #0EA5E9;
+}
+
+@utility bg-gradient-pads {
+    background: linear-gradient(135deg, var(--color-brand-pink), var(--color-brand-purple));
+}
+
+@utility bg-gradient-painpal {
+    background: linear-gradient(135deg, var(--color-brand-blue), var(--color-brand-sky));
+}
+
+@utility text-gradient-pads {
+    background: linear-gradient(135deg, var(--color-brand-pink), var(--color-brand-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@utility text-gradient-painpal {
+    background: linear-gradient(135deg, var(--color-brand-blue), var(--color-brand-sky));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 :root {
