@@ -94,15 +94,40 @@ This is **not** a simple shop. It is a full brand + commerce ecosystem:
 | Layer | Technology |
 |---|---|
 | Backend | Laravel 11+ (PHP) |
-| Frontend | React (Vite) |
+| Frontend | React (Vite) + Inertia.js |
+| Styling | Tailwind CSS 4 + Lucide React Icons |
 | Database | MySQL 8+ |
-| Authentication | Laravel Sanctum (API tokens + session) |
+| Authentication | Laravel Fortify + Sanctum (API tokens + session) |
 | Payment | Paystack AND Flutterwave (both integrated, admin-switchable) |
 | Email/SMS | Laravel Notifications + Termii (SMS, Nigerian provider) |
 | Storage | Laravel Storage (local dev / S3-compatible for production) |
 | Queue | Laravel Queues (database driver initially, Redis-ready) |
 | Rich Text Editor | TipTap (for blog/CMS) |
 | Hosting target | Nigerian/African VPS or shared hosting (low-bandwidth optimised) |
+
+## BRAND IDENTITY
+
+| Element | Value |
+|---|---|
+| Primary Color | `--color-brand-moss` (#4A5D4E) |
+| Secondary Color | `--color-brand-terracotta` (#C06C5D) |
+| Accent Color | `--color-brand-mint` (#A3D9C9) |
+| Font | Inter / System Sans |
+| Icons | Lucide React |
+
+---
+
+## PROJECT STATUS (AS OF MAY 2026)
+
+- [x] Project scaffolding (Laravel 11 + React + Inertia.js)
+- [x] Authentication (Fortify implemented: Login, Register, Password Reset, 2FA)
+- [x] Base Layouts (AppShell, Sidebar, Header)
+- [x] Appearance System (Light/Dark/System modes)
+- [x] Homepage / Landing Page (`welcome.tsx`) with brand storytelling and impact stats
+- [ ] Product Backend (CRUD API & Migrations)
+- [ ] Public Storefront (Product pages, Shop, Cart)
+- [ ] Admin Dashboard (E-commerce modules)
+- [ ] Payment Integration (Paystack/Flutterwave)
 
 ---
 
