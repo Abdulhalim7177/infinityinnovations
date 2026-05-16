@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Product;
+use Illuminate\Http\Request;
+use App\Models\BlogPost;
+use App\Models\BlogCategory;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class StorefrontController extends Controller
+{
+    public function welcome(): Response
+    {
+        $products = Product::with(['variants', 'images'])->where('is_active', true)->get();
+        $latestPosts = BlogPost::with(['category', 'author'])
+            ->where('status', 'published')
+            ->latest()
+            ->take(3)
+            ->get();
+
+        return Inertia::render('welcome', [
+            'products' => $products,
+            'latestPosts' => $latestPosts,
+        ]);
+    }
+
+    public function resources(): Response
+    {
+        $posts = BlogPost::with(['category', 'author'])
+            ->where('status', 'published')
+            ->latest()
+            ->paginate(9);
+
+        return Inertia::render('resources/index', [
+            'posts' => $posts,
+            'categories' => BlogCategory::all(),
+        ]);
+    }
+
+    public function resource(string $slug): Response
+    {
+        $post = BlogPost::with(['category', 'author', 'tags', 'comments' => function($query) {
+                $query->where('status', 'approved')->with('user')->latest();
+            }])
+            ->where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
+
+        $post->increment('view_count');
+
+        $relatedPosts = BlogPost::where('blog_category_id', $post->blog_category_id)
+            ->where('id', '!=', $post->id)
+            ->where('status', 'published')
+            ->take(3)
+            ->get();
+
+        return Inertia::render('resources/show', [
+            'post' => $post,
+            'relatedPosts' => $relatedPosts,
+        ]);
+    }
+
+    public function storeComment(Request $request, string $slug): \Illuminate\Http\RedirectResponse
+    {
+        $post = BlogPost::where('slug', $slug)->firstOrFail();
+
+        if (!$post->comments_enabled) {
+            return back()->withErrors(['body' => 'Comments are disabled for this post.']);
+        }
+
+        $rules = [
+            'body' => 'required|string|max:1000',
+        ];
+
+        if (!auth()->check()) {
+            $rules['guest_name'] = 'required|string|max:255';
+            $rules['guest_email'] = 'required|email|max:255';
+        }
+
+        $validated = $request->validate($rules);
+
+        $commentData = [
+            'body' => $validated['body'],
+            'status' => 'pending', // Requires moderation
+        ];
+
+        if (auth()->check()) {
+            $commentData['user_id'] = auth()->id();
+        } else {
+            $commentData['guest_name'] = $validated['guest_name'];
+            $commentData['guest_email'] = $validated['guest_email'];
+        }
+
+        $post->comments()->create($commentData);
+
+        return back()->with('success', 'Your comment has been submitted and is awaiting moderation.');
+    }
+
+    public function noPainPal(): Response
+    {
+        $product = Product::with(['variants', 'images', 'faqs'])
+            ->where('slug', 'no-pain-pal')
+            ->firstOrFail();
+
+        return Inertia::render('products/no-pain-pal', [
+            'product' => $product,
+        ]);
+    }
+
+    public function infinityPad(): Response
+    {
+        $product = Product::with(['variants', 'images', 'faqs'])
+            ->where('slug', 'infinity-pad')
+            ->firstOrFail();
+
+        return Inertia::render('products/infinity-pads', [
+            'product' => $product,
+        ]);
+    }
+
+    public function shop(): Response
+    {
+        $products = Product::with(['variants', 'images'])->where('is_active', true)->get();
+
+        return Inertia::render('shop/index', [
+            'products' => $products,
+        ]);
+    }
+}

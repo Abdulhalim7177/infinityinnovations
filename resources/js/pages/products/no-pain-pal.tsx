@@ -1,19 +1,13 @@
 import { Head, Link } from '@inertiajs/react';
-import { Activity, Zap, CheckCircle2, Clock, ShieldAlert, Play } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Activity, Zap, CheckCircle2, Clock, ShieldAlert, Play } from 'lucide-react';
 import { useState } from 'react';
 import MarketingNavbar from '@/components/marketing-navbar';
 
-export default function NoPainPal() {
-    const [activeMedia, setActiveMedia] = useState({ type: 'image', url: '/images/no-pain-pal/hero.png' });
+export default function NoPainPal({ product }: { product: any }) {
+    const [activeMedia, setActiveMedia] = useState({ type: 'image', url: product.images[0]?.url || '/images/no-pain-pal/hero.png' });
     const [isPlayingDemo, setIsPlayingDemo] = useState(false);
-
-    const gallery = [
-        { type: 'image', url: '/images/no-pain-pal/hero.png' },
-        { type: 'image', url: '/images/no-pain-pal/product-1.jpeg' },
-        { type: 'image', url: '/images/no-pain-pal/product-2.jpeg' },
-        { type: 'image', url: '/images/no-pain-pal/logo.png' },
-    ];
+    const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
 
     const handlePlayDemo = () => {
         setIsPlayingDemo(true);
@@ -22,12 +16,12 @@ export default function NoPainPal() {
 
     return (
         <div className="min-h-screen bg-white text-neutral-900 dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
-            <Head title="No Pain Pal - Instant Pain Relief" />
+            <Head title={`${product.name} - Instant Pain Relief`} />
             
             <MarketingNavbar />
 
             <main className="mx-auto max-w-7xl px-6 py-32">
-                <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                <div className="grid lg:grid-cols-2 gap-16 items-start mb-24">
                     <motion.div 
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -37,9 +31,9 @@ export default function NoPainPal() {
                             <Activity className="h-4 w-4" />
                             Clinical Safety
                         </div>
-                        <h1 className="text-5xl font-extrabold mb-6">No Pain Pal: <span className="text-gradient-painpal">No More Injection Fear.</span></h1>
+                        <h1 className="text-5xl font-extrabold mb-6">{product.name}: <span className="text-gradient-painpal">No More Injection Fear.</span></h1>
                         <p className="text-xl opacity-70 mb-8 leading-relaxed">
-                            A small, handheld medical device that takes away the pain of injections and cannulation using cold, vibration, and light pressure.
+                            {product.short_description}
                         </p>
                         
                         <div className="space-y-4 mb-10">
@@ -58,9 +52,30 @@ export default function NoPainPal() {
                             ))}
                         </div>
 
+                        {/* Variant Selector */}
+                        <div className="mb-10 space-y-4">
+                            <h3 className="font-bold text-lg">Select Variant:</h3>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                {product.variants.map((variant: any) => (
+                                    <button
+                                        key={variant.id}
+                                        onClick={() => setSelectedVariant(variant)}
+                                        className={`flex flex-col p-4 rounded-2xl border-2 transition-all text-left ${
+                                            selectedVariant.id === variant.id
+                                                ? 'border-brand-blue bg-brand-blue/5 dark:border-brand-sky dark:bg-brand-sky/5'
+                                                : 'border-neutral-100 hover:border-neutral-200 dark:border-neutral-800'
+                                        }`}
+                                    >
+                                        <span className="font-bold">{variant.label}</span>
+                                        <span className="text-sm opacity-60">₦{parseFloat(variant.price).toLocaleString()}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
                         <div className="flex flex-wrap gap-4">
                             <button className="rounded-full bg-gradient-painpal px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-blue/20 transition-transform hover:scale-105 active:scale-95">
-                                Order Now
+                                Add to Cart — ₦{parseFloat(selectedVariant.price).toLocaleString()}
                             </button>
                             <button 
                                 onClick={handlePlayDemo}
@@ -72,7 +87,7 @@ export default function NoPainPal() {
                         </div>
                     </motion.div>
 
-                    <div className="space-y-6">
+                    <div className="space-y-6 sticky top-32">
                         <motion.div 
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
@@ -99,7 +114,7 @@ export default function NoPainPal() {
                                             animate={{ opacity: 1 }}
                                             exit={{ opacity: 0 }}
                                             src={activeMedia.url} 
-                                            alt="No Pain Pal" 
+                                            alt={product.name} 
                                             className="h-full w-full object-cover" 
                                         />
                                     )}
@@ -108,11 +123,11 @@ export default function NoPainPal() {
                         </motion.div>
 
                         <div className="flex gap-4 overflow-x-auto pb-4">
-                            {gallery.map((item, i) => (
+                            {product.images.map((item: any, i: number) => (
                                 <button
                                     key={i}
                                     onClick={() => {
-                                        setActiveMedia(item);
+                                        setActiveMedia({ type: 'image', url: item.url });
                                         setIsPlayingDemo(false);
                                     }}
                                     className={`relative h-24 w-24 shrink-0 rounded-2xl overflow-hidden border-2 transition-all ${
@@ -175,6 +190,21 @@ export default function NoPainPal() {
                         </p>
                     </motion.div>
                 </div>
+
+                {/* FAQ Section */}
+                {product.faqs && product.faqs.length > 0 && (
+                    <div className="mb-24">
+                        <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+                        <div className="max-w-3xl mx-auto space-y-6">
+                            {product.faqs.map((faq: any) => (
+                                <div key={faq.id} className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800">
+                                    <h4 className="font-bold text-lg mb-2">{faq.question}</h4>
+                                    <p className="opacity-70">{faq.answer}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 <div className="rounded-[3rem] bg-gradient-painpal py-20 px-12 text-white relative overflow-hidden">
                     <div className="max-w-2xl relative z-10">

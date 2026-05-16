@@ -1,5 +1,5 @@
 import { Head, Link, usePage, router } from '@inertiajs/react';
-import { dashboard, login, register } from '@/routes';
+import { motion } from 'framer-motion';
 import { 
     ArrowRight, 
     Leaf, 
@@ -9,16 +9,22 @@ import {
     Heart, 
     Droplets,
     Activity,
+    Calendar,
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import MarketingNavbar from '@/components/marketing-navbar';
 import AppLogoIcon from '@/components/app-logo-icon';
+import MarketingNavbar from '@/components/marketing-navbar';
+import { dashboard, login, register } from '@/routes';
+import { index as resourcesIndex, show as resourcesShow } from '@/routes/resources';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 
 export default function Welcome({
-    canRegister = true,
+    products = [],
+    latestPosts = [],
 }: {
-    canRegister?: boolean;
+    products?: any[];
+    latestPosts?: any[];
 }) {
     const { auth } = usePage().props;
     const [scrolled, setScrolled] = useState(false);
@@ -26,17 +32,13 @@ export default function Welcome({
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20);
         window.addEventListener('scroll', handleScroll);
+
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     const navLinks = [
         { name: 'Impact', href: '#impact' },
         { name: 'Mission', href: '#mission' },
-    ];
-
-    const products = [
-        { name: 'No Pain Pal', href: '/nopainpal', icon: Activity, color: 'text-brand-blue' },
-        { name: 'Infinity Pads', href: '/infinitypads', icon: Droplets, color: 'text-brand-pink' },
     ];
 
     const containerVariants = {
@@ -142,7 +144,7 @@ export default function Welcome({
                                 />
                             </div>
                             <div className="p-8">
-                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-pink/10 text-brand-pink">
+                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-painpal text-white">
                                     <Droplets className="h-6 w-6" />
                                 </div>
                                 <h3 className="mb-4 text-2xl font-bold">Infinity Reusable Pad</h3>
@@ -150,19 +152,19 @@ export default function Welcome({
                                     Crafted from banana fibers, plastic waste, and fabric scraps. A cost-effective, high-performance solution that addresses menstrual poverty while cleaning the environment.
                                 </p>
                                 <ul className="mb-8 grid gap-3 text-sm font-medium sm:grid-cols-2">
-                                    <li className="flex items-center gap-2 text-brand-pink">
+                                    <li className="flex items-center gap-2 text-brand-blue">
                                         <ShieldCheck className="h-4 w-4" />
                                         <span className="text-foreground">100% Biodegradable Core</span>
                                     </li>
-                                    <li className="flex items-center gap-2 text-brand-pink">
+                                    <li className="flex items-center gap-2 text-brand-blue">
                                         <ShieldCheck className="h-4 w-4" />
                                         <span className="text-foreground">Plastic-Neutral Production</span>
                                     </li>
-                                    <li className="flex items-center gap-2 text-brand-pink">
+                                    <li className="flex items-center gap-2 text-brand-blue">
                                         <ShieldCheck className="h-4 w-4" />
                                         <span className="text-foreground">High Absorbency Fiber</span>
                                     </li>
-                                    <li className="flex items-center gap-2 text-brand-pink">
+                                    <li className="flex items-center gap-2 text-brand-blue">
                                         <ShieldCheck className="h-4 w-4" />
                                         <span className="text-foreground">Reusable for 2+ Years</span>
                                     </li>
@@ -192,7 +194,7 @@ export default function Welcome({
                                 />
                             </div>
                             <div className="p-8">
-                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-blue/10 text-brand-blue">
+                                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-pink/10 text-brand-pink">
                                     <Activity className="h-6 w-6" />
                                 </div>
                                 <h3 className="mb-4 text-2xl font-bold">No Pain Pal</h3>
@@ -200,19 +202,19 @@ export default function Welcome({
                                     Innovative pain relief for injections. Uses cold, vibration, and pressure to block pain signals. Ideal for children and needle-phobic adults.
                                 </p>
                                 <ul className="mb-8 grid gap-3 text-sm font-medium sm:grid-cols-2">
-                                    <li className="flex items-center gap-2 text-brand-blue">
+                                    <li className="flex items-center gap-2 text-brand-pink">
                                         <Zap className="h-4 w-4" />
                                         <span className="text-foreground">Instant Pain Relief</span>
                                     </li>
-                                    <li className="flex items-center gap-2 text-brand-blue">
+                                    <li className="flex items-center gap-2 text-brand-pink">
                                         <Zap className="h-4 w-4" />
                                         <span className="text-foreground">Drug-Free Technology</span>
                                     </li>
-                                    <li className="flex items-center gap-2 text-brand-blue">
+                                    <li className="flex items-center gap-2 text-brand-pink">
                                         <Zap className="h-4 w-4" />
                                         <span className="text-foreground">Reusable & Safe</span>
                                     </li>
-                                    <li className="flex items-center gap-2 text-brand-blue">
+                                    <li className="flex items-center gap-2 text-brand-pink">
                                         <Zap className="h-4 w-4" />
                                         <span className="text-foreground">Clinically Effective</span>
                                     </li>
@@ -228,6 +230,71 @@ export default function Welcome({
                 </div>
             </section>
 
+            {/* Resources Section */}
+            {latestPosts.length > 0 && (
+                <section id="resources" className="py-24 lg:py-32 bg-neutral-50 dark:bg-neutral-900/30">
+                    <div className="mx-auto max-w-7xl px-6">
+                        <motion.div 
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6"
+                        >
+                            <div>
+                                <h2 className="mb-4 text-3xl font-bold sm:text-4xl text-brand-moss dark:text-brand-mint">Latest from Resources</h2>
+                                <p className="max-w-xl opacity-60">Stay updated with our latest insights on health, sustainability, and community impact.</p>
+                            </div>
+                            <Button variant="outline" className="rounded-full group border-brand-moss text-brand-moss hover:bg-brand-moss hover:text-white dark:border-brand-mint dark:text-brand-mint dark:hover:bg-brand-mint dark:hover:text-black" asChild>
+                                <Link href={resourcesIndex().url}>
+                                    View All Articles
+                                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                </Link>
+                            </Button>
+                        </motion.div>
+
+                        <div className="grid gap-8 md:grid-cols-3">
+                            {latestPosts.map((post, index) => (
+                                <motion.div
+                                    key={post.id}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: index * 0.1 }}
+                                    className="group"
+                                >
+                                    <Link href={resourcesShow(post.slug).url} className="block space-y-6">
+                                        <div className="aspect-[16/10] overflow-hidden rounded-3xl border border-neutral-100 dark:border-neutral-800 shadow-sm transition-all group-hover:shadow-md">
+                                            <img 
+                                                src={post.featured_image || '/placeholder.png'} 
+                                                alt={post.title}
+                                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                            />
+                                        </div>
+                                        <div className="space-y-3 px-2">
+                                            <div className="flex items-center gap-3">
+                                                <Badge variant="secondary" className="bg-brand-moss/10 text-brand-moss border-none font-bold px-3 py-1 dark:bg-brand-mint/10 dark:text-brand-mint">
+                                                    {post.category.name}
+                                                </Badge>
+                                                <span className="text-xs font-medium opacity-40 uppercase tracking-widest flex items-center">
+                                                    <Calendar className="h-3 w-3 mr-1" />
+                                                    {new Date(post.published_at).toLocaleDateString()}
+                                                </span>
+                                            </div>
+                                            <h3 className="text-2xl font-bold group-hover:text-brand-moss dark:group-hover:text-brand-mint transition-colors line-clamp-2 leading-tight">
+                                                {post.title}
+                                            </h3>
+                                            <p className="text-base text-muted-foreground line-clamp-2 leading-relaxed">
+                                                {post.excerpt}
+                                            </p>
+                                        </div>
+                                    </Link>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
             {/* Impact Section */}
             <section id="impact" className="bg-brand-moss py-24 text-white dark:bg-[#161615]">
                 <div className="mx-auto max-w-7xl px-6">
@@ -239,19 +306,19 @@ export default function Welcome({
                             </p>
                             <div className="grid grid-cols-2 gap-8">
                                 <div>
-                                    <div className="mb-2 text-4xl font-extrabold text-brand-mint">150K+</div>
+                                    <div className="mb-2 text-4xl font-extrabold text-white/90">150K+</div>
                                     <div className="text-sm font-medium uppercase tracking-wider opacity-60">Plastic Bottles Repurposed</div>
                                 </div>
                                 <div>
-                                    <div className="mb-2 text-4xl font-extrabold text-brand-mint">50K+</div>
+                                    <div className="mb-2 text-4xl font-extrabold text-white/90">50K+</div>
                                     <div className="text-sm font-medium uppercase tracking-wider opacity-60">Lives Impacted</div>
                                 </div>
                                 <div>
-                                    <div className="mb-2 text-4xl font-extrabold text-brand-mint">98%</div>
+                                    <div className="mb-2 text-4xl font-extrabold text-white/90">98%</div>
                                     <div className="text-sm font-medium uppercase tracking-wider opacity-60">Waste Reduction</div>
                                 </div>
                                 <div>
-                                    <div className="mb-2 text-4xl font-extrabold text-brand-mint">25+</div>
+                                    <div className="mb-2 text-4xl font-extrabold text-white/90">25+</div>
                                     <div className="text-sm font-medium uppercase tracking-wider opacity-60">Local Partnerships</div>
                                 </div>
                             </div>
@@ -259,7 +326,7 @@ export default function Welcome({
                         <div className="relative">
                             <div className="aspect-square overflow-hidden rounded-3xl bg-white/5 p-4 backdrop-blur-sm">
                                 <div className="flex h-full flex-col items-center justify-center text-center">
-                                    <Globe className="mb-6 h-16 w-16 text-brand-mint" />
+                                    <Globe className="mb-6 h-16 w-16 text-white/90" />
                                     <h3 className="mb-2 text-xl font-bold">Circular Economy in Action</h3>
                                     <p className="max-w-xs text-sm opacity-70">Transforming agricultural waste and post-consumer plastic into life-changing health products.</p>
                                 </div>
@@ -272,13 +339,13 @@ export default function Welcome({
             {/* Mission Section */}
             <section id="mission" className="py-24 lg:py-32">
                 <div className="mx-auto max-w-4xl px-6 text-center">
-                    <Heart className="mx-auto mb-8 h-12 w-12 text-brand-terracotta" />
+                    <Heart className="mx-auto mb-8 h-12 w-12 text-brand-moss dark:text-brand-mint" />
                     <h2 className="mb-8 text-3xl font-bold sm:text-4xl">Driven by Social Enterprise</h2>
                     <p className="mb-10 text-xl italic leading-relaxed opacity-80">
                         "A.S. Rajah Infinity Innovations was founded on the belief that health products should be safe, accessible, and environmentally responsible. We aren't just selling products; we're tackling plastic pollution and gender inequality through strategic innovation."
                     </p>
                     <div className="flex flex-col items-center justify-center gap-4 border-t border-neutral-100 pt-10 dark:border-neutral-800">
-                        <span className="font-bold">A.S. Rajah</span>
+                        <span className="font-bold text-brand-moss dark:text-brand-mint">A.S. Rajah</span>
                         <span className="text-sm opacity-60">Founder, Infinity Innovations</span>
                     </div>
                 </div>
@@ -286,7 +353,7 @@ export default function Welcome({
 
             {/* Final CTA */}
             <section className="mx-auto max-w-7xl px-6 pb-24">
-                <div className="relative overflow-hidden rounded-[2.5rem] bg-brand-moss py-20 px-6 text-center text-white dark:bg-brand-mint dark:text-black">
+                <div className="relative overflow-hidden rounded-[2.5rem] bg-brand-moss py-20 px-6 text-center text-white dark:bg-brand-terracotta">
                     <div className="relative z-10 mx-auto max-w-2xl">
                         <h2 className="mb-6 text-4xl font-bold">Ready to Join the Revolution?</h2>
                         <p className="mb-10 text-lg opacity-80">
@@ -294,7 +361,7 @@ export default function Welcome({
                         </p>
                         <Link 
                             href={register()}
-                            className="inline-flex rounded-full bg-white px-10 py-4 text-lg font-bold text-brand-moss transition-all hover:scale-105 active:scale-95 dark:bg-black dark:text-white"
+                            className="inline-flex rounded-full bg-white px-10 py-4 text-lg font-bold text-brand-moss transition-all hover:scale-105 active:scale-95 dark:text-brand-terracotta"
                         >
                             Get Started Now
                         </Link>

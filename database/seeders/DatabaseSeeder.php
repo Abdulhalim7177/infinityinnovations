@@ -19,5 +19,16 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        \App\Models\AdminUser::create([
+            'name' => 'Super Admin',
+            'email' => 'admin@infinity.com',
+            'password' => \Illuminate\Support\Facades\Hash::make('admin123'),
+            'role' => 'super_admin',
+        ]);
+
+        $this->call([
+            ProductSeeder::class,
+        ]);
     }
 }

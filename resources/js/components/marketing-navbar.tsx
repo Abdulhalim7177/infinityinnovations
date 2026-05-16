@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { dashboard, login, register } from '@/routes';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
     Menu, 
     X,
@@ -11,8 +11,10 @@ import {
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useAppearance } from '@/hooks/use-appearance';
+import { dashboard, login, register, home, shop } from '@/routes';
+import productsRoutes from '@/routes/products';
+import resourcesRoutes from '@/routes/resources';
 
 export default function MarketingNavbar() {
     const { auth } = usePage().props;
@@ -24,17 +26,20 @@ export default function MarketingNavbar() {
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20);
         window.addEventListener('scroll', handleScroll);
+
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     const navLinks = [
-        { name: 'Impact', href: '/#impact' },
-        { name: 'Mission', href: '/#mission' },
+        { name: 'Shop', href: shop().url },
+        { name: 'Resources', href: resourcesRoutes.index().url },
+        { name: 'Impact', href: home().url + '#impact' },
+        { name: 'Mission', href: home().url + '#mission' },
     ];
 
     const products = [
-        { name: 'No Pain Pal', href: '/nopainpal', icon: Activity, color: 'text-brand-blue' },
-        { name: 'Infinity Pads', href: '/infinitypads', icon: Droplets, color: 'text-brand-pink' },
+        { name: 'No Pain Pal', href: productsRoutes.noPainPal().url, icon: Activity, color: 'text-brand-blue' },
+        { name: 'Infinity Pads', href: productsRoutes.infinityPads().url, icon: Droplets, color: 'text-brand-pink' },
     ];
 
     const toggleTheme = () => {
@@ -44,8 +49,8 @@ export default function MarketingNavbar() {
     return (
         <nav className={`fixed top-0 z-50 w-full transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm dark:bg-black/80' : 'bg-transparent'}`}>
             <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-                <Link href="/" className="flex items-center gap-2">
-                    <AppLogoIcon className="h-8 w-8 text-brand-moss dark:text-brand-mint" />
+                <Link href={home().url} className="flex items-center gap-2">
+                    <AppLogoIcon className="h-8 w-8 text-brand-blue" />
                     <span className="text-xl font-bold tracking-tight">Infinity Innovations</span>
                 </Link>
 
@@ -114,19 +119,19 @@ export default function MarketingNavbar() {
 
                     {auth.user ? (
                         <Link
-                            href={dashboard()}
-                            className="rounded-full bg-brand-moss px-5 py-2 text-sm font-medium text-white transition-transform hover:scale-105 active:scale-95 dark:bg-brand-mint dark:text-black"
+                            href={dashboard().url}
+                            className="rounded-full bg-gradient-painpal px-5 py-2 text-sm font-medium text-white transition-transform hover:scale-105 active:scale-95"
                         >
                             Dashboard
                         </Link>
                     ) : (
                         <div className="flex items-center gap-4">
-                            <Link href={login()} className="text-sm font-medium opacity-70 hover:opacity-100">
+                            <Link href={login().url} className="text-sm font-medium opacity-70 hover:opacity-100">
                                 Log in
                             </Link>
                             <Link
-                                href={register()}
-                                className="rounded-full bg-brand-moss px-5 py-2 text-sm font-medium text-white transition-transform hover:scale-105 active:scale-95 dark:bg-brand-mint dark:text-black"
+                                href={register().url}
+                                className="rounded-full bg-gradient-painpal px-5 py-2 text-sm font-medium text-white transition-transform hover:scale-105 active:scale-95"
                             >
                                 Get Started
                             </Link>
@@ -183,11 +188,11 @@ export default function MarketingNavbar() {
                             ))}
                             <hr className="border-neutral-100 dark:border-neutral-800" />
                             {auth.user ? (
-                                <Link href={dashboard()} className="font-medium text-brand-moss dark:text-brand-mint">Dashboard</Link>
+                                <Link href={dashboard().url} className="font-medium text-brand-blue">Dashboard</Link>
                             ) : (
                                 <>
-                                    <Link href={login()} className="font-medium">Log in</Link>
-                                    <Link href={register()} className="font-medium text-brand-moss dark:text-brand-mint">Register</Link>
+                                    <Link href={login().url} className="font-medium">Log in</Link>
+                                    <Link href={register().url} className="font-medium text-brand-blue">Register</Link>
                                 </>
                             )}
                         </div>
