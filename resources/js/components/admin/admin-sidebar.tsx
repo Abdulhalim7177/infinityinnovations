@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { LayoutGrid, Package, ShoppingCart, Users, FileText, Settings, BarChart3, MessageSquare, Star } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
+import { NavFooter } from '@/components/nav-footer';
 import { AdminNavUser } from '@/components/admin/admin-nav-user';
 import admin from '@/routes/admin';
 import {
@@ -28,12 +29,12 @@ const adminNavItems: NavItem[] = [
     },
     {
         title: 'Orders',
-        href: '#', // TODO: Implement orders
+        href: admin.orders.index().url,
         icon: ShoppingCart,
     },
     {
         title: 'Customers',
-        href: '#', // TODO: Implement customers
+        href: admin.customers.index().url,
         icon: Users,
     },
     {
@@ -58,7 +59,7 @@ const adminNavItems: NavItem[] = [
     },
     {
         title: 'Reports',
-        href: '#', // TODO: Implement reports
+        href: admin.reports.index().url,
         icon: BarChart3,
     },
     {
@@ -88,6 +89,7 @@ export function AdminSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
+                <NavFooter items={[]} className="mt-auto" />
                 <AdminNavUser />
             </SidebarFooter>
         </Sidebar>

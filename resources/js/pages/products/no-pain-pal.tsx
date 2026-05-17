@@ -3,9 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Activity, Zap, CheckCircle2, Clock, ShieldAlert, Play } from 'lucide-react';
 import { useState } from 'react';
 import MarketingNavbar from '@/components/marketing-navbar';
+import { useCart } from '@/hooks/use-cart';
 
 export default function NoPainPal({ product }: { product: any }) {
-    const [activeMedia, setActiveMedia] = useState({ type: 'image', url: product.images[0]?.url || '/images/no-pain-pal/hero.png' });
+    const { addToCart } = useCart();
+    const [activeMedia, setActiveMedia] = useState({ type: 'image', url: product.images[0]?.url || 'https://placehold.co/600x400?text=No+Pain+Pal' });
     const [isPlayingDemo, setIsPlayingDemo] = useState(false);
     const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
 
@@ -74,7 +76,10 @@ export default function NoPainPal({ product }: { product: any }) {
                         </div>
 
                         <div className="flex flex-wrap gap-4">
-                            <button className="rounded-full bg-gradient-painpal px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-blue/20 transition-transform hover:scale-105 active:scale-95">
+                            <button 
+                                onClick={() => addToCart(selectedVariant.id)}
+                                className="rounded-full bg-gradient-painpal px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-blue/20 transition-transform hover:scale-105 active:scale-95"
+                            >
                                 Add to Cart — ₦{parseFloat(selectedVariant.price).toLocaleString()}
                             </button>
                             <button 

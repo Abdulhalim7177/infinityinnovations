@@ -23,6 +23,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AdminLayout from '@/layouts/admin/admin-layout';
 import admin from '@/routes/admin';
+import { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dashboard',
+        href: admin.dashboard().url,
+    },
+    {
+        title: 'Blog Categories',
+        href: admin.blogCategories.index().url,
+    },
+];
 
 interface Category {
     id: number;
@@ -184,5 +196,5 @@ export default function Index({ categories }: { categories: Category[] }) {
 }
 
 Index.layout = (page: React.ReactNode) => (
-    <AdminLayout children={page} />
+    <AdminLayout children={page} breadcrumbs={breadcrumbs} />
 );

@@ -12,6 +12,23 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { BreadcrumbItem } from '@/types';
+import admin from '@/routes/admin';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dashboard',
+        href: admin.dashboard().url,
+    },
+    {
+        title: 'Products',
+        href: admin.products.index().url,
+    },
+    {
+        title: 'Product Details',
+        href: '#',
+    },
+];
 
 export default function Show({ product }: { product: any }) {
     return (
@@ -21,7 +38,7 @@ export default function Show({ product }: { product: any }) {
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                         <Button variant="outline" size="icon" asChild>
-                            <Link href={route('admin.products.index')}>
+                            <Link href={admin.products.index().url}>
                                 <ChevronLeft className="h-4 w-4" />
                             </Link>
                         </Button>
@@ -38,7 +55,7 @@ export default function Show({ product }: { product: any }) {
                         </div>
                     </div>
                     <Button asChild>
-                        <Link href={route('admin.products.edit', product.id)}>
+                        <Link href={admin.products.edit(product.id).url}>
                             <Edit className="mr-2 h-4 w-4" />
                             Edit Product
                         </Link>
@@ -159,5 +176,5 @@ export default function Show({ product }: { product: any }) {
 }
 
 Show.layout = (page: React.ReactNode) => (
-    <AdminLayout children={page} />
+    <AdminLayout children={page} breadcrumbs={breadcrumbs} />
 );

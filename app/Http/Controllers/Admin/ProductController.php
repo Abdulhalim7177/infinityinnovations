@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\UpdateProductRequest;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -30,7 +31,11 @@ class ProductController extends Controller
      */
     public function create(): Response
     {
-        return Inertia::render('admin/products/create');
+        $types = Product::distinct()->pluck('type')->toArray();
+
+        return Inertia::render('admin/products/create', [
+            'types' => $types,
+        ]);
     }
 
     /**
@@ -38,24 +43,50 @@ class ProductController extends Controller
      */
     public function store(StoreProductRequest $request): RedirectResponse
     {
-        DB::transaction(function () use ($request) {
+        try {
+            DB::beginTransaction();
+            
             $product = Product::create($request->validated());
 
             if ($request->has('variants')) {
-                $product->variants()->createMany($request->input('variants'));
+                foreach ($request->input('variants') as $variant) {
+                    $product->variants()->create($variant);
+                }
             }
 
             if ($request->has('images')) {
-                $product->images()->createMany($request->input('images'));
+                foreach ($request->input('images') as $imageData) {
+                    if (isset($imageData['file'])) {
+                        $path = $imageData['file']->store('products', 'public');
+                        $imageData['url'] = '/storage/' . $path;
+                    }
+                    
+                    if (!empty($imageData['url'])) {
+                        $product->images()->create([
+                            'url' => $imageData['url'],
+                            'alt_text' => $imageData['alt_text'] ?? null,
+                            'sort_order' => $imageData['sort_order'] ?? 0,
+                        ]);
+                    }
+                }
             }
 
             if ($request->has('faqs')) {
-                $product->faqs()->createMany($request->input('faqs'));
+                foreach ($request->input('faqs') as $faq) {
+                    if (!empty($faq['question']) && !empty($faq['answer'])) {
+                        $product->faqs()->create($faq);
+                    }
+                }
             }
-        });
 
-        return redirect()->route('admin.products.index')
-            ->with('success', 'Product created successfully.');
+            DB::commit();
+
+            return redirect()->route('admin.products.index')
+                ->with('success', 'Product created successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error' => 'Failed to create product: ' . $e->getMessage()])->withInput();
+        }
     }
 
     /**
@@ -76,9 +107,11 @@ class ProductController extends Controller
     public function edit(Product $product): Response
     {
         $product->load(['variants', 'images', 'faqs']);
+        $types = Product::distinct()->pluck('type')->toArray();
 
         return Inertia::render('admin/products/edit', [
             'product' => $product,
+            'types' => $types,
         ]);
     }
 
@@ -87,7 +120,9 @@ class ProductController extends Controller
      */
     public function update(UpdateProductRequest $request, Product $product): RedirectResponse
     {
-        DB::transaction(function () use ($request, $product) {
+        try {
+            DB::beginTransaction();
+            
             $product->update($request->validated());
 
             // Handle variants
@@ -97,7 +132,7 @@ class ProductController extends Controller
 
                 foreach ($request->input('variants') as $variantData) {
                     if (isset($variantData['id'])) {
-                        $product->variants()->where('id', $variantData['id'])->update($variantData);
+                        $product->variants()->where('id', $variantData['id'])->update(collect($variantData)->except('id')->toArray());
                     } else {
                         $product->variants()->create($variantData);
                     }
@@ -107,13 +142,29 @@ class ProductController extends Controller
             // Handle images
             if ($request->has('images')) {
                 $imageIds = collect($request->input('images'))->pluck('id')->filter()->toArray();
-                $product->images()->whereNotIn('id', $imageIds)->delete();
+                $imagesToDelete = $product->images()->whereNotIn('id', $imageIds)->get();
+                
+                foreach ($imagesToDelete as $image) {
+                    if (str_starts_with($image->url, '/storage/')) {
+                        Storage::disk('public')->delete(str_replace('/storage/', '', $image->url));
+                    }
+                    $image->delete();
+                }
 
                 foreach ($request->input('images') as $imageData) {
+                    if (isset($imageData['file'])) {
+                        $path = $imageData['file']->store('products', 'public');
+                        $imageData['url'] = '/storage/' . $path;
+                    }
+
                     if (isset($imageData['id'])) {
-                        $product->images()->where('id', $imageData['id'])->update($imageData);
-                    } else {
-                        $product->images()->create($imageData);
+                        $product->images()->where('id', $imageData['id'])->update(collect($imageData)->except(['id', 'file', 'preview'])->toArray());
+                    } elseif (!empty($imageData['url'])) {
+                        $product->images()->create([
+                            'url' => $imageData['url'],
+                            'alt_text' => $imageData['alt_text'] ?? null,
+                            'sort_order' => $imageData['sort_order'] ?? 0,
+                        ]);
                     }
                 }
             }
@@ -125,16 +176,21 @@ class ProductController extends Controller
 
                 foreach ($request->input('faqs') as $faqData) {
                     if (isset($faqData['id'])) {
-                        $product->faqs()->where('id', $faqData['id'])->update($faqData);
-                    } else {
+                        $product->faqs()->where('id', $faqData['id'])->update(collect($faqData)->except('id')->toArray());
+                    } elseif (!empty($faqData['question'])) {
                         $product->faqs()->create($faqData);
                     }
                 }
             }
-        });
 
-        return redirect()->route('admin.products.index')
-            ->with('success', 'Product updated successfully.');
+            DB::commit();
+
+            return redirect()->route('admin.products.index')
+                ->with('success', 'Product updated successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error' => 'Failed to update product: ' . $e->getMessage()])->withInput();
+        }
     }
 
     /**
@@ -142,6 +198,12 @@ class ProductController extends Controller
      */
     public function destroy(Product $product): RedirectResponse
     {
+        foreach ($product->images as $image) {
+            if (str_starts_with($image->url, '/storage/')) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $image->url));
+            }
+        }
+
         $product->delete();
 
         return redirect()->route('admin.products.index')

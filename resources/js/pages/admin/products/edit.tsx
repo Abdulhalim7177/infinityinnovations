@@ -3,9 +3,25 @@ import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AdminLayout from '@/layouts/admin/admin-layout';
 import { ProductForm } from '@/components/admin/products/product-form';
+import { BreadcrumbItem } from '@/types';
 import admin from '@/routes/admin';
 
-export default function Edit({ product }: { product: any }) {
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dashboard',
+        href: admin.dashboard().url,
+    },
+    {
+        title: 'Products',
+        href: admin.products.index().url,
+    },
+    {
+        title: 'Edit Product',
+        href: '#',
+    },
+];
+
+export default function Edit({ product, types = [] }: { product: any; types?: string[] }) {
     return (
         <>
             <Head title={`Edit ${product.name}`} />
@@ -22,12 +38,12 @@ export default function Edit({ product }: { product: any }) {
                     </div>
                 </div>
 
-                <ProductForm product={product} />
+                <ProductForm product={product} types={types} />
             </div>
         </>
     );
 }
 
 Edit.layout = (page: React.ReactNode) => (
-    <AdminLayout children={page} />
+    <AdminLayout children={page} breadcrumbs={breadcrumbs} />
 );

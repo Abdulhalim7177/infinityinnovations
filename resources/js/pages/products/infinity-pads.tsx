@@ -3,9 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Droplets, ShieldCheck, Leaf, Globe, Heart, Recycle, X, CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
 import MarketingNavbar from '@/components/marketing-navbar';
+import { useCart } from '@/hooks/use-cart';
 
 export default function InfinityPads({ product }: { product: any }) {
-    const [activeImage, setActiveImage] = useState(product.images[0]?.url || '/images/infinity-pads/hero.jpeg');
+    const { addToCart } = useCart();
+    const [activeImage, setActiveImage] = useState(product.images[0]?.url || 'https://placehold.co/600x400?text=Infinity+Pads');
     const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
 
     return (
@@ -67,7 +69,10 @@ export default function InfinityPads({ product }: { product: any }) {
                             </div>
                         </div>
 
-                        <button className="rounded-full bg-gradient-pads px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-pink/20 transition-transform hover:scale-105 active:scale-95">
+                        <button 
+                            onClick={() => addToCart(selectedVariant.id)}
+                            className="rounded-full bg-gradient-pads px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-pink/20 transition-transform hover:scale-105 active:scale-95"
+                        >
                             Add to Cart — ₦{parseFloat(selectedVariant.price).toLocaleString()}
                         </button>
                     </motion.div>

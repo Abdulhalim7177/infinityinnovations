@@ -120,6 +120,28 @@ class StorefrontController extends Controller
         ]);
     }
 
+    public function product(string $slug): Response
+    {
+        $product = Product::with(['variants', 'images', 'faqs'])
+            ->where('slug', $slug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        // Redirect to specific routes for flagship products if desired, 
+        // or just render their specialized views here.
+        $view = 'products/show';
+        
+        if ($product->type === 'no_pain_pal') {
+            $view = 'products/no-pain-pal';
+        } elseif ($product->type === 'infinity_pad') {
+            $view = 'products/infinity-pads';
+        }
+
+        return Inertia::render($view, [
+            'product' => $product,
+        ]);
+    }
+
     public function shop(): Response
     {
         $products = Product::with(['variants', 'images'])->where('is_active', true)->get();

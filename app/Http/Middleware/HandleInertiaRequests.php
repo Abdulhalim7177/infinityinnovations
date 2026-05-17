@@ -41,8 +41,55 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
                 'admin' => $request->user('admin'),
+                'notifications' => $this->getNotifications($request),
+            ],
+            'navigation' => [
+                'products' => \App\Models\Product::where('is_active', true)->select('id', 'name', 'slug', 'type')->get(),
+            ],
+            'cart' => [
+                'count' => $this->getCartCount($request),
+                'items' => $this->getCartItems($request),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    protected function getCartCount($request)
+    {
+        $sessionId = $request->session()->getId();
+        $userId = \Illuminate\Support\Facades\Auth::id();
+
+        return \App\Models\CartItem::where(function ($query) use ($userId, $sessionId) {
+            if ($userId) {
+                $query->where('user_id', $userId);
+            } else {
+                $query->where('session_id', $sessionId);
+            }
+        })->sum('quantity');
+    }
+
+    protected function getCartItems($request)
+    {
+        $sessionId = $request->session()->getId();
+        $userId = \Illuminate\Support\Facades\Auth::id();
+
+        return \App\Models\CartItem::with(['variant.product.images'])
+            ->where(function ($query) use ($userId, $sessionId) {
+                if ($userId) {
+                    $query->where('user_id', $userId);
+                } else {
+                    $query->where('session_id', $sessionId);
+                }
+            })
+            ->get();
+    }
+
+    protected function getNotifications($request)
+    {
+        $user = $request->user() ?: $request->user('admin');
+        
+        if (!$user) return [];
+
+        return $user->unreadNotifications()->take(10)->get();
     }
 }

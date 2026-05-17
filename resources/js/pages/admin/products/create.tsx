@@ -3,9 +3,25 @@ import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AdminLayout from '@/layouts/admin/admin-layout';
 import { ProductForm } from '@/components/admin/products/product-form';
+import { BreadcrumbItem } from '@/types';
 import admin from '@/routes/admin';
 
-export default function Create() {
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dashboard',
+        href: admin.dashboard().url,
+    },
+    {
+        title: 'Products',
+        href: admin.products.index().url,
+    },
+    {
+        title: 'Create Product',
+        href: admin.products.create().url,
+    },
+];
+
+export default function Create({ types = [] }: { types?: string[] }) {
     return (
         <>
             <Head title="Add Product" />
@@ -22,12 +38,12 @@ export default function Create() {
                     </div>
                 </div>
 
-                <ProductForm />
+                <ProductForm types={types} />
             </div>
         </>
     );
 }
 
 Create.layout = (page: React.ReactNode) => (
-    <AdminLayout children={page} />
+    <AdminLayout children={page} breadcrumbs={breadcrumbs} />
 );

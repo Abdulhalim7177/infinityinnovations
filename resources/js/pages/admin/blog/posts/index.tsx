@@ -11,7 +11,19 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import AdminLayout from '@/layouts/admin/admin-layout';
+import { BreadcrumbItem } from '@/types';
 import admin from '@/routes/admin';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dashboard',
+        href: admin.dashboard().url,
+    },
+    {
+        title: 'Blog Posts',
+        href: admin.blogPosts.index().url,
+    },
+];
 
 interface Post {
     id: number;
@@ -136,5 +148,5 @@ export default function Index({ posts }: { posts: Post[] }) {
 }
 
 Index.layout = (page: React.ReactNode) => (
-    <AdminLayout children={page} />
+    <AdminLayout children={page} breadcrumbs={breadcrumbs} />
 );

@@ -22,7 +22,19 @@ import {
 } from '@/components/ui/alert-dialog';
 import AdminLayout from '@/layouts/admin/admin-layout';
 import { Badge } from '@/components/ui/badge';
+import { BreadcrumbItem } from '@/types';
 import admin from '@/routes/admin';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dashboard',
+        href: admin.dashboard().url,
+    },
+    {
+        title: 'Products',
+        href: admin.products.index().url,
+    },
+];
 
 interface Product {
     id: number;
@@ -37,7 +49,7 @@ export default function Index({ products }: { products: Product[] }) {
     const { delete: destroy } = useForm();
 
     const deleteProduct = (id: number) => {
-        destroy(route('admin.products.destroy', id));
+        destroy(admin.products.destroy(id).url);
     };
 
     return (
@@ -50,7 +62,7 @@ export default function Index({ products }: { products: Product[] }) {
                         <p className="text-muted-foreground">Manage your product catalog</p>
                     </div>
                     <Button asChild>
-                        <Link href={route('admin.products.create')}>
+                        <Link href={admin.products.create().url}>
                             <Plus className="mr-2 h-4 w-4" />
                             Add Product
                         </Link>
@@ -93,12 +105,12 @@ export default function Index({ products }: { products: Product[] }) {
                                         <TableCell className="text-right">
                                             <div className="flex justify-end gap-2">
                                                 <Button variant="ghost" size="icon" asChild>
-                                                    <Link href={route('admin.products.show', product.id)}>
+                                                    <Link href={admin.products.show(product.id).url}>
                                                         <Eye className="h-4 w-4" />
                                                     </Link>
                                                 </Button>
                                                 <Button variant="ghost" size="icon" asChild>
-                                                    <Link href={route('admin.products.edit', product.id)}>
+                                                    <Link href={admin.products.edit(product.id).url}>
                                                         <Edit className="h-4 w-4" />
                                                     </Link>
                                                 </Button>
@@ -141,5 +153,5 @@ export default function Index({ products }: { products: Product[] }) {
 }
 
 Index.layout = (page: React.ReactNode) => (
-    <AdminLayout children={page} />
+    <AdminLayout children={page} breadcrumbs={breadcrumbs} />
 );

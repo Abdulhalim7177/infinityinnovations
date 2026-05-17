@@ -27,7 +27,7 @@ class StoreProductRequest extends FormRequest
             'slug' => 'required|string|max:255|unique:products,slug',
             'short_description' => 'required|string|max:255',
             'full_description' => 'required|string',
-            'type' => 'required|in:no_pain_pal,infinity_pad',
+            'type' => 'required|string|max:255',
             'category' => 'nullable|string|max:255',
             'is_active' => 'boolean',
             'impact_metric_label' => 'nullable|string|max:255',
@@ -41,7 +41,8 @@ class StoreProductRequest extends FormRequest
             'variants.*.low_stock_threshold' => 'required|integer|min:0',
             
             'images' => 'nullable|array',
-            'images.*.url' => 'required|string',
+            'images.*.url' => 'required_without:images.*.file|nullable|string',
+            'images.*.file' => 'required_without:images.*.url|nullable|image|max:10240',
             'images.*.alt_text' => 'nullable|string|max:255',
             'images.*.sort_order' => 'nullable|integer',
             

@@ -36,7 +36,7 @@ export default function Index({ posts, categories }: { posts: any, categories: a
                         <Card key={post.id} className="overflow-hidden group flex flex-col h-full rounded-3xl border-neutral-100 dark:border-neutral-800 hover:shadow-xl transition-all">
                             <Link href={resources.show(post.slug).url} className="block overflow-hidden aspect-video">
                                 <img 
-                                    src={post.featured_image || '/placeholder.png'} 
+                                    src={post.featured_image || 'https://placehold.co/600x400?text=Resources'} 
                                     alt={post.title}
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                 />

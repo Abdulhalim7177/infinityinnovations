@@ -4,6 +4,22 @@ import { Button } from '@/components/ui/button';
 import AdminLayout from '@/layouts/admin/admin-layout';
 import { BlogPostForm } from '@/components/admin/blog/posts/blog-post-form';
 import admin from '@/routes/admin';
+import { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dashboard',
+        href: admin.dashboard().url,
+    },
+    {
+        title: 'Blog Posts',
+        href: admin.blogPosts.index().url,
+    },
+    {
+        title: 'Create Post',
+        href: admin.blogPosts.create().url,
+    },
+];
 
 export default function Create({ categories, tags }: { categories: any[], tags: any[] }) {
     return (
@@ -29,5 +45,5 @@ export default function Create({ categories, tags }: { categories: any[], tags: 
 }
 
 Create.layout = (page: React.ReactNode) => (
-    <AdminLayout children={page} />
+    <AdminLayout children={page} breadcrumbs={breadcrumbs} />
 );

@@ -23,14 +23,14 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::guard('admin')->attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
+        if (Auth::guard('admin')->attempt(array_merge($credentials, ['is_active' => true]), $request->boolean('remember'))) {
+            // $request->session()->regenerate();
 
             return redirect()->route('admin.dashboard');
         }
 
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
+            'email' => 'The provided credentials do not match our records or the account is deactivated.',
         ])->onlyInput('email');
     }
 

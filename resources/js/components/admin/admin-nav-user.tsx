@@ -20,7 +20,7 @@ export function AdminNavUser() {
     const { state } = useSidebar();
     const isMobile = useIsMobile();
 
-    if (!auth.user) {
+    if (!auth.admin) {
         return null;
     }
 
@@ -33,7 +33,7 @@ export function AdminNavUser() {
                             size="lg"
                             className="group text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent"
                         >
-                            <UserInfo user={auth.user} />
+                            <UserInfo user={auth.admin} />
                             <ChevronsUpDown className="ml-auto size-4" />
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
@@ -48,7 +48,7 @@ export function AdminNavUser() {
                                   : 'bottom'
                         }
                     >
-                        <AdminUserMenuContent user={auth.user} />
+                        <AdminUserMenuContent user={auth.admin} />
                     </DropdownMenuContent>
                 </DropdownMenu>
             </SidebarMenuItem>

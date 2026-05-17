@@ -1,6 +1,6 @@
 import { useForm } from '@inertiajs/react';
-import { Loader2, Plus, Trash2 } from 'lucide-react';
-import { FormEventHandler } from 'react';
+import { Loader2, Plus, Trash2, Check, ChevronsUpDown } from 'lucide-react';
+import { FormEventHandler, useState, useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,21 +10,27 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { cn } from '@/lib/utils';
 import admin from '@/routes/admin';
 
 interface ProductFormProps {
     product?: any;
+    types?: string[];
 }
 
-export function ProductForm({ product }: ProductFormProps) {
+export function ProductForm({ product, types = [] }: ProductFormProps) {
     const isEditing = !!product;
+    const [customType, setCustomType] = useState('');
 
-    const { data, setData, post, put, processing, errors } = useForm({
+    const { data, setData, post, processing, errors } = useForm({
+        _method: isEditing ? 'PUT' : 'POST',
         name: product?.name || '',
         slug: product?.slug || '',
         short_description: product?.short_description || '',
         full_description: product?.full_description || '',
-        type: product?.type || 'no_pain_pal',
+        type: product?.type || '',
         category: product?.category || '',
         is_active: product?.is_active ?? false,
         impact_metric_label: product?.impact_metric_label || '',
@@ -37,13 +43,25 @@ export function ProductForm({ product }: ProductFormProps) {
         faqs: product?.faqs || [],
     });
 
+    // Combine default types with any new types passed from the backend, the original product type, AND the currently selected type
+    const availableTypes = Array.from(new Set([
+        'no_pain_pal', 
+        'infinity_pad', 
+        ...types, 
+        product?.type, 
+        data.type
+    ].filter(Boolean)));
+
     const handleSubmit: FormEventHandler = (e) => {
         e.preventDefault();
-        if (isEditing) {
-            put(admin.products.update(product.id).url);
-        } else {
-            post(admin.products.store().url);
-        }
+        const url = isEditing ? admin.products.update(product.id).url : admin.products.store().url;
+        
+        post(url, {
+            forceFormData: true,
+            onSuccess: () => {
+                // Success feedback is handled by controller redirect
+            },
+        });
     };
 
     const addVariant = () => {
@@ -66,7 +84,7 @@ export function ProductForm({ product }: ProductFormProps) {
     };
 
     const addImage = () => {
-        setData('images', [...data.images, { url: '', alt_text: '', sort_order: data.images.length }]);
+        setData('images', [...data.images, { url: '', file: null, alt_text: '', sort_order: data.images.length }]);
     };
 
     const removeImage = (index: number) => {
@@ -96,6 +114,25 @@ export function ProductForm({ product }: ProductFormProps) {
         newFaqs[index] = { ...newFaqs[index], [field]: value };
         setData('faqs', newFaqs);
     };
+
+    const handleFileChange = (index: number, file: File | null) => {
+        if (file && file.size > 10 * 1024 * 1024) {
+            alert(`File "${file.name}" is too large. Please upload an image smaller than 10MB.`);
+            return;
+        }
+
+        const newImages = [...data.images];
+        const previewUrl = file ? URL.createObjectURL(file) : '';
+        newImages[index] = { ...newImages[index], file, preview: previewUrl };
+        setData('images', newImages);
+    };
+
+    // Auto-generate slug from name if not editing
+    useEffect(() => {
+        if (!isEditing && data.name) {
+            setData('slug', data.name.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, ''));
+        }
+    }, [data.name]);
 
     return (
         <form onSubmit={handleSubmit} className="space-y-8 pb-10">
@@ -206,6 +243,7 @@ export function ProductForm({ product }: ProductFormProps) {
                                             <Label>Price (₦)</Label>
                                             <Input
                                                 type="number"
+                                                step="0.01"
                                                 value={variant.price}
                                                 onChange={(e) => updateVariant(index, 'price', e.target.value)}
                                                 placeholder="0.00"
@@ -292,15 +330,46 @@ export function ProductForm({ product }: ProductFormProps) {
 
                             <div className="space-y-2">
                                 <Label htmlFor="type">Product Type</Label>
-                                <Select value={data.type} onValueChange={(value) => setData('type', value)}>
-                                    <SelectTrigger>
-                                        <SelectValue placeholder="Select type" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="no_pain_pal">No Pain Pal</SelectItem>
-                                        <SelectItem value="infinity_pad">Infinity Pad</SelectItem>
-                                    </SelectContent>
-                                </Select>
+                                <div className="flex flex-col gap-2">
+                                    <Select value={data.type} onValueChange={(value) => setData('type', value)}>
+                                        <SelectTrigger>
+                                            <SelectValue placeholder="Select type" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {availableTypes.map((type) => (
+                                                <SelectItem key={type} value={type}>
+                                                    {type.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <div className="flex gap-2 mt-1">
+                                        <Input 
+                                            placeholder="Add new type..." 
+                                            value={customType} 
+                                            onChange={(e) => setCustomType(e.target.value)}
+                                            className="h-9"
+                                        />
+                                        <Button 
+                                            type="button" 
+                                            variant="secondary" 
+                                            className="px-3"
+                                            onClick={() => {
+                                                if (customType.trim()) {
+                                                    const formatted = customType.trim().toLowerCase().replace(/ /g, '_');
+                                                    setData('type', formatted);
+                                                    setCustomType('');
+                                                }
+                                            }}
+                                        >
+                                            Set
+                                        </Button>
+                                    </div>
+                                    <p className="text-[10px] text-muted-foreground">
+                                        Tip: Type a name and click "Set" to create a new category.
+                                    </p>
+                                </div>
+                                {errors.type && <p className="text-sm text-destructive">{errors.type}</p>}
                             </div>
 
                             <div className="space-y-2">
@@ -311,6 +380,7 @@ export function ProductForm({ product }: ProductFormProps) {
                                     onChange={(e) => setData('category', e.target.value)}
                                     placeholder="e.g., Medical Device"
                                 />
+                                {errors.category && <p className="text-sm text-destructive">{errors.category}</p>}
                             </div>
                         </CardContent>
                     </Card>
@@ -352,29 +422,49 @@ export function ProductForm({ product }: ProductFormProps) {
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {data.images.map((image: any, index: number) => (
-                                <div key={index} className="space-y-2 rounded-lg border p-4">
+                                <div key={index} className="space-y-4 rounded-lg border p-4">
                                     <div className="flex items-center justify-between">
-                                        <Label>Image URL</Label>
+                                        <h4 className="font-medium text-sm">Image #{index + 1}</h4>
                                         <Button type="button" variant="ghost" size="icon" onClick={() => removeImage(index)} className="text-destructive h-8 w-8">
                                             <Trash2 className="h-4 w-4" />
                                         </Button>
                                     </div>
-                                    <Input
-                                        value={image.url}
-                                        onChange={(e) => updateImage(index, 'url', e.target.value)}
-                                        placeholder="/images/..."
-                                        required
-                                    />
-                                    <Label>Alt Text</Label>
-                                    <Input
-                                        value={image.alt_text}
-                                        onChange={(e) => updateImage(index, 'alt_text', e.target.value)}
-                                    />
+                                    
+                                    <div className="flex gap-4">
+                                        {(image.preview || image.url) && (
+                                            <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border">
+                                                <img 
+                                                    src={image.preview || image.url} 
+                                                    alt="Preview" 
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            </div>
+                                        )}
+                                        <div className="flex-1 space-y-4">
+                                            <div className="space-y-2">
+                                                <Label>Upload Image</Label>
+                                                <Input
+                                                    type="file"
+                                                    accept="image/*"
+                                                    onChange={(e) => handleFileChange(index, e.target.files?.[0] || null)}
+                                                />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label>Alt Text</Label>
+                                                <Input
+                                                    value={image.alt_text}
+                                                    onChange={(e) => updateImage(index, 'alt_text', e.target.value)}
+                                                    placeholder="Product description for accessibility"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             ))}
                             {data.images.length === 0 && (
                                 <p className="text-sm text-center text-muted-foreground py-4">No images added.</p>
                             )}
+                            {errors.images && <p className="text-sm text-destructive">{errors.images}</p>}
                         </CardContent>
                     </Card>
 

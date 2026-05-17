@@ -5,6 +5,7 @@ import MarketingNavbar from '@/components/marketing-navbar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import productsRoutes from '@/routes/products';
 
 export default function Shop({ products }: { products: any[] }) {
     return (
@@ -22,9 +23,9 @@ export default function Shop({ products }: { products: any[] }) {
                 <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {products.map((product) => (
                         <Card key={product.id} className="overflow-hidden group flex flex-col h-full rounded-3xl border-neutral-100 dark:border-neutral-800">
-                            <Link href={product.type === 'no_pain_pal' ? '/nopainpal' : '/infinitypads'} className="block overflow-hidden aspect-square">
+                            <Link href={productsRoutes.show(product.slug).url} className="block overflow-hidden aspect-square">
                                 <img 
-                                    src={product.images[0]?.url || '/placeholder.png'} 
+                                    src={product.images[0]?.url || 'https://placehold.co/600x400?text=Product'} 
                                     alt={product.name}
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                 />
@@ -32,7 +33,7 @@ export default function Shop({ products }: { products: any[] }) {
                             <CardHeader>
                                 <div className="flex justify-between items-start mb-2">
                                     <Badge variant="outline">
-                                        {product.type === 'no_pain_pal' ? 'Medical Device' : 'Menstrual Health'}
+                                        {product.category || (product.type === 'no_pain_pal' ? 'Medical Device' : 'Menstrual Health')}
                                     </Badge>
                                     <div className="flex items-center text-yellow-500">
                                         <Star className="h-4 w-4 fill-current" />
@@ -40,7 +41,7 @@ export default function Shop({ products }: { products: any[] }) {
                                     </div>
                                 </div>
                                 <CardTitle className="text-xl group-hover:text-brand-blue transition-colors">
-                                    <Link href={product.type === 'no_pain_pal' ? '/nopainpal' : '/infinitypads'}>
+                                    <Link href={productsRoutes.show(product.slug).url}>
                                         {product.name}
                                     </Link>
                                 </CardTitle>
@@ -56,7 +57,7 @@ export default function Shop({ products }: { products: any[] }) {
                             </CardContent>
                             <CardFooter className="gap-2">
                                 <Button className="flex-1 rounded-full" asChild>
-                                    <Link href={product.type === 'no_pain_pal' ? '/nopainpal' : '/infinitypads'}>
+                                    <Link href={productsRoutes.show(product.slug).url}>
                                         View Details
                                     </Link>
                                 </Button>

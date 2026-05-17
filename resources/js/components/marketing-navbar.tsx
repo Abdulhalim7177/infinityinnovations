@@ -12,12 +12,13 @@ import {
 import { useState, useEffect } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { useAppearance } from '@/hooks/use-appearance';
+import { CartSheet } from '@/components/cart-sheet';
 import { dashboard, login, register, home, shop } from '@/routes';
 import productsRoutes from '@/routes/products';
 import resourcesRoutes from '@/routes/resources';
 
 export default function MarketingNavbar() {
-    const { auth } = usePage().props;
+    const { auth, navigation } = usePage<any>().props;
     const { resolvedAppearance, updateAppearance } = useAppearance();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -37,7 +38,12 @@ export default function MarketingNavbar() {
         { name: 'Mission', href: home().url + '#mission' },
     ];
 
-    const products = [
+    const products = navigation?.products?.map((p: any) => ({
+        name: p.name,
+        href: productsRoutes.show(p.slug).url,
+        icon: p.type === 'no_pain_pal' ? Activity : Droplets,
+        color: p.type === 'no_pain_pal' ? 'text-brand-blue' : 'text-brand-pink'
+    })) || [
         { name: 'No Pain Pal', href: productsRoutes.noPainPal().url, icon: Activity, color: 'text-brand-blue' },
         { name: 'Infinity Pads', href: productsRoutes.infinityPads().url, icon: Droplets, color: 'text-brand-pink' },
     ];
@@ -108,14 +114,20 @@ export default function MarketingNavbar() {
                     
                     <div className="h-4 w-px bg-neutral-200 dark:bg-neutral-800" />
                     
-                    {/* Theme Toggle */}
-                    <button 
-                        onClick={toggleTheme}
-                        className="p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors opacity-70 hover:opacity-100"
-                        title="Toggle theme"
-                    >
-                        {resolvedAppearance === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-                    </button>
+                    <div className="flex items-center gap-2">
+                        {/* Theme Toggle */}
+                        <button 
+                            onClick={toggleTheme}
+                            className="p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors opacity-70 hover:opacity-100"
+                            title="Toggle theme"
+                        >
+                            {resolvedAppearance === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                        </button>
+
+                        <CartSheet />
+                    </div>
+
+                    <div className="h-4 w-px bg-neutral-200 dark:bg-neutral-800" />
 
                     {auth.user ? (
                         <Link
@@ -141,6 +153,7 @@ export default function MarketingNavbar() {
 
                 {/* Mobile Menu Toggle */}
                 <div className="flex items-center gap-4 lg:hidden">
+                    <CartSheet />
                     <button 
                         onClick={toggleTheme}
                         className="p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"

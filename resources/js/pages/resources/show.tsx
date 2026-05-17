@@ -119,7 +119,7 @@ export default function Show({ post, relatedPosts }: { post: any, relatedPosts: 
                             {relatedPosts.map((rp) => (
                                 <Link key={rp.id} href={resources.show(rp.slug).url} className="group space-y-3">
                                     <div className="aspect-video rounded-2xl overflow-hidden border border-neutral-100 dark:border-neutral-800">
-                                        <img src={rp.featured_image || '/placeholder.png'} className="w-full h-full object-cover transition-transform group-hover:scale-105" alt={rp.title} />
+                                        <img src={rp.featured_image || 'https://placehold.co/600x400?text=Resources'} className="w-full h-full object-cover transition-transform group-hover:scale-105" alt={rp.title} />
                                     </div>
                                     <h4 className="font-bold line-clamp-2 group-hover:text-brand-blue transition-colors">{rp.title}</h4>
                                 </Link>

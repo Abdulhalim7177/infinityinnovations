@@ -48,6 +48,12 @@ class BlogPostController extends Controller
                 }
                 $post->tags()->sync($tagIds);
             }
+
+            // Notify all registered users if published
+            if ($post->status === 'published') {
+                $users = \App\Models\User::all();
+                \Illuminate\Support\Facades\Notification::send($users, new \App\Notifications\NewBlogPostNotification($post));
+            }
         });
 
         return redirect()->route('admin.blog-posts.index')
