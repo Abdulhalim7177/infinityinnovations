@@ -25,6 +25,18 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
 
+        // Store session ID before login attempt (before session regeneration)
+        \Illuminate\Support\Facades\Event::listen(
+            \Illuminate\Auth\Events\Attempting::class,
+            function ($event) {
+                $sessionId = request()->session()->getId();
+                // Store in session data (will be migrated to new session)
+                request()->session()->put('_old_session_id', $sessionId);
+                \Illuminate\Support\Facades\Log::info("Stored old session ID before login: {$sessionId}");
+            }
+        );
+
+        // Transfer cart after successful login
         \Illuminate\Support\Facades\Event::listen(
             \Illuminate\Auth\Events\Login::class,
             \App\Listeners\TransferGuestCartToUser::class

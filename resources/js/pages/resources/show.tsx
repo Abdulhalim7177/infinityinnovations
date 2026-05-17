@@ -1,6 +1,7 @@
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
-import { Calendar, User, ArrowLeft, MessageSquare, Tag, Facebook, Twitter, Linkedin, Heart } from 'lucide-react';
+import { Calendar, User, ArrowLeft, MessageSquare, Tag, Facebook, Twitter, Linkedin, Heart, Trash2 } from 'lucide-react';
 import MarketingNavbar from '@/components/marketing-navbar';
+import MarketingFooter from '@/components/marketing-footer';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -9,9 +10,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { login } from '@/routes';
 import resources from '@/routes/resources';
+import { router } from '@inertiajs/react';
 
 export default function Show({ post, relatedPosts }: { post: any, relatedPosts: any[] }) {
     const { auth } = usePage().props as any;
+    const isAdmin = auth.admin !== undefined && auth.admin !== null;
+    
     const { data, setData, post: storeComment, processing, reset, errors } = useForm({
         body: '',
         guest_name: '',
@@ -23,6 +27,12 @@ export default function Show({ post, relatedPosts }: { post: any, relatedPosts: 
         storeComment(resources.comment(post.slug).url, {
             onSuccess: () => reset(),
         });
+    };
+
+    const handleDeleteComment = (commentId: number) => {
+        if (confirm('Are you sure you want to delete this comment?')) {
+            router.delete(resources.comment.delete({ slug: post.slug, comment: commentId }).url);
+        }
     };
 
     return (
@@ -184,12 +194,30 @@ export default function Show({ post, relatedPosts }: { post: any, relatedPosts: 
                                     <div className="h-10 w-10 rounded-full bg-brand-blue/10 flex items-center justify-center shrink-0">
                                         <User className="h-5 w-5 text-brand-blue" />
                                     </div>
-                                    <div className="space-y-2">
-                                        <div className="flex items-center gap-2">
-                                            <span className="font-bold">{comment.user ? comment.user.name : comment.guest_name}</span>
-                                            <span className="text-[10px] text-muted-foreground">
-                                                {new Date(comment.created_at).toLocaleDateString()}
-                                            </span>
+                                    <div className="space-y-2 flex-1">
+                                        <div className="flex items-center justify-between">
+                                            <div className="flex items-center gap-2">
+                                                <span className="font-bold">{comment.user ? comment.user.name : comment.guest_name || 'Guest'}</span>
+                                                <span className="text-[10px] text-muted-foreground">
+                                                    {new Date(comment.created_at).toLocaleDateString()}
+                                                </span>
+                                                {comment.status === 'pending' && (
+                                                    <Badge variant="outline" className="text-[10px] px-2 py-0">Pending</Badge>
+                                                )}
+                                                {comment.status === 'rejected' && (
+                                                    <Badge variant="destructive" className="text-[10px] px-2 py-0">Rejected</Badge>
+                                                )}
+                                            </div>
+                                            {isAdmin && (
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    className="h-8 w-8 p-0 text-destructive hover:text-destructive hover:bg-destructive/10"
+                                                    onClick={() => handleDeleteComment(comment.id)}
+                                                >
+                                                    <Trash2 className="h-4 w-4" />
+                                                </Button>
+                                            )}
                                         </div>
                                         <p className="text-muted-foreground">{comment.body}</p>
                                         <button className="text-xs font-bold text-muted-foreground hover:text-brand-blue transition-colors flex items-center gap-1">
@@ -202,6 +230,8 @@ export default function Show({ post, relatedPosts }: { post: any, relatedPosts: 
                     </div>
                 )}
             </main>
+
+            <MarketingFooter />
         </div>
     );
 }

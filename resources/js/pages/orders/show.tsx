@@ -13,6 +13,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import AppLayout from '@/layouts/app-layout';
+import ordersRoutes from '@/routes/orders';
 
 export default function Show({ order }: { order: any }) {
     const getStatusBadge = (status: string) => {
@@ -33,7 +34,7 @@ export default function Show({ order }: { order: any }) {
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                         <Button variant="outline" size="icon" className="rounded-full h-10 w-10 border-neutral-100 dark:border-neutral-800" asChild>
-                            <Link href={route('orders.index')}>
+                            <Link href={ordersRoutes.index()}>
                                 <ChevronLeft className="h-5 w-5" />
                             </Link>
                         </Button>

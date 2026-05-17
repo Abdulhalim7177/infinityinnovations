@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Activity, Zap, CheckCircle2, Clock, ShieldAlert, Play } from 'lucide-react';
 import { useState } from 'react';
 import MarketingNavbar from '@/components/marketing-navbar';
+import MarketingFooter from '@/components/marketing-footer';
 import { useCart } from '@/hooks/use-cart';
 
 export default function NoPainPal({ product }: { product: any }) {
@@ -242,6 +243,8 @@ export default function NoPainPal({ product }: { product: any }) {
                     <Activity className="absolute -bottom-20 -right-20 h-96 w-96 text-white/10 rotate-12" />
                 </div>
             </main>
+
+            <MarketingFooter />
         </div>
     );
 }

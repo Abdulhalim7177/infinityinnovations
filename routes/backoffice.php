@@ -48,4 +48,4 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
     });
 });
 // Also add a non-prefixed route just in case
-Route::get('/admin-login', [AuthController::class, 'showLogin'])->name('admin.login.direct');
+Route::middleware('guest:admin')->get('/admin-login', [AuthController::class, 'showLogin'])->name('admin.login.direct');

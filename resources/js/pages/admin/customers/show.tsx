@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { ChevronLeft, Mail, Calendar, ShoppingCart, TrendingUp, User, Clock, CheckCircle2 } from 'lucide-react';
+import { ChevronLeft, Mail, Calendar, ShoppingCart, TrendingUp, User, Clock, CheckCircle2, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {

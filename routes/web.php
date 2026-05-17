@@ -24,6 +24,7 @@ Route::get('/infinitypads', fn() => redirect()->route('products.show', 'infinity
 Route::get('/resources', [StorefrontController::class, 'resources'])->name('resources.index');
 Route::get('/resources/{slug}', [StorefrontController::class, 'resource'])->name('resources.show');
 Route::post('/resources/{slug}/comment', [StorefrontController::class, 'storeComment'])->name('resources.comment');
+Route::delete('/resources/{slug}/comment/{comment}', [StorefrontController::class, 'deleteComment'])->name('resources.comment.delete');
 
 // Cart
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
@@ -31,10 +32,10 @@ Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
 Route::patch('/cart/{cart_item}', [CartController::class, 'update'])->name('cart.update');
 Route::delete('/cart/{cart_item}', [CartController::class, 'destroy'])->name('cart.destroy');
 
-// Checkout (Protected)
+// Checkout (Guest can view, auth required for order placement)
+Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::middleware(['auth'])->group(function () {
-    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
-    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
 });
 

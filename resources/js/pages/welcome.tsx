@@ -10,9 +10,13 @@ import {
     Droplets,
     Activity,
     Calendar,
-    ShoppingBag
+    ShoppingBag,
+    Mail,
+    Phone,
+    CheckCircle2
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import MarketingFooter from '@/components/marketing-footer';
 import AppLogoIcon from '@/components/app-logo-icon';
 import MarketingNavbar from '@/components/marketing-navbar';
 import { dashboard, login, register, home, shop } from '@/routes';
@@ -362,46 +366,80 @@ export default function Welcome({
                 </div>
             </section>
 
-            {/* Final CTA */}
+            {/* Contact & Partnership CTA */}
             <section className="mx-auto max-w-7xl px-6 pb-24">
-                <div className="relative overflow-hidden rounded-[2.5rem] bg-brand-moss py-20 px-6 text-center text-white dark:bg-brand-terracotta">
-                    <div className="relative z-10 mx-auto max-w-2xl">
-                        <h2 className="mb-6 text-4xl font-bold">Ready to Join the Revolution?</h2>
-                        <p className="mb-10 text-lg opacity-80">
-                            Support sustainable health and help us empower communities across Africa.
-                        </p>
-                        <Link 
-                            href={register().url}
-                            className="inline-flex rounded-full bg-white px-10 py-4 text-lg font-bold text-brand-moss transition-all hover:scale-105 active:scale-95 dark:text-brand-terracotta"
-                        >
-                            Get Started Now
-                        </Link>
+                <div className="grid gap-6 md:grid-cols-2">
+                    {/* Contact Us */}
+                    <div className="relative overflow-hidden rounded-[2.5rem] bg-brand-moss py-16 px-8 text-white dark:bg-brand-terracotta">
+                        <div className="relative z-10">
+                            <div className="mb-6 inline-flex items-center justify-center rounded-full bg-white/20 p-4">
+                                <Mail className="h-8 w-8" />
+                            </div>
+                            <h2 className="mb-4 text-3xl font-bold">Get in Touch</h2>
+                            <p className="mb-8 text-lg opacity-90 leading-relaxed">
+                                Have questions about our products? Need support? We're here to help you every step of the way.
+                            </p>
+                            <div className="space-y-4 mb-8">
+                                <a 
+                                    href="mailto:info@infinityinnovations.com"
+                                    className="flex items-center gap-3 text-white/90 hover:text-white transition-colors"
+                                >
+                                    <Mail className="h-5 w-5" />
+                                    <span>info@infinityinnovations.com</span>
+                                </a>
+                                <a 
+                                    href="tel:+1234567890"
+                                    className="flex items-center gap-3 text-white/90 hover:text-white transition-colors"
+                                >
+                                    <Phone className="h-5 w-5" />
+                                    <span>+1 (234) 567-890</span>
+                                </a>
+                            </div>
+                            <button className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-bold text-brand-moss transition-all hover:scale-105 active:scale-95 dark:text-brand-terracotta">
+                                Contact Us
+                                <ArrowRight className="h-5 w-5" />
+                            </button>
+                        </div>
+                        <div className="absolute top-0 left-0 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
+                        <div className="absolute bottom-0 right-0 h-48 w-48 translate-x-1/2 translate-y-1/2 rounded-full bg-black/10 blur-3xl" />
                     </div>
-                    {/* Background decorative elements */}
-                    <div className="absolute top-0 left-0 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
-                    <div className="absolute bottom-0 right-0 h-64 w-64 translate-x-1/2 translate-y-1/2 rounded-full bg-black/10 blur-3xl" />
+
+                    {/* Become a Distributor */}
+                    <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand-blue to-brand-sky py-16 px-8 text-white">
+                        <div className="relative z-10">
+                            <div className="mb-6 inline-flex items-center justify-center rounded-full bg-white/20 p-4">
+                                <Globe className="h-8 w-8" />
+                            </div>
+                            <h2 className="mb-4 text-3xl font-bold">Become Our Distributor</h2>
+                            <p className="mb-8 text-lg opacity-90 leading-relaxed">
+                                Join our mission to bring sustainable health solutions to communities. Partner with us for growth and impact.
+                            </p>
+                            <ul className="space-y-3 mb-8">
+                                <li className="flex items-start gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
+                                    <span>Exclusive territory rights</span>
+                                </li>
+                                <li className="flex items-start gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
+                                    <span>Marketing & training support</span>
+                                </li>
+                                <li className="flex items-start gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
+                                    <span>Competitive pricing & margins</span>
+                                </li>
+                            </ul>
+                            <button className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-bold text-brand-blue transition-all hover:scale-105 active:scale-95">
+                                Start Discussion
+                                <ArrowRight className="h-5 w-5" />
+                            </button>
+                        </div>
+                        <div className="absolute top-0 right-0 h-48 w-48 translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
+                        <div className="absolute bottom-0 left-0 h-48 w-48 -translate-x-1/2 translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
+                    </div>
                 </div>
             </section>
 
-            {/* Footer */}
-            <footer className="border-t border-neutral-100 py-12 dark:border-neutral-800">
-                <div className="mx-auto max-w-7xl px-6">
-                    <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
-                        <div className="flex items-center gap-2">
-                            <AppLogoIcon className="h-6 w-6 text-brand-moss dark:text-brand-mint" />
-                            <span className="font-bold">Infinity Innovations</span>
-                        </div>
-                        <div className="flex gap-8 text-sm opacity-60">
-                            <a href="#" className="hover:text-brand-moss dark:hover:text-brand-mint">Privacy Policy</a>
-                            <a href="#" className="hover:text-brand-moss dark:hover:text-brand-mint">Terms of Service</a>
-                            <a href="#" className="hover:text-brand-moss dark:hover:text-brand-mint">Contact</a>
-                        </div>
-                        <p className="text-sm opacity-40">
-                            © 2026 Infinity Innovations. All rights reserved.
-                        </p>
-                    </div>
-                </div>
-            </footer>
+            <MarketingFooter />
         </div>
     );
 }

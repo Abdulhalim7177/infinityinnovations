@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Droplets, ShieldCheck, Leaf, Globe, Heart, Recycle, X, CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
 import MarketingNavbar from '@/components/marketing-navbar';
+import MarketingFooter from '@/components/marketing-footer';
 import { useCart } from '@/hooks/use-cart';
 
 export default function InfinityPads({ product }: { product: any }) {
@@ -229,6 +230,8 @@ export default function InfinityPads({ product }: { product: any }) {
                     <Droplets className="absolute -bottom-20 -right-20 h-96 w-96 opacity-10 rotate-12 text-white" />
                 </div>
             </main>
+
+            <MarketingFooter />
         </div>
     );
 }

@@ -12,7 +12,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
-import { orders as ordersRoutes } from '@/routes';
+import ordersRoutes from '@/routes/orders';
 
 export default function Index({ orders }: { orders: any }) {
     const getStatusBadge = (status: string) => {
@@ -71,7 +71,7 @@ export default function Index({ orders }: { orders: any }) {
                                             <TableCell className="py-4 font-black text-brand-moss">₦{parseFloat(order.total_amount).toLocaleString()}</TableCell>
                                             <TableCell className="text-right px-6 py-4">
                                                 <Button variant="ghost" size="sm" className="rounded-full hover:bg-brand-moss/10 hover:text-brand-moss" asChild>
-                                                    <Link href={route('orders.show', order.id)}>
+                                                    <Link href={ordersRoutes.show(order.id)}>
                                                         View <ChevronRight className="ml-1 h-3 w-3" />
                                                     </Link>
                                                 </Button>

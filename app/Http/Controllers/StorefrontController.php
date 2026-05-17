@@ -42,7 +42,7 @@ class StorefrontController extends Controller
     public function resource(string $slug): Response
     {
         $post = BlogPost::with(['category', 'author', 'tags', 'comments' => function($query) {
-                $query->where('status', 'approved')->with('user')->latest();
+                $query->with('user')->latest();
             }])
             ->where('slug', $slug)
             ->where('status', 'published')
@@ -96,6 +96,21 @@ class StorefrontController extends Controller
         $post->comments()->create($commentData);
 
         return back()->with('success', 'Your comment has been submitted and is awaiting moderation.');
+    }
+
+    public function deleteComment(string $slug, int $commentId): \Illuminate\Http\RedirectResponse
+    {
+        // Only admin users can delete comments
+        if (!auth()->guard('admin')->check()) {
+            abort(403, 'Unauthorized');
+        }
+
+        $post = BlogPost::where('slug', $slug)->firstOrFail();
+        $comment = $post->comments()->findOrFail($commentId);
+        
+        $comment->delete();
+
+        return back()->with('success', 'Comment deleted successfully.');
     }
 
     public function noPainPal(): Response

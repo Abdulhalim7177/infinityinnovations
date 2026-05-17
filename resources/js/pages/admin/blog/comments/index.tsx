@@ -31,7 +31,9 @@ interface Comment {
     status: 'pending' | 'approved' | 'rejected';
     created_at: string;
     post: { title: string, slug: string };
-    user: { name: string, email: string };
+    user: { name: string, email: string } | null;
+    guest_name?: string;
+    guest_email?: string;
 }
 
 export default function Index({ comments }: { comments: Comment[] }) {
@@ -102,8 +104,12 @@ export default function Index({ comments }: { comments: Comment[] }) {
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex flex-col">
-                                                <span className="font-medium">{comment.user.name}</span>
-                                                <span className="text-xs text-muted-foreground">{comment.user.email}</span>
+                                                <span className="font-medium">
+                                                    {comment.user ? comment.user.name : (comment.guest_name || 'Guest')}
+                                                </span>
+                                                <span className="text-xs text-muted-foreground">
+                                                    {comment.user ? comment.user.email : (comment.guest_email || 'N/A')}
+                                                </span>
                                             </div>
                                         </TableCell>
                                         <TableCell>

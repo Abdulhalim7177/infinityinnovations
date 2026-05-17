@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Calendar, User, ArrowRight, MessageSquare, Tag } from 'lucide-react';
 import MarketingNavbar from '@/components/marketing-navbar';
+import MarketingFooter from '@/components/marketing-footer';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -93,6 +94,8 @@ export default function Index({ posts, categories }: { posts: any, categories: a
                     </div>
                 )}
             </main>
+
+            <MarketingFooter />
         </div>
     );
 }

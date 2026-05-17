@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import { ShoppingBag, ArrowRight, Star } from 'lucide-react';
 import MarketingNavbar from '@/components/marketing-navbar';
+import MarketingFooter from '@/components/marketing-footer';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -69,6 +70,8 @@ export default function Shop({ products }: { products: any[] }) {
                     ))}
                 </div>
             </main>
+
+            <MarketingFooter />
         </div>
     );
 }
