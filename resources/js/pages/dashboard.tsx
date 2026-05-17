@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { ShoppingBag, Clock, CheckCircle2, Package, ArrowRight, ExternalLink } from 'lucide-react';
+import { ShoppingBag, Clock, CheckCircle2, Package, ArrowRight, ExternalLink, Eye } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
     Table,
@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { dashboard, shop } from '@/routes';
 import resources from '@/routes/resources';
+import ordersRoutes from '@/routes/orders';
 
 export default function Dashboard({ orders, stats }: { orders: any[], stats: any }) {
     const getStatusBadge = (status: string) => {
@@ -105,7 +106,7 @@ export default function Dashboard({ orders, stats }: { orders: any[], stats: any
                                                     </TableCell>
                                                     <TableCell className="text-right">
                                                         <Button variant="ghost" size="icon" asChild>
-                                                            <Link href={route('orders.show', order.id)}>
+                                                            <Link href={ordersRoutes.show(order.id).url}>
                                                                 <Eye className="h-4 w-4" />
                                                             </Link>
                                                         </Button>

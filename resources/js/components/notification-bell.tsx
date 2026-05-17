@@ -12,6 +12,9 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import userNotifications from '@/routes/notifications';
 import adminNotifications from '@/routes/admin/notifications';
+import admin from '@/routes/admin';
+import { dashboard } from '@/routes';
+import resources from '@/routes/resources';
 
 export function NotificationBell() {
     const { auth } = usePage().props as any;
@@ -44,12 +47,12 @@ export function NotificationBell() {
         const data = notification.data;
         if (data.type === 'new_order' || data.type === 'order_status_update') {
             if (isAdmin) {
-                router.visit(route('admin.orders.show', data.order_id));
+                router.visit(admin.orders.show(data.order_id).url);
             } else {
-                router.visit(route('dashboard')); // Users track orders on their dashboard
+                router.visit(dashboard().url); // Users track orders on their dashboard
             }
         } else if (data.type === 'new_blog_post') {
-            router.visit(route('resources.show', data.slug));
+            router.visit(resources.show(data.slug).url);
         }
     };
 
