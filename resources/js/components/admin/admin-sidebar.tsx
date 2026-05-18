@@ -54,7 +54,7 @@ const adminNavItems: NavItem[] = [
     },
     {
         title: 'Reviews',
-        href: '#', // TODO: Implement reviews
+        href: admin.reviews.index().url,
         icon: Star,
     },
     {
@@ -64,7 +64,7 @@ const adminNavItems: NavItem[] = [
     },
     {
         title: 'Settings',
-        href: '#', // TODO: Implement settings
+        href: admin.settings.index().url,
         icon: Settings,
     },
 ];

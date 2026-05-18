@@ -119,8 +119,22 @@ class StorefrontController extends Controller
             ->where('slug', 'no-pain-pal')
             ->firstOrFail();
 
+        // Load approved reviews with user info
+        $reviews = \App\Models\ProductReview::with('user')
+            ->where('product_id', $product->id)
+            ->where('status', 'approved')
+            ->latest()
+            ->get();
+
+        // Calculate average rating
+        $averageRating = $reviews->avg('rating');
+        $totalReviews = $reviews->count();
+
         return Inertia::render('products/no-pain-pal', [
             'product' => $product,
+            'reviews' => $reviews,
+            'averageRating' => round($averageRating ?: 0, 1),
+            'totalReviews' => $totalReviews,
         ]);
     }
 
@@ -130,8 +144,22 @@ class StorefrontController extends Controller
             ->where('slug', 'infinity-pad')
             ->firstOrFail();
 
+        // Load approved reviews with user info
+        $reviews = \App\Models\ProductReview::with('user')
+            ->where('product_id', $product->id)
+            ->where('status', 'approved')
+            ->latest()
+            ->get();
+
+        // Calculate average rating
+        $averageRating = $reviews->avg('rating');
+        $totalReviews = $reviews->count();
+
         return Inertia::render('products/infinity-pads', [
             'product' => $product,
+            'reviews' => $reviews,
+            'averageRating' => round($averageRating ?: 0, 1),
+            'totalReviews' => $totalReviews,
         ]);
     }
 
@@ -141,6 +169,17 @@ class StorefrontController extends Controller
             ->where('slug', $slug)
             ->where('is_active', true)
             ->firstOrFail();
+
+        // Load approved reviews with user info
+        $reviews = \App\Models\ProductReview::with('user')
+            ->where('product_id', $product->id)
+            ->where('status', 'approved')
+            ->latest()
+            ->get();
+
+        // Calculate average rating
+        $averageRating = $reviews->avg('rating');
+        $totalReviews = $reviews->count();
 
         // Redirect to specific routes for flagship products if desired, 
         // or just render their specialized views here.
@@ -154,6 +193,9 @@ class StorefrontController extends Controller
 
         return Inertia::render($view, [
             'product' => $product,
+            'reviews' => $reviews,
+            'averageRating' => round($averageRating ?: 0, 1),
+            'totalReviews' => $totalReviews,
         ]);
     }
 

@@ -26,6 +26,9 @@ Route::get('/resources/{slug}', [StorefrontController::class, 'resource'])->name
 Route::post('/resources/{slug}/comment', [StorefrontController::class, 'storeComment'])->name('resources.comment');
 Route::delete('/resources/{slug}/comment/{comment}', [StorefrontController::class, 'deleteComment'])->name('resources.comment.delete');
 
+// Product Reviews
+Route::post('/products/{slug}/reviews', [\App\Http\Controllers\ProductController::class, 'storeReview'])->name('products.reviews.store');
+
 // Cart
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart', [CartController::class, 'store'])->name('cart.store');

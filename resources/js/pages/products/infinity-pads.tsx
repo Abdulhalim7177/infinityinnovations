@@ -4,9 +4,10 @@ import { Droplets, ShieldCheck, Leaf, Globe, Heart, Recycle, X, CheckCircle2 } f
 import { useState } from 'react';
 import MarketingNavbar from '@/components/marketing-navbar';
 import MarketingFooter from '@/components/marketing-footer';
+import ProductReviews from '@/components/product-reviews';
 import { useCart } from '@/hooks/use-cart';
 
-export default function InfinityPads({ product }: { product: any }) {
+export default function InfinityPads({ product, reviews = [], averageRating = 0, totalReviews = 0 }: { product: any; reviews?: any[]; averageRating?: number; totalReviews?: number }) {
     const { addToCart } = useCart();
     const [activeImage, setActiveImage] = useState(product.images[0]?.url || 'https://placehold.co/600x400?text=Infinity+Pads');
     const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
@@ -228,6 +229,16 @@ export default function InfinityPads({ product }: { product: any }) {
                         </div>
                     </div>
                     <Droplets className="absolute -bottom-20 -right-20 h-96 w-96 opacity-10 rotate-12 text-white" />
+                </div>
+
+                {/* Reviews Section */}
+                <div className="mt-24">
+                    <ProductReviews
+                        productSlug={product.slug}
+                        reviews={reviews}
+                        averageRating={averageRating}
+                        totalReviews={totalReviews}
+                    />
                 </div>
             </main>
 

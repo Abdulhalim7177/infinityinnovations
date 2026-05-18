@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductReviewController;
+use App\Http\Controllers\Admin\SettingController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -34,6 +36,18 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::resource('orders', OrderController::class)->only(['index', 'show', 'update', 'destroy']);
         Route::resource('customers', CustomerController::class)->only(['index', 'show', 'destroy']);
         Route::get('/reports', [\App\Http\Controllers\Admin\ReportController::class, 'index'])->name('reports.index');
+
+        // Reviews Management
+        Route::prefix('reviews')->group(function () {
+            Route::get('/', [ProductReviewController::class, 'index'])->name('reviews.index');
+            Route::patch('{review}/approve', [ProductReviewController::class, 'approve'])->name('reviews.approve');
+            Route::patch('{review}/reject', [ProductReviewController::class, 'reject'])->name('reviews.reject');
+            Route::delete('{review}', [ProductReviewController::class, 'destroy'])->name('reviews.destroy');
+        });
+
+        // Settings
+        Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+        Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
 
         // Blog Management
         Route::prefix('blog')->group(function () {

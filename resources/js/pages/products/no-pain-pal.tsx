@@ -4,9 +4,10 @@ import { Activity, Zap, CheckCircle2, Clock, ShieldAlert, Play } from 'lucide-re
 import { useState } from 'react';
 import MarketingNavbar from '@/components/marketing-navbar';
 import MarketingFooter from '@/components/marketing-footer';
+import ProductReviews from '@/components/product-reviews';
 import { useCart } from '@/hooks/use-cart';
 
-export default function NoPainPal({ product }: { product: any }) {
+export default function NoPainPal({ product, reviews = [], averageRating = 0, totalReviews = 0 }: { product: any; reviews?: any[]; averageRating?: number; totalReviews?: number }) {
     const { addToCart } = useCart();
     const [activeMedia, setActiveMedia] = useState({ type: 'image', url: product.images[0]?.url || 'https://placehold.co/600x400?text=No+Pain+Pal' });
     const [isPlayingDemo, setIsPlayingDemo] = useState(false);
@@ -241,6 +242,16 @@ export default function NoPainPal({ product }: { product: any }) {
                         </div>
                     </div>
                     <Activity className="absolute -bottom-20 -right-20 h-96 w-96 text-white/10 rotate-12" />
+                </div>
+
+                {/* Reviews Section */}
+                <div className="mt-24">
+                    <ProductReviews
+                        productSlug={product.slug}
+                        reviews={reviews}
+                        averageRating={averageRating}
+                        totalReviews={totalReviews}
+                    />
                 </div>
             </main>
 
