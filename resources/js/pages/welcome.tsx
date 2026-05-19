@@ -13,7 +13,11 @@ import {
     ShoppingBag,
     Mail,
     Phone,
-    CheckCircle2
+    CheckCircle2,
+    MessageCircle,
+    ArrowUp,
+    Instagram,
+    Facebook
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import MarketingFooter from '@/components/marketing-footer';
@@ -25,6 +29,14 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { index as resourcesIndex, show as resourcesShow } from '@/routes/resources';
 import { useCart } from '@/hooks/use-cart';
+import { socialLinks, whatsappMessages } from '@/lib/whatsapp';
+
+// TikTok icon component
+const TikTokIcon = ({ className }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+    </svg>
+);
 
 export default function Welcome({
     products = [],
@@ -36,13 +48,21 @@ export default function Welcome({
     const { auth } = usePage().props;
     const { addToCart } = useCart();
     const [scrolled, setScrolled] = useState(false);
+    const [showBackToTop, setShowBackToTop] = useState(false);
 
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 20);
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 20);
+            setShowBackToTop(window.scrollY > 400);
+        };
         window.addEventListener('scroll', handleScroll);
 
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
     const navLinks = [
         { name: 'Impact', href: '#impact' },
@@ -381,24 +401,80 @@ export default function Welcome({
                             </p>
                             <div className="space-y-4 mb-8">
                                 <a 
-                                    href="mailto:info@infinityinnovations.com"
+                                    href={`mailto:${socialLinks.email.info}`}
                                     className="flex items-center gap-3 text-white/90 hover:text-white transition-colors"
                                 >
                                     <Mail className="h-5 w-5" />
-                                    <span>info@infinityinnovations.com</span>
+                                    <span className="text-sm">{socialLinks.email.info}</span>
                                 </a>
                                 <a 
-                                    href="tel:+1234567890"
+                                    href={`mailto:${socialLinks.email.founder}`}
+                                    className="flex items-center gap-3 text-white/90 hover:text-white transition-colors"
+                                >
+                                    <Mail className="h-5 w-5" />
+                                    <span className="text-sm">{socialLinks.email.founder}</span>
+                                </a>
+                                <a 
+                                    href="tel:+2348094460001"
                                     className="flex items-center gap-3 text-white/90 hover:text-white transition-colors"
                                 >
                                     <Phone className="h-5 w-5" />
-                                    <span>+1 (234) 567-890</span>
+                                    <span>+234 809 446 0001</span>
                                 </a>
                             </div>
-                            <button className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-bold text-brand-moss transition-all hover:scale-105 active:scale-95 dark:text-brand-terracotta">
+                            
+                            {/* Social Media Links */}
+                            <div className="mb-8">
+                                <p className="text-sm font-semibold mb-3 opacity-90">Follow Us:</p>
+                                <div className="flex gap-3">
+                                    <a
+                                        href={socialLinks.instagram}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                                        aria-label="Instagram"
+                                    >
+                                        <Instagram className="h-5 w-5" />
+                                    </a>
+                                    <a
+                                        href={socialLinks.tiktok}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                                        aria-label="TikTok"
+                                    >
+                                        <TikTokIcon className="h-5 w-5" />
+                                    </a>
+                                    <a
+                                        href={socialLinks.facebook}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                                        aria-label="Facebook"
+                                    >
+                                        <Facebook className="h-5 w-5" />
+                                    </a>
+                                    <a
+                                        href={socialLinks.whatsapp}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                                        aria-label="WhatsApp"
+                                    >
+                                        <MessageCircle className="h-5 w-5" />
+                                    </a>
+                                </div>
+                            </div>
+
+                            <a 
+                                href={socialLinks.whatsapp}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-bold text-brand-moss transition-all hover:scale-105 active:scale-95 dark:text-brand-terracotta"
+                            >
                                 Contact Us
                                 <ArrowRight className="h-5 w-5" />
-                            </button>
+                            </a>
                         </div>
                         <div className="absolute top-0 left-0 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
                         <div className="absolute bottom-0 right-0 h-48 w-48 translate-x-1/2 translate-y-1/2 rounded-full bg-black/10 blur-3xl" />
@@ -428,16 +504,46 @@ export default function Welcome({
                                     <span>Competitive pricing & margins</span>
                                 </li>
                             </ul>
-                            <button className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-bold text-brand-blue transition-all hover:scale-105 active:scale-95">
+                            <a 
+                                href={socialLinks.whatsapp}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-bold text-brand-blue transition-all hover:scale-105 active:scale-95"
+                            >
                                 Start Discussion
                                 <ArrowRight className="h-5 w-5" />
-                            </button>
+                            </a>
                         </div>
                         <div className="absolute top-0 right-0 h-48 w-48 translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
                         <div className="absolute bottom-0 left-0 h-48 w-48 -translate-x-1/2 translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
                     </div>
                 </div>
             </section>
+
+            {/* Floating WhatsApp Button */}
+            <a
+                href={socialLinks.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition-all hover:scale-110 hover:bg-green-600 active:scale-95"
+                aria-label="Chat on WhatsApp"
+            >
+                <MessageCircle className="h-6 w-6" />
+            </a>
+
+            {/* Back to Top Button */}
+            {showBackToTop && (
+                <motion.button
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    onClick={scrollToTop}
+                    className="fixed bottom-6 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-moss text-white shadow-lg transition-all hover:scale-110 hover:bg-brand-moss/90 active:scale-95 dark:bg-brand-mint dark:text-neutral-900 dark:hover:bg-brand-mint/90"
+                    aria-label="Back to top"
+                >
+                    <ArrowUp className="h-5 w-5" />
+                </motion.button>
+            )}
 
             <MarketingFooter />
         </div>
