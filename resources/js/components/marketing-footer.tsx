@@ -1,8 +1,16 @@
 import { Link } from '@inertiajs/react';
 import AppLogoIcon from '@/components/app-logo-icon';
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
+import { Facebook, Instagram, Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
 import { home, shop } from '@/routes';
 import resources from '@/routes/resources';
+import { socialLinks } from '@/lib/whatsapp';
+
+// TikTok icon component
+const TikTokIcon = ({ className }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+    </svg>
+);
 
 export default function MarketingFooter() {
     const currentYear = new Date().getFullYear();
@@ -22,36 +30,40 @@ export default function MarketingFooter() {
                         </p>
                         <div className="flex gap-3">
                             <a
-                                href="https://facebook.com"
+                                href={socialLinks.instagram}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-brand-moss hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-brand-mint dark:hover:text-neutral-900"
-                            >
-                                <Facebook className="h-4 w-4" />
-                            </a>
-                            <a
-                                href="https://twitter.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-brand-moss hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-brand-mint dark:hover:text-neutral-900"
-                            >
-                                <Twitter className="h-4 w-4" />
-                            </a>
-                            <a
-                                href="https://instagram.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-brand-moss hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-brand-mint dark:hover:text-neutral-900"
+                                aria-label="Instagram"
                             >
                                 <Instagram className="h-4 w-4" />
                             </a>
                             <a
-                                href="https://linkedin.com"
+                                href={socialLinks.tiktok}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-brand-moss hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-brand-mint dark:hover:text-neutral-900"
+                                aria-label="TikTok"
                             >
-                                <Linkedin className="h-4 w-4" />
+                                <TikTokIcon className="h-4 w-4" />
+                            </a>
+                            <a
+                                href={socialLinks.facebook}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-brand-moss hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-brand-mint dark:hover:text-neutral-900"
+                                aria-label="Facebook"
+                            >
+                                <Facebook className="h-4 w-4" />
+                            </a>
+                            <a
+                                href={socialLinks.whatsapp}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-green-600 hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-green-600"
+                                aria-label="WhatsApp"
+                            >
+                                <MessageCircle className="h-4 w-4" />
                             </a>
                         </div>
                     </div>
@@ -148,27 +160,34 @@ export default function MarketingFooter() {
                         <ul className="space-y-3 text-sm">
                             <li className="flex items-start gap-2 text-muted-foreground">
                                 <Mail className="mt-0.5 h-4 w-4 shrink-0" />
-                                <a
-                                    href="mailto:info@infinityinnovations.com"
-                                    className="transition-colors hover:text-brand-moss dark:hover:text-brand-mint"
-                                >
-                                    info@infinityinnovations.com
-                                </a>
+                                <div className="flex flex-col gap-1">
+                                    <a
+                                        href={`mailto:${socialLinks.email.info}`}
+                                        className="transition-colors hover:text-brand-moss dark:hover:text-brand-mint"
+                                    >
+                                        {socialLinks.email.info}
+                                    </a>
+                                    <a
+                                        href={`mailto:${socialLinks.email.founder}`}
+                                        className="transition-colors hover:text-brand-moss dark:hover:text-brand-mint"
+                                    >
+                                        {socialLinks.email.founder}
+                                    </a>
+                                </div>
                             </li>
                             <li className="flex items-start gap-2 text-muted-foreground">
                                 <Phone className="mt-0.5 h-4 w-4 shrink-0" />
                                 <a
-                                    href="tel:+1234567890"
+                                    href="tel:+2348094460001"
                                     className="transition-colors hover:text-brand-moss dark:hover:text-brand-mint"
                                 >
-                                    +1 (234) 567-890
+                                    +234 809 446 0001
                                 </a>
                             </li>
                             <li className="flex items-start gap-2 text-muted-foreground">
                                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                                 <span>
-                                    123 Innovation Street<br />
-                                    Tech City, TC 12345
+                                    Nigeria
                                 </span>
                             </li>
                         </ul>

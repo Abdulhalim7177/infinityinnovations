@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BlogCommentController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\PaymentMethodController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductReviewController;
 use App\Http\Controllers\Admin\SettingController;
@@ -48,6 +49,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         // Settings
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+
+        // Payment Methods
+        Route::get('/payment-methods', [PaymentMethodController::class, 'index'])->name('paymentMethods.index');
+        Route::patch('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'update'])->name('paymentMethods.update');
+        Route::post('/payment-methods/{paymentMethod}/toggle', [PaymentMethodController::class, 'toggleStatus'])->name('paymentMethods.toggle');
 
         // Blog Management
         Route::prefix('blog')->group(function () {

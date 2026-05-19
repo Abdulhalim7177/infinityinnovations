@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\PaymentMethod;
+use App\Notifications\OrderConfirmationNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -44,9 +46,12 @@ class CheckoutController extends Controller
         }
 
         // Requirement 8: Authentication State Awareness
+        $paymentMethods = PaymentMethod::active()->get();
+
         return Inertia::render('checkout/index', [
             'cartItems' => $cartItems,
             'user' => Auth::user(), // null for guests, user object for authenticated users
+            'paymentMethods' => $paymentMethods,
         ]);
     }
 
@@ -76,6 +81,8 @@ class CheckoutController extends Controller
             'address' => 'required|string',
             'city' => 'required|string|max:100',
             'state' => 'required|string|max:100',
+            'payment_method_id' => 'required|exists:payment_methods,id',
+            'payment_proof' => 'nullable|string', // For manual payments
         ]);
 
         $sessionId = $request->session()->getId();
@@ -101,7 +108,9 @@ class CheckoutController extends Controller
         $totalAmount = $subtotal + $shippingFee;
 
         try {
-            $order = DB::transaction(function () use ($request, $userId, $cartItems, $subtotal, $shippingFee, $totalAmount) {
+            $paymentMethod = PaymentMethod::findOrFail($request->payment_method_id);
+
+            $order = DB::transaction(function () use ($request, $userId, $cartItems, $subtotal, $shippingFee, $totalAmount, $paymentMethod) {
                 $order = Order::create([
                     'user_id' => $userId,
                     'reference' => 'INF-' . strtoupper(Str::random(10)),
@@ -110,8 +119,10 @@ class CheckoutController extends Controller
                     'shipping_fee' => $shippingFee,
                     'total_amount' => $totalAmount,
                     'shipping_details' => $request->only(['name', 'email', 'phone', 'address', 'city', 'state']),
-                    'payment_provider' => 'paystack',
-                    'payment_status' => 'pending',
+                    'payment_method_id' => $paymentMethod->id,
+                    'payment_provider' => $paymentMethod->name,
+                    'payment_status' => $paymentMethod->isManual() ? 'pending' : 'pending',
+                    'payment_proof' => $request->payment_proof,
                 ]);
 
                 foreach ($cartItems as $item) {
@@ -125,12 +136,15 @@ class CheckoutController extends Controller
                         'quantity' => $item->quantity,
                     ]);
 
-                    // Update stock (optional but recommended)
+                    // Update stock
                     $item->variant->decrement('stock_quantity', $item->quantity);
                 }
 
                 // Clear Cart
                 CartItem::whereIn('id', $cartItems->pluck('id')->toArray())->delete();
+
+                // Send order confirmation email
+                Auth::user()->notify(new OrderConfirmationNotification($order));
 
                 // Notify Admins
                 $superAdmins = \App\Models\AdminUser::where('role', 'super_admin')->get();
@@ -139,8 +153,6 @@ class CheckoutController extends Controller
                 return $order;
             });
 
-            // Here we would normally initiate Paystack and redirect to their payment page
-            // For now, we'll redirect to a "Success" or "Review" page
             return redirect()->route('checkout.success', ['order' => $order->reference]);
         } catch (\Exception $e) {
             // Requirement 9: Error Handling

@@ -58,6 +58,11 @@ const adminNavItems: NavItem[] = [
         icon: Star,
     },
     {
+        title: 'Payment Methods',
+        href: admin.paymentMethods.index().url,
+        icon: Settings,
+    },
+    {
         title: 'Reports',
         href: admin.reports.index().url,
         icon: BarChart3,

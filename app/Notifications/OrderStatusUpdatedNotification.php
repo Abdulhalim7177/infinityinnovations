@@ -2,37 +2,49 @@
 
 namespace App\Notifications;
 
+use App\Models\Order;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class OrderStatusUpdatedNotification extends Notification
+class OrderStatusUpdatedNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    /**
-     * Create a new notification instance.
-     */
-    protected $order;
-
-    public function __construct($order)
+    public function __construct(public Order $order, public string $oldStatus)
     {
-        $this->order = $order;
     }
 
-    public function via($notifiable): array
+    public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['mail'];
     }
 
-    public function toArray($notifiable): array
+    public function toMail(object $notifiable): MailMessage
     {
-        return [
-            'type' => 'order_status_update',
-            'order_id' => $this->order->id,
-            'reference' => $this->order->reference,
-            'status' => $this->order->status,
-            'message' => 'Your order #' . $this->order->reference . ' status has been updated to ' . strtoupper($this->order->status),
-        ];
-    }}
+        $message = (new MailMessage)
+            ->subject('Order Status Update - #' . $this->order->reference)
+            ->greeting('Hello ' . ($this->order->shipping_details['name'] ?? 'Customer') . '!')
+            ->line('Your order status has been updated.');
+
+        if ($this->order->status === 'shipped') {
+            $message->line('🎉 Great news! Your order has been shipped.')
+                ->line('**Tracking Number:** ' . ($this->order->tracking_number ?? 'Will be provided soon'))
+                ->line('**Courier:** ' . ($this->order->courier ?? 'Standard Delivery'));
+        } elseif ($this->order->status === 'delivered') {
+            $message->line('✅ Your order has been delivered!')
+                ->line('We hope you love your products. Please consider leaving a review.');
+        } elseif ($this->order->status === 'cancelled') {
+            $message->line('Your order has been cancelled.')
+                ->line('If you have any questions, please contact our support team.');
+        } else {
+            $message->line('**New Status:** ' . ucfirst($this->order->status));
+        }
+
+        $message->action('View Order Details', route('orders.show', $this->order->reference))
+            ->line('Thank you for your business!');
+
+        return $message;
+    }
+}

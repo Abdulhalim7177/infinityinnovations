@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Notifications\OrderStatusUpdatedNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -20,13 +21,8 @@ class OrderController extends Controller
 
     public function show(Order $order): Response
     {
-        // Optional: Notify user that an admin is reviewing their order
-        if ($order->user) {
-            $order->user->notify(new \App\Notifications\OrderStatusUpdatedNotification($order));
-        }
-
         return Inertia::render('admin/orders/show', [
-            'order' => $order->load(['user', 'items']),
+            'order' => $order->load(['user', 'items', 'paymentMethod']),
         ]);
     }
 
@@ -35,6 +31,8 @@ class OrderController extends Controller
         $validated = $request->validate([
             'status' => 'required|in:pending,processing,shipped,delivered,cancelled',
             'payment_status' => 'required|in:pending,paid,failed',
+            'tracking_number' => 'nullable|string',
+            'courier' => 'nullable|string',
         ]);
 
         $oldStatus = $order->status;
@@ -42,7 +40,7 @@ class OrderController extends Controller
 
         // Notify User if status changed
         if ($oldStatus !== $order->status && $order->user) {
-            $order->user->notify(new \App\Notifications\OrderStatusUpdatedNotification($order));
+            $order->user->notify(new OrderStatusUpdatedNotification($order, $oldStatus));
         }
 
         return back()->with('success', 'Order updated successfully.');
