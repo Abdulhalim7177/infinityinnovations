@@ -1,5 +1,5 @@
 import { Head, useForm, Link } from '@inertiajs/react';
-import { ChevronLeft, Loader2, CreditCard, Truck, ShieldCheck } from 'lucide-react';
+import { ChevronLeft, Loader2, CreditCard, Truck, ShieldCheck, Building2, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -8,8 +8,30 @@ import { Separator } from '@/components/ui/separator';
 import AppHeaderLayout from '@/layouts/app/app-header-layout';
 import { home } from '@/routes';
 import { store as checkoutStore } from '@/routes/checkout';
+import { useState } from 'react';
 
-export default function Checkout({ cartItems, user }: { cartItems: any[], user: any }) {
+interface PaymentMethod {
+    id: number;
+    name: string;
+    type: string;
+    is_active: boolean;
+    credentials: any;
+    instructions: string | null;
+}
+
+export default function Checkout({ 
+    cartItems, 
+    user, 
+    paymentMethods = [] 
+}: { 
+    cartItems: any[], 
+    user: any,
+    paymentMethods?: PaymentMethod[]
+}) {
+    const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<number | null>(
+        paymentMethods.length > 0 ? paymentMethods[0].id : null
+    );
+
     const { data, setData, post, processing, errors } = useForm({
         name: user?.name || '',
         email: user?.email || '',
@@ -17,11 +39,20 @@ export default function Checkout({ cartItems, user }: { cartItems: any[], user: 
         address: '',
         city: '',
         state: '',
+        payment_method_id: paymentMethods.length > 0 ? paymentMethods[0].id : null,
+        payment_proof: '',
     });
 
     const subtotal = cartItems.reduce((acc, item) => acc + (parseFloat(item.variant.price) * item.quantity), 0);
     const shippingFee = 2000;
     const total = subtotal + shippingFee;
+
+    const selectedMethod = paymentMethods.find(m => m.id === selectedPaymentMethod);
+
+    const handlePaymentMethodChange = (methodId: number) => {
+        setSelectedPaymentMethod(methodId);
+        setData('payment_method_id', methodId);
+    };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -128,19 +159,87 @@ export default function Checkout({ cartItems, user }: { cartItems: any[], user: 
                                     <CreditCard className="h-5 w-5 text-brand-moss" />
                                     Payment Method
                                 </CardTitle>
-                                <CardDescription>Secure payment via Paystack</CardDescription>
+                                <CardDescription>Choose your preferred payment method</CardDescription>
                             </CardHeader>
-                            <CardContent>
-                                <div className="p-6 rounded-2xl border-2 border-brand-moss bg-brand-moss/5 flex items-center justify-between">
-                                    <div className="flex items-center gap-3">
-                                        <div className="h-10 w-10 rounded-full bg-brand-moss flex items-center justify-center text-white font-bold italic">P</div>
-                                        <div>
-                                            <p className="font-bold">Paystack</p>
-                                            <p className="text-xs opacity-60">Cards, Transfer, USSD</p>
-                                        </div>
+                            <CardContent className="space-y-4">
+                                {paymentMethods.length === 0 ? (
+                                    <div className="p-6 rounded-2xl border-2 border-dashed border-neutral-200 text-center">
+                                        <p className="text-sm text-muted-foreground">No payment methods available</p>
                                     </div>
-                                    <ShieldCheck className="h-5 w-5 text-brand-moss" />
-                                </div>
+                                ) : (
+                                    paymentMethods.map((method) => (
+                                        <button
+                                            key={method.id}
+                                            type="button"
+                                            onClick={() => handlePaymentMethodChange(method.id)}
+                                            className={`w-full p-4 rounded-2xl border-2 transition-all text-left ${
+                                                selectedPaymentMethod === method.id
+                                                    ? 'border-brand-moss bg-brand-moss/5 dark:border-brand-mint dark:bg-brand-mint/5'
+                                                    : 'border-neutral-200 hover:border-neutral-300 dark:border-neutral-800'
+                                            }`}
+                                        >
+                                            <div className="flex items-center justify-between">
+                                                <div className="flex items-center gap-3">
+                                                    <div className={`h-10 w-10 rounded-full flex items-center justify-center font-bold ${
+                                                        selectedPaymentMethod === method.id
+                                                            ? 'bg-brand-moss text-white dark:bg-brand-mint dark:text-neutral-900'
+                                                            : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400'
+                                                    }`}>
+                                                        {method.type === 'gateway' ? (
+                                                            <CreditCard className="h-5 w-5" />
+                                                        ) : (
+                                                            <Building2 className="h-5 w-5" />
+                                                        )}
+                                                    </div>
+                                                    <div>
+                                                        <p className="font-bold">{method.name}</p>
+                                                        <p className="text-xs opacity-60">
+                                                            {method.type === 'gateway' 
+                                                                ? 'Cards, Transfer, USSD' 
+                                                                : 'Bank Transfer'}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                {selectedPaymentMethod === method.id && (
+                                                    <CheckCircle2 className="h-5 w-5 text-brand-moss dark:text-brand-mint" />
+                                                )}
+                                            </div>
+                                        </button>
+                                    ))
+                                )}
+
+                                {/* Show bank details for manual payment */}
+                                {selectedMethod && selectedMethod.type === 'manual' && (
+                                    <div className="mt-4 p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                                        <div className="flex items-center gap-2 mb-4">
+                                            <ShieldCheck className="h-5 w-5 text-brand-moss dark:text-brand-mint" />
+                                            <h3 className="font-bold">Bank Account Details</h3>
+                                        </div>
+                                        <div className="space-y-3 mb-4">
+                                            <div>
+                                                <p className="text-xs opacity-60 mb-1">Bank Name</p>
+                                                <p className="font-bold">{selectedMethod.credentials?.bank_name || 'N/A'}</p>
+                                            </div>
+                                            <div>
+                                                <p className="text-xs opacity-60 mb-1">Account Number</p>
+                                                <p className="font-bold text-lg">{selectedMethod.credentials?.account_number || 'N/A'}</p>
+                                            </div>
+                                            <div>
+                                                <p className="text-xs opacity-60 mb-1">Account Name</p>
+                                                <p className="font-bold">{selectedMethod.credentials?.account_name || 'N/A'}</p>
+                                            </div>
+                                        </div>
+                                        {selectedMethod.instructions && (
+                                            <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800">
+                                                <p className="text-sm opacity-80 whitespace-pre-wrap">{selectedMethod.instructions}</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+
+                                {errors.payment_method_id && (
+                                    <p className="text-sm text-destructive">{errors.payment_method_id}</p>
+                                )}
                             </CardContent>
                         </Card>
                     </div>
@@ -179,9 +278,9 @@ export default function Checkout({ cartItems, user }: { cartItems: any[], user: 
                                 </div>
                             </CardContent>
                             <CardFooter>
-                                <Button type="submit" className="w-full rounded-full h-12 text-lg font-bold bg-brand-moss hover:bg-brand-moss/90 text-white" disabled={processing}>
+                                <Button type="submit" className="w-full rounded-full h-12 text-lg font-bold bg-brand-moss hover:bg-brand-moss/90 text-white" disabled={processing || !selectedPaymentMethod}>
                                     {processing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                                    Pay Now
+                                    {selectedMethod?.type === 'manual' ? 'Place Order' : 'Pay Now'}
                                 </Button>
                             </CardFooter>
                         </Card>
