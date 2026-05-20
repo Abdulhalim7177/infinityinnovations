@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\PaymentMethod;
 use App\Notifications\OrderConfirmationNotification;
+use App\Services\PaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -63,7 +64,7 @@ class CheckoutController extends Controller
      * - Stores intended redirect for post-login return
      * - Validates shipping details
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, PaymentService $paymentService): RedirectResponse
     {
         // Requirement 2: Authentication Requirement for Order Placement
         if (!Auth::check()) {
@@ -143,17 +144,54 @@ class CheckoutController extends Controller
                 // Clear Cart
                 CartItem::whereIn('id', $cartItems->pluck('id')->toArray())->delete();
 
-                // Send order confirmation email
+                return $order;
+            });
+
+            // Handle payment based on method type
+            if ($paymentMethod->isGateway()) {
+                // Initialize payment with the appropriate gateway
+                $paymentData = [
+                    'email' => $request->email,
+                    'amount' => $totalAmount,
+                    'reference' => $order->reference,
+                    'callback_url' => route('payment.callback'),
+                    'name' => $request->name,
+                    'phone' => $request->phone,
+                    'description' => 'Order Payment - ' . $order->reference,
+                    'metadata' => [
+                        'order_id' => $order->id,
+                        'order_reference' => $order->reference,
+                        'customer_name' => $request->name,
+                    ],
+                ];
+
+                $paymentInit = $paymentService->initializePayment($paymentMethod, $paymentData);
+                
+                if ($paymentInit['success']) {
+                    // Store payment reference
+                    $order->update([
+                        'payment_reference' => $paymentInit['reference'],
+                    ]);
+
+                    // Redirect to payment gateway page
+                    return redirect()->away($paymentInit['authorization_url']);
+                } else {
+                    // Payment initialization failed - delete the order
+                    $order->delete();
+                    
+                    return redirect()->route('checkout.index')
+                        ->with('error', 'Failed to initialize payment: ' . ($paymentInit['message'] ?? 'Unknown error'));
+                }
+            } else {
+                // Manual payment (Bank Transfer) - send confirmation email and redirect to success
                 Auth::user()->notify(new OrderConfirmationNotification($order));
 
                 // Notify Admins
                 $superAdmins = \App\Models\AdminUser::where('role', 'super_admin')->get();
                 \Illuminate\Support\Facades\Notification::send($superAdmins, new \App\Notifications\NewOrderNotification($order));
 
-                return $order;
-            });
-
-            return redirect()->route('checkout.success', ['order' => $order->reference]);
+                return redirect()->route('checkout.success', ['order' => $order->reference]);
+            }
         } catch (\Exception $e) {
             // Requirement 9: Error Handling
             \Illuminate\Support\Facades\Log::error('Order creation failed: ' . $e->getMessage());

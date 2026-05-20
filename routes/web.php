@@ -42,6 +42,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
 });
 
+// Payment Callbacks
+Route::get('/payment/callback', [\App\Http\Controllers\PaymentCallbackController::class, 'callback'])->name('payment.callback');
+
+// Payment Webhooks (no CSRF protection needed)
+Route::post('/payment/webhook', [\App\Http\Controllers\PaymentCallbackController::class, 'webhook'])->withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class])->name('payment.webhook');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');

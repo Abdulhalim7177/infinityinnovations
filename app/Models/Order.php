@@ -17,6 +17,7 @@ class Order extends Model
     {
         return [
             'shipping_details' => 'array',
+            'payment_details' => 'array',
         ];
     }
 

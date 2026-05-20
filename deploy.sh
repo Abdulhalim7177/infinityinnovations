@@ -23,11 +23,11 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
-# 3. Clear and cache configs
-echo "Caching configurations..."
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+# 3. Clear caches (optional, but don't cache locally)
+echo "Clearing caches..."
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
 
 # 4. Create optimized autoloader
 composer dump-autoload --optimize

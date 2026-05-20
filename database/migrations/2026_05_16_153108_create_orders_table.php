@@ -21,6 +21,7 @@ return new class extends Migration
             $table->decimal('total_amount', 15, 2);
             $table->json('shipping_details');
             $table->string('payment_provider')->nullable();
+            $table->string('payment_reference')->nullable();
             $table->enum('payment_status', ['pending', 'paid', 'failed'])->default('pending');
             $table->timestamps();
         });

@@ -18,7 +18,7 @@ class PaymentMethod extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
-        'credentials' => 'array',
+        'credentials' => 'encrypted:json',
     ];
 
     public function orders(): HasMany
@@ -39,5 +39,45 @@ class PaymentMethod extends Model
     public function isManual(): bool
     {
         return $this->type === 'manual';
+    }
+
+    /**
+     * Get the public key for this payment method
+     */
+    public function getPublicKey(): ?string
+    {
+        if ($this->type !== 'gateway' || !$this->credentials) {
+            return null;
+        }
+
+        return $this->credentials['public_key'] ?? null;
+    }
+
+    /**
+     * Get the secret key for this payment method
+     */
+    public function getSecretKey(): ?string
+    {
+        if ($this->type !== 'gateway' || !$this->credentials) {
+            return null;
+        }
+
+        return $this->credentials['secret_key'] ?? null;
+    }
+
+    /**
+     * Check if this payment method is properly configured
+     */
+    public function isConfigured(): bool
+    {
+        if ($this->type === 'manual') {
+            return !empty($this->credentials['account_number']);
+        }
+
+        if ($this->type === 'gateway') {
+            return !empty($this->credentials['public_key']) && !empty($this->credentials['secret_key']);
+        }
+
+        return false;
     }
 }
