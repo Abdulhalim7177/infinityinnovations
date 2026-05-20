@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Contracts\Encryption\DecryptException;
 
 class PaymentMethod extends Model
 {
@@ -18,8 +20,29 @@ class PaymentMethod extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
-        'credentials' => 'encrypted:json',
     ];
+
+    /**
+     * Get or set the payment method credentials.
+     */
+    protected function credentials(): Attribute
+    {
+        return Attribute::make(
+            get: function ($value) {
+                if (!$value) {
+                    return [];
+                }
+
+                try {
+                    $decrypted = decrypt($value);
+                    return is_string($decrypted) ? json_decode($decrypted, true) : $decrypted;
+                } catch (DecryptException $e) {
+                    return [];
+                }
+            },
+            set: fn ($value) => encrypt(is_array($value) ? json_encode($value) : $value),
+        );
+    }
 
     public function orders(): HasMany
     {

@@ -15,6 +15,13 @@ require __DIR__.'/backoffice.php';
 Route::get('/', [StorefrontController::class, 'welcome'])->name('home');
 Route::get('/shop', [StorefrontController::class, 'shop'])->name('shop');
 Route::get('/products/{slug}', [StorefrontController::class, 'product'])->name('products.show');
+Route::get('/about', [\App\Http\Controllers\AboutController::class, 'index'])->name('about');
+Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'index'])->name('contact');
+Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');
+
+// Newsletter
+Route::post('/newsletter/subscribe', [\App\Http\Controllers\NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
+Route::get('/newsletter/unsubscribe/{token}', [\App\Http\Controllers\NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
 
 // Legacy specific routes redirection
 Route::get('/nopainpal', fn() => redirect()->route('products.show', 'no-pain-pal'))->name('products.no-pain-pal');

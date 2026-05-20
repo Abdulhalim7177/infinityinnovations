@@ -19,10 +19,13 @@ class StorefrontController extends Controller
             ->latest()
             ->take(3)
             ->get();
+        
+        $socialImpactCounters = \App\Models\SocialImpactCounter::visible()->get();
 
         return Inertia::render('welcome', [
             'products' => $products,
             'latestPosts' => $latestPosts,
+            'socialImpactCounters' => $socialImpactCounters,
         ]);
     }
 
