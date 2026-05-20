@@ -6,6 +6,8 @@ import AppHeaderLayout from '@/layouts/app/app-header-layout';
 import { home, shop } from '@/routes';
 
 export default function Success({ order }: { order: any }) {
+    const isManualPayment = order.payment_method?.type === 'manual' || order.payment_status === 'pending';
+
     return (
         <>
             <Head title="Order Successful" />
@@ -17,8 +19,16 @@ export default function Success({ order }: { order: any }) {
                     </div>
                     <h1 className="text-4xl font-black">Thank you for your order!</h1>
                     <p className="text-xl opacity-60 max-w-lg">
-                        Your order <span className="font-bold text-foreground">#{order.reference}</span> has been placed successfully and is being processed.
+                        Your order <span className="font-bold text-foreground">#{order.reference}</span> has been placed successfully{isManualPayment ? ' and is awaiting payment confirmation' : ' and is being processed'}.
                     </p>
+
+                    {isManualPayment && (
+                        <div className="w-full p-6 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800">
+                            <p className="text-sm text-amber-900 dark:text-amber-200">
+                                <strong>Payment Pending:</strong> Please complete your bank transfer and we will process your order once payment is confirmed. You will receive an email confirmation.
+                            </p>
+                        </div>
+                    )}
 
                     <Card className="w-full rounded-3xl border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-900 mt-8">
                         <CardHeader>
@@ -35,7 +45,7 @@ export default function Success({ order }: { order: any }) {
                                 ))}
                             </div>
                             <div className="border-t pt-4 flex justify-between font-black text-xl">
-                                <span>Total Paid</span>
+                                <span>{isManualPayment ? 'Total Amount' : 'Total Paid'}</span>
                                 <span className="text-brand-moss dark:text-brand-mint">₦{parseFloat(order.total_amount).toLocaleString()}</span>
                             </div>
                         </CardContent>

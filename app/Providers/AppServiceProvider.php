@@ -41,6 +41,12 @@ class AppServiceProvider extends ServiceProvider
             \Illuminate\Auth\Events\Login::class,
             \App\Listeners\TransferGuestCartToUser::class
         );
+
+        // Transfer cart after successful registration
+        \Illuminate\Support\Facades\Event::listen(
+            \Illuminate\Auth\Events\Registered::class,
+            \App\Listeners\TransferGuestCartToUser::class
+        );
     }
 
     /**

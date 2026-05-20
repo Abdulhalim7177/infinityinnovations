@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Models\CartItem;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 
@@ -24,8 +25,9 @@ class TransferGuestCartToUser
      * - Transfers cart items from session to authenticated user
      * - Merges quantities for duplicate items
      * - Removes session_id from transferred items
+     * - Works for both Login and Registered events
      */
-    public function handle(Login $event): void
+    public function handle(Login|Registered $event): void
     {
         try {
             $user = $event->user;

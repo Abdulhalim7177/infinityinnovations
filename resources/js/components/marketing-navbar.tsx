@@ -34,8 +34,8 @@ export default function MarketingNavbar() {
     const navLinks = [
         { name: 'Shop', href: shop().url },
         { name: 'Resources', href: resourcesRoutes.index().url },
-        { name: 'Impact', href: home().url + '#impact' },
-        { name: 'Mission', href: home().url + '#mission' },
+        { name: 'About', href: '/about' },
+        { name: 'Contact', href: '/contact' },
     ];
 
     const products = navigation?.products?.map((p: any) => ({

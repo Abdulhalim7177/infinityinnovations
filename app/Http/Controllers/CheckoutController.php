@@ -186,9 +186,9 @@ class CheckoutController extends Controller
                 // Manual payment (Bank Transfer) - send confirmation email and redirect to success
                 Auth::user()->notify(new OrderConfirmationNotification($order));
 
-                // Notify Admins
+                // Notify Admins about manual payment order
                 $superAdmins = \App\Models\AdminUser::where('role', 'super_admin')->get();
-                \Illuminate\Support\Facades\Notification::send($superAdmins, new \App\Notifications\NewOrderNotification($order));
+                \Illuminate\Support\Facades\Notification::send($superAdmins, new \App\Notifications\NewManualPaymentOrderNotification($order));
 
                 return redirect()->route('checkout.success', ['order' => $order->reference]);
             }
@@ -209,7 +209,7 @@ class CheckoutController extends Controller
     public function success(string $reference): Response
     {
         // Requirement 10: Security - ensure order belongs to authenticated user
-        $order = Order::with('items')
+        $order = Order::with(['items', 'paymentMethod'])
             ->where('reference', $reference)
             ->where('user_id', Auth::id())
             ->firstOrFail();
