@@ -64,7 +64,7 @@ class CheckoutController extends Controller
      * - Stores intended redirect for post-login return
      * - Validates shipping details
      */
-    public function store(Request $request, PaymentService $paymentService): RedirectResponse
+    public function store(Request $request, PaymentService $paymentService): RedirectResponse|\Symfony\Component\HttpFoundation\Response
     {
         // Requirement 2: Authentication Requirement for Order Placement
         if (!Auth::check()) {
