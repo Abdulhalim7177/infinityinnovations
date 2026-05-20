@@ -1,9 +1,12 @@
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import AppLogoIcon from '@/components/app-logo-icon';
-import { Facebook, Instagram, Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { Facebook, Instagram, Mail, Phone, MapPin, MessageCircle, Send } from 'lucide-react';
 import { home, shop } from '@/routes';
 import resources from '@/routes/resources';
 import { socialLinks } from '@/lib/whatsapp';
+import { useState, FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 // TikTok icon component
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -14,9 +17,64 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 
 export default function MarketingFooter() {
     const currentYear = new Date().getFullYear();
+    const [email, setEmail] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const handleNewsletterSubmit = (e: FormEvent) => {
+        e.preventDefault();
+        if (!email) return;
+
+        setIsSubmitting(true);
+        router.post('/newsletter/subscribe', 
+            { email },
+            {
+                onFinish: () => {
+                    setIsSubmitting(false);
+                    setEmail('');
+                },
+            }
+        );
+    };
 
     return (
         <footer className="border-t border-neutral-100 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900/50">
+            {/* Newsletter Section */}
+            <div className="border-b border-neutral-100 bg-white dark:border-neutral-800 dark:bg-neutral-900/30">
+                <div className="mx-auto max-w-7xl px-6 py-12">
+                    <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+                        <div className="text-center md:text-left">
+                            <h3 className="mb-2 text-2xl font-bold">Stay Updated</h3>
+                            <p className="text-sm text-muted-foreground">
+                                Subscribe to our newsletter for exclusive offers, health tips, and sustainability insights.
+                            </p>
+                        </div>
+                        <form onSubmit={handleNewsletterSubmit} className="flex w-full max-w-md gap-2">
+                            <Input
+                                type="email"
+                                placeholder="Enter your email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                                className="flex-1"
+                            />
+                            <Button
+                                type="submit"
+                                disabled={isSubmitting}
+                                className="bg-brand-moss hover:bg-brand-moss/90 dark:bg-brand-mint dark:text-black"
+                            >
+                                {isSubmitting ? (
+                                    'Subscribing...'
+                                ) : (
+                                    <>
+                                        <Send className="h-4 w-4" />
+                                    </>
+                                )}
+                            </Button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
             <div className="mx-auto max-w-7xl px-6 py-16">
                 <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
                     {/* Brand Section */}
@@ -97,12 +155,12 @@ export default function MarketingFooter() {
                                 </Link>
                             </li>
                             <li>
-                                <a
-                                    href="#about"
+                                <Link
+                                    href="/about"
                                     className="text-muted-foreground transition-colors hover:text-brand-moss dark:hover:text-brand-mint"
                                 >
                                     About Us
-                                </a>
+                                </Link>
                             </li>
                         </ul>
                     </div>
@@ -112,12 +170,12 @@ export default function MarketingFooter() {
                         <h3 className="text-sm font-bold uppercase tracking-wider">Support</h3>
                         <ul className="space-y-3 text-sm">
                             <li>
-                                <a
-                                    href="#"
+                                <Link
+                                    href="/contact"
                                     className="text-muted-foreground transition-colors hover:text-brand-moss dark:hover:text-brand-mint"
                                 >
                                     Contact Us
-                                </a>
+                                </Link>
                             </li>
                             <li>
                                 <a

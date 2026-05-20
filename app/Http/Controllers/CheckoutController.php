@@ -173,8 +173,8 @@ class CheckoutController extends Controller
                         'payment_reference' => $paymentInit['reference'],
                     ]);
 
-                    // Redirect to payment gateway page
-                    return redirect()->away($paymentInit['authorization_url']);
+                    // Redirect to payment gateway page - Use Inertia::location for external redirects
+                    return Inertia::location($paymentInit['authorization_url']);
                 } else {
                     // Payment initialization failed - delete the order
                     $order->delete();
