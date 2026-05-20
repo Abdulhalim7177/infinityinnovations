@@ -3,13 +3,12 @@ import { motion } from 'framer-motion';
 import { ShoppingBag, ArrowRight, Star } from 'lucide-react';
 import MarketingNavbar from '@/components/marketing-navbar';
 import MarketingFooter from '@/components/marketing-footer';
-import FloatingCheckout from '@/components/floating-checkout';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import productsRoutes from '@/routes/products';
 
-export default function Shop({ products, cartItems }: { products: any[]; cartItems: any[] }) {
+export default function Shop({ products }: { products: any[] }) {
     return (
         <div className="min-h-screen bg-white text-neutral-900 dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
             <Head title="Shop - All Products" />
@@ -71,8 +70,6 @@ export default function Shop({ products, cartItems }: { products: any[]; cartIte
                     ))}
                 </div>
             </main>
-
-            <FloatingCheckout cartItems={cartItems} />
 
             <MarketingFooter />
         </div>

@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PaymentMethodController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductReviewController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SystemController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -54,6 +55,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::get('/payment-methods', [PaymentMethodController::class, 'index'])->name('paymentMethods.index');
         Route::patch('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'update'])->name('paymentMethods.update');
         Route::post('/payment-methods/{paymentMethod}/toggle', [PaymentMethodController::class, 'toggleStatus'])->name('paymentMethods.toggle');
+
+        // System Commands
+        Route::post('/system/command', [SystemController::class, 'runCommand'])->name('system.command');
 
         // Blog Management
         Route::prefix('blog')->group(function () {

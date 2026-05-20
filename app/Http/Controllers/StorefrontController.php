@@ -202,27 +202,12 @@ class StorefrontController extends Controller
         ]);
     }
 
-    public function shop(Request $request): Response
+    public function shop(): Response
     {
         $products = Product::with(['variants', 'images'])->where('is_active', true)->get();
 
-        // Get cart items for floating checkout
-        $sessionId = $request->session()->getId();
-        $userId = auth()->id();
-
-        $cartItems = \App\Models\CartItem::with(['variant.product'])
-            ->where(function ($query) use ($userId, $sessionId) {
-                if ($userId) {
-                    $query->where('user_id', $userId);
-                } else {
-                    $query->where('session_id', $sessionId);
-                }
-            })
-            ->get();
-
         return Inertia::render('shop/index', [
             'products' => $products,
-            'cartItems' => $cartItems,
         ]);
     }
 }

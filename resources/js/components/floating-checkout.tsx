@@ -87,18 +87,9 @@ export default function FloatingCheckout({ cartItems }: FloatingCheckoutProps) {
                             </span>
                         </div>
 
-                        <div className="flex gap-2">
-                            <Button
-                                variant="outline"
-                                className="flex-1 rounded-full"
-                                asChild
-                            >
-                                <Link href="/cart">View Cart</Link>
-                            </Button>
-                            <Button className="flex-1 rounded-full" asChild>
-                                <Link href="/checkout">Checkout</Link>
-                            </Button>
-                        </div>
+                        <Button className="w-full rounded-full" asChild>
+                            <Link href="/checkout">Proceed to Checkout</Link>
+                        </Button>
                     </motion.div>
                 )}
             </AnimatePresence>

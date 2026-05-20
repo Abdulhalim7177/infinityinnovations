@@ -13,12 +13,13 @@ import { useState, useEffect } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { useAppearance } from '@/hooks/use-appearance';
 import { CartSheet } from '@/components/cart-sheet';
+import FloatingCheckout from '@/components/floating-checkout';
 import { dashboard, login, register, home, shop } from '@/routes';
 import productsRoutes from '@/routes/products';
 import resourcesRoutes from '@/routes/resources';
 
 export default function MarketingNavbar() {
-    const { auth, navigation } = usePage<any>().props;
+    const { auth, navigation, cart } = usePage<any>().props;
     const { resolvedAppearance, updateAppearance } = useAppearance();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -53,7 +54,8 @@ export default function MarketingNavbar() {
     };
 
     return (
-        <nav className={`fixed top-0 z-50 w-full transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm dark:bg-black/80' : 'bg-transparent'}`}>
+        <>
+            <nav className={`fixed top-0 z-50 w-full transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm dark:bg-black/80' : 'bg-transparent'}`}>
             <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
                 <Link href={home().url} className="flex items-center gap-2">
                     <AppLogoIcon className="h-8 w-8 text-brand-blue" />
@@ -213,5 +215,8 @@ export default function MarketingNavbar() {
                 )}
             </AnimatePresence>
         </nav>
+            
+        <FloatingCheckout cartItems={cart?.items || []} />
+        </>
     );
 }
