@@ -21,8 +21,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         \App\Models\AdminUser::create([
-            'name' => 'Super Admin',
-            'email' => 'admin@infinity.com',
+            'name' => 'Infinity Innovations',
+            'email' => 'info@infinityinnovations.com.ng',
             'password' => \Illuminate\Support\Facades\Hash::make('admin123'),
             'role' => 'super_admin',
         ]);
