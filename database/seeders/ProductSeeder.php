@@ -18,7 +18,7 @@ class ProductSeeder extends Seeder
             'name' => 'No Pain Pal',
             'slug' => 'no-pain-pal',
             'short_description' => 'A small, handheld medical device that takes away the pain of injections and cannulation.',
-            'full_description' => "No Pain Pal is a handheld medical device designed to eliminate the pain associated with injections and cannulations. Using the 'Gate Control' theory of pain management, it provides three simultaneous sensations—cold, vibration, and light pressure—applied to the skin just before the needle is inserted. This floods the pain receptors and distracts the brain, making the needle prick barely noticeable. It is ideal for children, adults with needle phobia, and medical professionals looking to provide a calmer clinical experience.",
+            'full_description' => "No Pain Pal is a small, hand-held device that takes away the pain of injections and cannulation. Think of it like a magic pad that you place on the skin right before a needle goes in. It uses three simple sensations – cold, vibration, and light pressure – to confuse the brain so it barely notices the needle prick. Your brain can only focus on so many feelings at once. No Pain Pal gives your brain three strong but harmless feelings – cold, vibration, and pressure – right where the needle will go. By the time the needle touches your skin, your brain is too busy with those other feelings to register pain. It's like a friendly distraction for your nerves.",
             'type' => 'no_pain_pal',
             'category' => 'Medical Device',
             'is_active' => true,
@@ -49,8 +49,8 @@ class ProductSeeder extends Seeder
         $infinityPad = Product::create([
             'name' => 'Infinity Reusable Menstrual Pad',
             'slug' => 'infinity-pad',
-            'short_description' => 'A high-quality, washable, reusable menstrual pad made from upcycled banana fibers and plastic waste.',
-            'full_description' => 'The Infinity Reusable Menstrual Pad is a sustainable health solution designed to address menstrual poverty while promoting environmental conservation. Made from a combination of upcycled banana fibers, plastic waste, and fabric scraps, these pads are highly absorbent, breathable, and designed to last for up to 2 years with proper care. By switching to Infinity Pads, you eliminate the recurring cost of disposable pads and significantly reduce sanitary waste in landfills.',
+            'short_description' => 'A high-quality, washable, reusable menstrual pad made from bamboo, organic cotton, hemp and other plant-based fibres.',
+            'full_description' => 'Infinity Reusable Menstrual Pad is a washable, reusable and eco-friendly menstrual pad designed to provide women and girls with a reliable alternative to disposable pads. It is made using innovative materials such as bamboo, organic cotton, hemp and other plant-based fibres. The pad is designed for comfort, high absorbency, effective leak protection and repeated use. The product is suitable for individual users, schools, women’s groups, NGOs, community health programmes, pharmacies, distributors and humanitarian or development organisations working to improve menstrual health access. By reducing the need for monthly purchase of disposable pads, Infinity Reusable Menstrual Pad helps lower long-term menstrual care costs for users while reducing environmental waste.',
             'type' => 'infinity_pad',
             'category' => 'Menstrual Health',
             'is_active' => true,
@@ -76,7 +76,7 @@ class ProductSeeder extends Seeder
         $infinityPad->faqs()->createMany([
             ['question' => 'How do I wash the pads?', 'answer' => 'Rinse in cold water until the water runs clear, then hand wash or machine wash with mild soap. Air dry in the sun for natural sanitization.', 'sort_order' => 1],
             ['question' => 'How long do they last?', 'answer' => 'With proper care, Infinity Pads can last for up to 2 years, saving you money and protecting the environment.', 'sort_order' => 2],
-            ['question' => 'Are they comfortable?', 'answer' => 'Yes, they are made from soft fabric scraps and breathable banana fibers, making them much more comfortable and less irritating than plastic disposable pads.', 'sort_order' => 3],
+            ['question' => 'Are they comfortable?', 'answer' => 'Yes, they are made from soft, breathable materials like bamboo and organic cotton, making them much more comfortable and less irritating than plastic disposable pads.', 'sort_order' => 3],
         ]);
     }
 }

@@ -30,16 +30,16 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                             Eco-Friendly Innovation
                         </div>
                         <h1 className="text-5xl font-extrabold mb-6">{product.name}: <span className="text-gradient-pads">Sustainable Protection.</span></h1>
-                        <p className="text-xl opacity-70 mb-8 leading-relaxed">
-                            {product.short_description}
+                        <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                            {product.full_description || product.short_description}
                         </p>
                         
                         <div className="space-y-4 mb-10">
                             {[
-                                "100% Biodegradable Core - Zero plastic waste",
-                                "Cost Effective - Lasts for 2+ years",
-                                "High Absorbency - For all-day confidence",
-                                "Empowering Girls - Reducing absenteeism"
+                                "Reusable and washable for repeated use",
+                                "Made with eco-friendly plant-based fibres",
+                                "Designed for comfort, absorbency and leak protection",
+                                "Affordable over time compared with disposable pads"
                             ].map((item, i) => (
                                 <div key={i} className="flex items-center gap-3">
                                     <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-pink/10 dark:bg-brand-purple/20">
@@ -126,7 +126,7 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                     </div>
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-8 mb-24">
+                <div className="grid md:grid-cols-2 gap-8 mb-24">
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -136,9 +136,12 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                         <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-pink/10 text-brand-pink dark:bg-brand-purple/20">
                             <Recycle className="h-5 w-5" />
                         </div>
-                        <h3 className="text-xl font-bold mb-4">Sustainable Loop</h3>
+                        <h3 className="text-xl font-bold mb-4">Innovation and Technology</h3>
+                        <p className="opacity-70 leading-relaxed mb-4">
+                            The innovation behind Infinity Reusable Menstrual Pad lies in the use of sustainable fibre-based materials and a practical multi-layer design that supports comfort, absorbency and leak resistance. The product combines soft skin-contact materials with absorbent inner layers and a protective outer structure to reduce leakage and improve user confidence.
+                        </p>
                         <p className="opacity-70 leading-relaxed">
-                            Our pads are part of a circular economy. By upcycling agricultural waste like banana fibers and post-consumer plastic, we create high-quality hygiene products that divert waste from landfills and oceans.
+                            The company's approach is locally relevant and scalable. By using plant-based fibres and local production skills, A.S.RAJAH INFINITY INNOVATIONS LTD builds a product model that can be adapted to African markets while supporting local livelihoods. The business continues to improve its product through user feedback, material selection, quality control and product development led by its textile and health-focused team.
                         </p>
                     </motion.div>
                     <motion.div 
@@ -149,26 +152,14 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                         className="p-8 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800"
                     >
                         <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-pink/10 text-brand-pink dark:bg-brand-purple/20">
-                            <Heart className="h-5 w-5" />
-                        </div>
-                        <h3 className="text-xl font-bold mb-4">Social Impact</h3>
-                        <p className="opacity-70 leading-relaxed">
-                            Menstrual poverty forces many girls to miss school. Our reusable solution provides a reliable, long-term alternative to expensive disposables, ensuring dignity and uninterrupted education for every girl.
-                        </p>
-                    </motion.div>
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                        className="p-8 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800"
-                    >
-                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-pink/10 text-brand-pink dark:bg-brand-purple/20">
                             <Globe className="h-5 w-5" />
                         </div>
-                        <h3 className="text-xl font-bold mb-4">Environmental Footprint</h3>
+                        <h3 className="text-xl font-bold mb-4">Market Opportunity</h3>
+                        <p className="opacity-70 leading-relaxed mb-4">
+                            The market for sustainable menstrual products is growing as women, schools, NGOs, governments and development organisations seek affordable and environmentally responsible menstrual hygiene solutions. Across Nigeria and Africa, there is strong need for products that are affordable, durable and suitable for low- and middle-income communities.
+                        </p>
                         <p className="opacity-70 leading-relaxed">
-                            Every reusable pad replaces hundreds of disposable ones. This significantly reduces plastic waste and environmental pollution, aligning with our mission of pioneering sustainable health solutions across Africa.
+                            Infinity Reusable Menstrual Pad is positioned to serve individual customers, schools, pharmacies, supermarkets, community organisations, NGOs and regional distributors. The product also has export potential because menstrual hygiene challenges are shared across West Africa, East Africa and other emerging markets. Its lightweight nature, long shelf life and suitability for bulk procurement make it attractive for regional distribution and institutional partnerships.
                         </p>
                     </motion.div>
                 </div>
@@ -188,44 +179,81 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                     </div>
                 )}
 
-                <div className="rounded-[3rem] bg-gradient-pads py-20 px-12 text-white relative overflow-hidden">
-                    <div className="max-w-3xl relative z-10">
-                        <h2 className="text-4xl font-bold mb-8">Why it Matters</h2>
-                        <div className="grid sm:grid-cols-2 gap-12">
-                            <div className="space-y-6">
-                                <h4 className="text-lg font-bold opacity-60 uppercase tracking-widest">The Problem</h4>
-                                <ul className="space-y-4">
-                                    <li className="flex gap-3">
-                                        <X className="h-5 w-5 shrink-0 text-white/50" />
-                                        <span>Disposable pads cost money every single month.</span>
-                                    </li>
-                                    <li className="flex gap-3">
-                                        <X className="h-5 w-5 shrink-0 text-white/50" />
-                                        <span>Sanitary waste fills landfills and clogs drainage systems.</span>
-                                    </li>
-                                    <li className="flex gap-3">
-                                        <X className="h-5 w-5 shrink-0 text-white/50" />
-                                        <span>Period poverty leads to school absenteeism.</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="space-y-6">
-                                <h4 className="text-lg font-bold opacity-60 uppercase tracking-widest">The Infinity Solution</h4>
-                                <ul className="space-y-4 font-medium">
-                                    <li className="flex gap-3">
-                                        <CheckCircle2 className="h-5 w-5 shrink-0 text-white" />
-                                        <span>One-time cost for 2+ years of reliable protection.</span>
-                                    </li>
-                                    <li className="flex gap-3">
-                                        <CheckCircle2 className="h-5 w-5 shrink-0 text-white" />
-                                        <span>Zero-waste production and biodegradable core.</span>
-                                    </li>
-                                    <li className="flex gap-3">
-                                        <CheckCircle2 className="h-5 w-5 shrink-0 text-white" />
-                                        <span>Empowering girls to stay in school and reach their potential.</span>
-                                    </li>
-                                </ul>
-                            </div>
+                <div className="rounded-[3rem] bg-gradient-pads py-20 px-8 sm:px-12 text-white relative overflow-hidden">
+                    <div className="relative z-10 grid lg:grid-cols-2 gap-12">
+                        <div>
+                            <h2 className="text-3xl font-bold mb-8">Product Features and Benefits</h2>
+                            <ul className="space-y-4 font-medium">
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Reusable and washable for repeated use.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Made with eco-friendly materials such as bamboo, organic cotton, hemp and other plant-based fibres.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Designed for comfort, absorbency and leak protection.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Affordable over time compared with repeated purchase of disposable pads.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Supports menstrual dignity and confidence among women and girls.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Reduces dependence on disposable menstrual products.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Contributes to waste reduction and environmental sustainability.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Can be distributed through schools, NGOs, pharmacies, retail partners and digital channels.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h2 className="text-3xl font-bold mb-8">Target Customers</h2>
+                            <ul className="space-y-4 font-medium">
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Women and adolescent girls in low- and middle-income communities.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Schools and educational institutions.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>NGOs and community-based organisations.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Women's health and empowerment programmes.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Pharmacies, supermarkets and retail outlets.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Government health and education initiatives.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Regional distributors and export partners.</span>
+                                </li>
+                                <li className="flex gap-3">
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80" />
+                                    <span>Diaspora customers and global digital buyers interested in sustainable menstrual products.</span>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                     <Droplets className="absolute -bottom-20 -right-20 h-96 w-96 opacity-10 rotate-12 text-white" />

@@ -71,7 +71,7 @@ export default function AboutPage({ teamMembers, partners, certifications }: Abo
     // Social impact stats (these could come from props if you pass them from controller)
     const impactStats = [
         { label: 'Pads Produced', value: '50,000+', icon: Sparkles },
-        { label: 'Plastic Diverted', value: '25,000kg', icon: Leaf },
+        { label: 'Waste Diverted', value: '25,000kg', icon: Leaf },
         { label: 'Girls Supported', value: '10,000+', icon: Users },
         { label: 'Communities Reached', value: '150+', icon: Globe },
     ];
@@ -130,7 +130,7 @@ export default function AboutPage({ teamMembers, partners, certifications }: Abo
                             </div>
                             <h2 className="mb-4 text-3xl font-bold">Our Mission</h2>
                             <p className="text-lg leading-relaxed opacity-80">
-                                To provide accessible, eco-friendly health and hygiene solutions that empower communities while protecting our planet. We believe everyone deserves safe, sustainable products that don't compromise their health or the environment.
+                                To design, produce and distribute high-quality reusable menstrual health products that address menstrual poverty, promote dignity and hygiene, reduce environmental waste and create inclusive economic opportunities through community-based production and sustainable supply chains.
                             </p>
                         </motion.div>
 
@@ -145,7 +145,7 @@ export default function AboutPage({ teamMembers, partners, certifications }: Abo
                             </div>
                             <h2 className="mb-4 text-3xl font-bold">Our Vision</h2>
                             <p className="text-lg leading-relaxed opacity-80">
-                                To become Africa's leading social enterprise in sustainable health innovation, creating a circular economy that transforms waste into wellness while empowering women and girls across the continent.
+                                To become a leading African social enterprise providing innovative, affordable and sustainable health and hygiene solutions that empower women and girls, improve well-being and promote environmental sustainability.
                             </p>
                         </motion.div>
                     </div>
@@ -211,35 +211,30 @@ export default function AboutPage({ teamMembers, partners, certifications }: Abo
                     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                         {[
                             {
-                                title: 'Sustainability First',
-                                description: 'Every decision we make considers environmental impact. We\'re committed to circular economy practices and zero-waste production.',
-                                icon: Leaf,
-                            },
-                            {
-                                title: 'Community Empowerment',
-                                description: 'We believe in lifting communities through education, employment, and access to quality health products.',
-                                icon: Users,
-                            },
-                            {
-                                title: 'Innovation & Quality',
-                                description: 'We combine cutting-edge technology with traditional wisdom to create products that truly work.',
+                                title: 'Innovation',
+                                description: 'We use practical, locally relevant and research-informed approaches to solve health and hygiene challenges.',
                                 icon: Sparkles,
                             },
                             {
-                                title: 'Transparency',
-                                description: 'We\'re open about our processes, impact, and challenges. Honesty builds trust.',
+                                title: 'Sustainability',
+                                description: 'We prioritise reusable, eco-friendly and plant-based materials that reduce waste.',
+                                icon: Leaf,
+                            },
+                            {
+                                title: 'Quality',
+                                description: 'We are committed to comfort, absorbency, leak protection and user safety.',
                                 icon: CheckCircle2,
                             },
                             {
-                                title: 'Accessibility',
-                                description: 'Quality health products should be affordable and available to everyone, not just the privileged few.',
-                                icon: Heart,
+                                title: 'Women\'s Empowerment',
+                                description: 'We support women and girls through menstrual health education, product access and livelihood opportunities.',
+                                icon: Users,
                             },
                             {
-                                title: 'Continuous Learning',
-                                description: 'We listen to our customers, learn from our mistakes, and constantly improve our products and processes.',
-                                icon: Target,
-                            },
+                                title: 'Social Impact',
+                                description: 'We focus on underserved communities where access to affordable menstrual products remains limited.',
+                                icon: Heart,
+                            }
                         ].map((value, index) => {
                             const Icon = value.icon;
                             return (

@@ -22,8 +22,8 @@ function AlertDialogPortal({
 
 function AlertDialogClose({
   ...props
-}: React.ComponentProps<typeof AlertDialogPrimitive.Close>) {
-  return <AlertDialogPrimitive.Close data-slot="alert-dialog-close" {...props} />
+}: React.ComponentProps<typeof AlertDialogPrimitive.Cancel>) {
+  return <AlertDialogPrimitive.Cancel data-slot="alert-dialog-close" {...props} />
 }
 
 function AlertDialogOverlay({

@@ -36,8 +36,8 @@ export default function NoPainPal({ product, reviews = [], averageRating = 0, to
                             Clinical Safety
                         </div>
                         <h1 className="text-5xl font-extrabold mb-6">{product.name}: <span className="text-gradient-painpal">No More Injection Fear.</span></h1>
-                        <p className="text-xl opacity-70 mb-8 leading-relaxed">
-                            {product.short_description}
+                        <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                            {product.full_description || product.short_description}
                         </p>
                         
                         <div className="space-y-4 mb-10">
@@ -157,16 +157,22 @@ export default function NoPainPal({ product, reviews = [], averageRating = 0, to
                     </div>
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-8 mb-24">
+                <div className="grid md:grid-cols-2 gap-8 mb-24">
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         className="p-8 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800"
                     >
-                        <h3 className="text-xl font-bold mb-4">How it Works</h3>
+                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue dark:bg-brand-sky/20">
+                            <Activity className="h-5 w-5" />
+                        </div>
+                        <h3 className="text-xl font-bold mb-4">How does it work?</h3>
+                        <p className="opacity-70 leading-relaxed mb-4">
+                            Your brain can only focus on so many feelings at once. No Pain Pal gives your brain three strong but harmless feelings – cold, vibration, and pressure – right where the needle will go.
+                        </p>
                         <p className="opacity-70 leading-relaxed">
-                            Your brain can only focus on so many feelings at once. No Pain Pal floods the brain with harmless sensations of cold, vibration, and pressure, effectively "blocking" the needle prick. It's like a friendly distraction for your nerves.
+                            By the time the needle touches your skin, your brain is too busy with those other feelings to register pain. <strong>It's like a friendly distraction for your nerves.</strong>
                         </p>
                     </motion.div>
                     <motion.div 
@@ -176,25 +182,28 @@ export default function NoPainPal({ product, reviews = [], averageRating = 0, to
                         transition={{ delay: 0.1 }}
                         className="p-8 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800"
                     >
-                        <h3 className="text-xl font-bold mb-4">Who it's For</h3>
-                        <ul className="space-y-2 opacity-70">
-                            <li className="flex gap-2"><span>•</span> Children who fear needles</li>
-                            <li className="flex gap-2"><span>•</span> Adults with needle phobia</li>
-                            <li className="flex gap-2"><span>•</span> Parents and Caregivers</li>
-                            <li className="flex gap-2"><span>•</span> Medical Professionals</li>
+                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue dark:bg-brand-sky/20">
+                            <CheckCircle2 className="h-5 w-5" />
+                        </div>
+                        <h3 className="text-xl font-bold mb-4">Who is it for?</h3>
+                        <ul className="space-y-4 opacity-70">
+                            <li className="flex gap-3">
+                                <span className="font-bold shrink-0">• Children</span>
+                                <span>who cry and run away from injections</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="font-bold shrink-0">• Adults</span>
+                                <span>who fear needles (yes, that's very common)</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="font-bold shrink-0">• Parents</span>
+                                <span>who hate watching their child suffer</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="font-bold shrink-0">• Nurses and doctors</span>
+                                <span>who want procedures to go faster and calmer</span>
+                            </li>
                         </ul>
-                    </motion.div>
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                        className="p-8 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800"
-                    >
-                        <h3 className="text-xl font-bold mb-4">The Advantage</h3>
-                        <p className="opacity-70 leading-relaxed">
-                            Unlike numbing creams that take 30-60 minutes, No Pain Pal works instantly. It's drug-free, reusable, and allows procedures to go faster and calmer for everyone involved.
-                        </p>
                     </motion.div>
                 </div>
 
@@ -213,35 +222,31 @@ export default function NoPainPal({ product, reviews = [], averageRating = 0, to
                     </div>
                 )}
 
-                <div className="rounded-[3rem] bg-gradient-painpal py-20 px-12 text-white relative overflow-hidden">
-                    <div className="max-w-2xl relative z-10">
-                        <h2 className="text-3xl font-bold mb-6">Better than Current Methods</h2>
-                        <div className="grid sm:grid-cols-2 gap-8">
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-2 text-white/60 font-bold uppercase tracking-widest text-sm">
-                                    <ShieldAlert className="h-5 w-5" />
-                                    Current Methods
-                                </div>
-                                <ul className="space-y-3 opacity-70 text-sm">
-                                    <li className="flex gap-2 font-medium"><Clock className="h-4 w-4 shrink-0" /> Numbing creams: 30–60 min wait time</li>
-                                    <li className="flex gap-2 font-medium"><Zap className="h-4 w-4 shrink-0" /> "Just be brave": Doesn't stop pain</li>
-                                </ul>
-                            </div>
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-2 text-white font-bold">
-                                    <CheckCircle2 className="h-5 w-5" />
-                                    No Pain Pal
-                                    <span className="text-[10px] bg-white text-brand-blue px-2 py-0.5 rounded-full uppercase tracking-tighter">Recommended</span>
-                                </div>
-                                <ul className="space-y-3 opacity-90 text-sm">
-                                    <li className="flex gap-2 font-medium underline underline-offset-4 decoration-white/30">Works instantly on application</li>
-                                    <li className="flex gap-2 font-medium underline underline-offset-4 decoration-white/30">100% drug-free and safe</li>
-                                    <li className="flex gap-2 font-medium underline underline-offset-4 decoration-white/30">Reduces clinic procedure time</li>
-                                </ul>
-                            </div>
+                <div className="rounded-[3rem] bg-gradient-painpal py-20 px-8 sm:px-12 text-white relative overflow-hidden">
+                    <div className="max-w-4xl relative z-10 mx-auto">
+                        <h2 className="text-3xl font-bold mb-8 text-center">Why is it better than what we have now?</h2>
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse bg-white/10 rounded-2xl overflow-hidden backdrop-blur-sm">
+                                <thead>
+                                    <tr className="bg-black/20 text-white font-bold uppercase tracking-widest text-sm">
+                                        <th className="p-6 border-b border-white/10">Current Method</th>
+                                        <th className="p-6 border-b border-white/10">Problem</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr className="border-b border-white/10 hover:bg-white/5 transition-colors">
+                                        <td className="p-6 font-medium"><Clock className="inline-block h-4 w-4 mr-2 opacity-70" /> Numbing cream</td>
+                                        <td className="p-6 opacity-90">Takes 30–60 minutes to work – too slow for busy clinics</td>
+                                    </tr>
+                                    <tr className="hover:bg-white/5 transition-colors">
+                                        <td className="p-6 font-medium"><Zap className="inline-block h-4 w-4 mr-2 opacity-70" /> "Just be brave"</td>
+                                        <td className="p-6 opacity-90">Doesn't actually stop the pain</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
-                    <Activity className="absolute -bottom-20 -right-20 h-96 w-96 text-white/10 rotate-12" />
+                    <Activity className="absolute -bottom-20 -left-20 h-96 w-96 text-white/10 rotate-12 pointer-events-none" />
                 </div>
 
                 {/* Reviews Section */}

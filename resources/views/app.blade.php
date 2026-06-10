@@ -40,7 +40,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
             <title head-key="title">{{ config('app.name', 'Infinity Innovations') }}</title>
-            <meta head-key="description" name="description" content="A.S. Rajah Infinity Innovations pioneers sustainable health solutions in Africa with a focus on menstrual hygiene and pain relief. Our flagship products include the Infinity Reusable Menstrual Pad made from banana fibers, plastic waste, and fabric scraps, and the No Pain Pal for pain relief in injections." />
+            <meta head-key="description" name="description" content="A.S. Rajah Infinity Innovations pioneers sustainable health solutions in Africa with a focus on menstrual hygiene and pain relief. Our flagship products include the Infinity Reusable Menstrual Pad made from plant-based fibres, and the No Pain Pal for pain relief in injections." />
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

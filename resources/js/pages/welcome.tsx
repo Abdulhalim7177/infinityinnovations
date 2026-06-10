@@ -119,7 +119,7 @@ export default function Welcome({
                         variants={itemVariants}
                         className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed opacity-70 sm:text-xl"
                     >
-                        Pioneering eco-friendly menstrual hygiene and pain relief solutions with a focus on community empowerment and environmental sustainability.
+                        Sustainable menstrual health solutions made in Nigeria for Africa and global markets.
                     </motion.p>
                     <motion.div 
                         variants={itemVariants}
@@ -176,7 +176,7 @@ export default function Welcome({
                                         />
                                     </div>
                                     <div className="p-8">
-                                        <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl ${isNoPainPal ? 'bg-brand-moss/10 text-brand-moss dark:bg-brand-mint/10 dark:text-brand-mint' : 'bg-gradient-painpal text-white'}`}>
+                                        <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl ${isNoPainPal ? 'bg-gradient-painpal text-white' : 'bg-gradient-pads text-white'}`}>
                                             {isNoPainPal ? <Activity className="h-6 w-6" /> : <Droplets className="h-6 w-6" />}
                                         </div>
                                         <h3 className="mb-4 text-2xl font-bold">{product.name}</h3>
@@ -187,40 +187,40 @@ export default function Welcome({
                                         {/* Flagship Feature Lists */}
                                         {isInfinityPad && (
                                             <ul className="mb-8 grid gap-3 text-sm font-medium sm:grid-cols-2">
-                                                <li className="flex items-center gap-2 text-brand-moss dark:text-brand-mint">
+                                                <li className="flex items-center gap-2 text-brand-pink dark:text-brand-purple">
                                                     <ShieldCheck className="h-4 w-4" />
-                                                    <span className="text-foreground">100% Biodegradable Core</span>
+                                                    <span className="text-foreground">Plant-Based Fibres</span>
                                                 </li>
-                                                <li className="flex items-center gap-2 text-brand-moss dark:text-brand-mint">
+                                                <li className="flex items-center gap-2 text-brand-pink dark:text-brand-purple">
                                                     <ShieldCheck className="h-4 w-4" />
-                                                    <span className="text-foreground">Plastic-Neutral Production</span>
+                                                    <span className="text-foreground">Eco-Friendly Materials</span>
                                                 </li>
-                                                <li className="flex items-center gap-2 text-brand-moss dark:text-brand-mint">
+                                                <li className="flex items-center gap-2 text-brand-pink dark:text-brand-purple">
                                                     <ShieldCheck className="h-4 w-4" />
-                                                    <span className="text-foreground">High Absorbency Fiber</span>
+                                                    <span className="text-foreground">High Absorbency & Comfort</span>
                                                 </li>
-                                                <li className="flex items-center gap-2 text-brand-moss dark:text-brand-mint">
+                                                <li className="flex items-center gap-2 text-brand-pink dark:text-brand-purple">
                                                     <ShieldCheck className="h-4 w-4" />
-                                                    <span className="text-foreground">Reusable for 2+ Years</span>
+                                                    <span className="text-foreground">Washable & Reusable</span>
                                                 </li>
                                             </ul>
                                         )}
 
                                         {isNoPainPal && (
                                             <ul className="mb-8 grid gap-3 text-sm font-medium sm:grid-cols-2">
-                                                <li className="flex items-center gap-2 text-brand-moss dark:text-brand-mint">
+                                                <li className="flex items-center gap-2 text-brand-blue dark:text-brand-sky">
                                                     <Zap className="h-4 w-4" />
                                                     <span className="text-foreground">Instant Pain Relief</span>
                                                 </li>
-                                                <li className="flex items-center gap-2 text-brand-moss dark:text-brand-mint">
+                                                <li className="flex items-center gap-2 text-brand-blue dark:text-brand-sky">
                                                     <Zap className="h-4 w-4" />
                                                     <span className="text-foreground">Drug-Free Technology</span>
                                                 </li>
-                                                <li className="flex items-center gap-2 text-brand-moss dark:text-brand-mint">
+                                                <li className="flex items-center gap-2 text-brand-blue dark:text-brand-sky">
                                                     <Zap className="h-4 w-4" />
                                                     <span className="text-foreground">Reusable & Safe</span>
                                                 </li>
-                                                <li className="flex items-center gap-2 text-brand-moss dark:text-brand-mint">
+                                                <li className="flex items-center gap-2 text-brand-blue dark:text-brand-sky">
                                                     <Zap className="h-4 w-4" />
                                                     <span className="text-foreground">Clinically Effective</span>
                                                 </li>
@@ -238,7 +238,7 @@ export default function Welcome({
 
                                         <div className="mt-8 flex gap-3 relative z-20">
                                             <Button 
-                                                className={`flex-1 rounded-full h-12 font-bold ${isNoPainPal ? 'bg-brand-blue hover:bg-brand-blue/90' : 'bg-brand-pink hover:bg-brand-pink/90 text-white'}`}
+                                                className={`flex-1 rounded-full h-12 font-bold ${isNoPainPal ? 'bg-brand-blue hover:bg-brand-blue/90 text-white' : 'bg-brand-pink hover:bg-brand-pink/90 text-white'}`}
                                                 onClick={() => {
                                                     const variantId = product.variants?.[0]?.id;
                                                     if (variantId) {
@@ -342,7 +342,7 @@ export default function Welcome({
                             <div className="grid grid-cols-2 gap-8">
                                 <div>
                                     <div className="mb-2 text-4xl font-extrabold text-white/90">150K+</div>
-                                    <div className="text-sm font-medium uppercase tracking-wider opacity-60">Plastic Bottles Repurposed</div>
+                                    <div className="text-sm font-medium uppercase tracking-wider opacity-60">Disposable Pads Replaced</div>
                                 </div>
                                 <div>
                                     <div className="mb-2 text-4xl font-extrabold text-white/90">50K+</div>
@@ -363,7 +363,7 @@ export default function Welcome({
                                 <div className="flex h-full flex-col items-center justify-center text-center">
                                     <Globe className="mb-6 h-16 w-16 text-white/90" />
                                     <h3 className="mb-2 text-xl font-bold">Circular Economy in Action</h3>
-                                    <p className="max-w-xs text-sm opacity-70">Transforming agricultural waste and post-consumer plastic into life-changing health products.</p>
+                                    <p className="max-w-xs text-sm opacity-70">Utilizing sustainable plant-based fibres to create life-changing health products.</p>
                                 </div>
                             </div>
                         </div>
@@ -377,11 +377,11 @@ export default function Welcome({
                     <Heart className="mx-auto mb-8 h-12 w-12 text-brand-moss dark:text-brand-mint" />
                     <h2 className="mb-8 text-3xl font-bold sm:text-4xl">Driven by Social Enterprise</h2>
                     <p className="mb-10 text-xl italic leading-relaxed opacity-80">
-                        "A.S. Rajah Infinity Innovations was founded on the belief that health products should be safe, accessible, and environmentally responsible. We aren't just selling products; we're tackling plastic pollution and gender inequality through strategic innovation."
+                        "A.S.RAJAH INFINITY INNOVATIONS LTD was established to respond to these linked problems through a reusable, affordable and sustainable menstrual health solution. We recognise that menstrual hygiene is not only a health issue, but also an education, gender equity, climate and economic empowerment issue."
                     </p>
                     <div className="flex flex-col items-center justify-center gap-4 border-t border-neutral-100 pt-10 dark:border-neutral-800">
-                        <span className="font-bold text-brand-moss dark:text-brand-mint">A.S. Rajah</span>
-                        <span className="text-sm opacity-60">Founder, Infinity Innovations</span>
+                        <span className="font-bold text-brand-moss dark:text-brand-mint">Amina Suleiman Rajah</span>
+                        <span className="text-sm opacity-60">Founder/CEO, A.S.RAJAH INFINITY INNOVATIONS LTD</span>
                     </div>
                 </div>
             </section>

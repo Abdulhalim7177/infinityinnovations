@@ -397,7 +397,7 @@ export function ProductForm({ product, types = [] }: ProductFormProps) {
                                     id="impact_metric_label"
                                     value={data.impact_metric_label}
                                     onChange={(e) => setData('impact_metric_label', e.target.value)}
-                                    placeholder="e.g., Plastic Diverted (kg)"
+                                    placeholder="e.g., Waste Diverted (kg)"
                                 />
                             </div>
                             <div className="space-y-2">
