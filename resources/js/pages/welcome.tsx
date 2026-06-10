@@ -86,8 +86,48 @@ export default function Welcome({
 
     return (
         <div className="min-h-screen bg-white text-[#1b1b18] selection:bg-brand-moss selection:text-white dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
-            <Head title="Sustainable Health Solutions" />
-
+            <Head>
+                <title>Sustainable Health Solutions - Infinity Innovations</title>
+                <meta name="description" content="A.S. Rajah Infinity Innovations pioneers sustainable health solutions in Africa with a focus on menstrual hygiene and pain relief." />
+                <meta name="keywords" content="reusable pads, no pain pal, sustainable health, menstrual hygiene, Africa, Nigeria" />
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@graph": [
+                            {
+                                "@type": "Organization",
+                                "@id": "https://infinityinnovations.com.ng/#organization",
+                                "name": "A.S.RAJAH INFINITY INNOVATIONS LTD",
+                                "url": "https://infinityinnovations.com.ng",
+                                "logo": "https://infinityinnovations.com.ng/images/logo.png",
+                                "founder": {
+                                    "@type": "Person",
+                                    "name": "Amina Suleiman Rajah"
+                                },
+                                "contactPoint": {
+                                    "@type": "ContactPoint",
+                                    "email": "aminasulaymanrajah@gmail.com",
+                                    "contactType": "customer service"
+                                },
+                                "sameAs": [
+                                    "https://facebook.com/infinityinnovations",
+                                    "https://instagram.com/infinityinnovations"
+                                ]
+                            },
+                            {
+                                "@type": "WebSite",
+                                "@id": "https://infinityinnovations.com.ng/#website",
+                                "url": "https://infinityinnovations.com.ng",
+                                "name": "Infinity Innovations",
+                                "description": "Sustainable menstrual health solutions made in Nigeria for Africa.",
+                                "publisher": {
+                                    "@id": "https://infinityinnovations.com.ng/#organization"
+                                }
+                            }
+                        ]
+                    })}
+                </script>
+            </Head>
             <MarketingNavbar />
 
             {/* Hero Section */}

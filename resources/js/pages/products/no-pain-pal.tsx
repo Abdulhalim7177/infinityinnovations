@@ -20,7 +20,37 @@ export default function NoPainPal({ product, reviews = [], averageRating = 0, to
 
     return (
         <div className="min-h-screen bg-white text-neutral-900 dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
-            <Head title={`${product.name} - Instant Pain Relief`} />
+            <Head>
+                <title>{product.name} - Instant Pain Relief</title>
+                <meta name="description" content="No Pain Pal is a small, hand-held device that takes away the pain of injections and cannulation using cold, vibration, and light pressure." />
+                <meta name="keywords" content="No Pain Pal, pain relief, injection pain, cannulation pain, child pain relief, needle phobia" />
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        "@context": "https://schema.org/",
+                        "@type": "Product",
+                        "name": product.name,
+                        "image": product.images?.[0]?.url || "https://infinityinnovations.com.ng/images/no-pain-pal.jpg",
+                        "description": product.short_description,
+                        "brand": {
+                            "@type": "Brand",
+                            "name": "Infinity Innovations"
+                        },
+                        "offers": {
+                            "@type": "Offer",
+                            "url": "https://infinityinnovations.com.ng/products/no-pain-pal",
+                            "priceCurrency": "NGN",
+                            "price": product.price,
+                            "availability": "https://schema.org/InStock",
+                            "itemCondition": "https://schema.org/NewCondition"
+                        },
+                        "aggregateRating": totalReviews > 0 ? {
+                            "@type": "AggregateRating",
+                            "ratingValue": averageRating,
+                            "reviewCount": totalReviews
+                        } : undefined
+                    })}
+                </script>
+            </Head>
             
             <MarketingNavbar />
 
@@ -249,8 +279,26 @@ export default function NoPainPal({ product, reviews = [], averageRating = 0, to
                     <Activity className="absolute -bottom-20 -left-20 h-96 w-96 text-white/10 rotate-12 pointer-events-none" />
                 </div>
 
+                <div className="mt-24 mb-16 rounded-[3rem] bg-brand-blue/10 px-8 py-12 sm:px-16 sm:py-16 text-center dark:bg-brand-sky/10">
+                    <h2 className="mb-4 text-3xl font-bold">Join the No Pain Pal Community!</h2>
+                    <p className="mb-8 text-lg opacity-80 max-w-2xl mx-auto">
+                        Follow us on our official No Pain Pal pages to see live demos, read success stories, and stay updated on pain-free care.
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-4">
+                        <a href="https://instagram.com/your-nopainpal-handle" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-brand-blue shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900 dark:text-brand-sky">
+                            <span className="font-bold">Instagram</span> @nopainpal_placeholder
+                        </a>
+                        <a href="https://facebook.com/your-nopainpal-handle" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-brand-sky shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900 dark:text-brand-sky">
+                            <span className="font-bold">Facebook</span> /nopainpal_placeholder
+                        </a>
+                        <a href="https://tiktok.com/@your-nopainpal-handle" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-neutral-900 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900 dark:text-white">
+                            <span className="font-bold">TikTok</span> @nopainpal_placeholder
+                        </a>
+                    </div>
+                </div>
+
                 {/* Reviews Section */}
-                <div className="mt-24">
+                <div>
                     <ProductReviews
                         productSlug={product.slug}
                         reviews={reviews}

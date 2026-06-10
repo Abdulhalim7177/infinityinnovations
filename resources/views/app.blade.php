@@ -41,6 +41,23 @@
         <x-inertia::head>
             <title head-key="title">{{ config('app.name', 'Infinity Innovations') }}</title>
             <meta head-key="description" name="description" content="A.S. Rajah Infinity Innovations pioneers sustainable health solutions in Africa with a focus on menstrual hygiene and pain relief. Our flagship products include the Infinity Reusable Menstrual Pad made from plant-based fibres, and the No Pain Pal for pain relief in injections." />
+            
+            {{-- Open Graph / Facebook --}}
+            <meta head-key="og:type" property="og:type" content="website" />
+            <meta head-key="og:url" property="og:url" content="{{ url()->current() }}" />
+            <meta head-key="og:title" property="og:title" content="{{ config('app.name', 'Infinity Innovations') }}" />
+            <meta head-key="og:description" property="og:description" content="A.S. Rajah Infinity Innovations pioneers sustainable health solutions in Africa with a focus on menstrual hygiene and pain relief." />
+            <meta head-key="og:image" property="og:image" content="{{ url('/images/og-image.jpg') }}" />
+
+            {{-- Twitter --}}
+            <meta head-key="twitter:card" property="twitter:card" content="summary_large_image" />
+            <meta head-key="twitter:url" property="twitter:url" content="{{ url()->current() }}" />
+            <meta head-key="twitter:title" property="twitter:title" content="{{ config('app.name', 'Infinity Innovations') }}" />
+            <meta head-key="twitter:description" property="twitter:description" content="A.S. Rajah Infinity Innovations pioneers sustainable health solutions in Africa with a focus on menstrual hygiene and pain relief." />
+            <meta head-key="twitter:image" property="twitter:image" content="{{ url('/images/og-image.jpg') }}" />
+
+            {{-- Canonical URL --}}
+            <link head-key="canonical" rel="canonical" href="{{ url()->current() }}" />
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

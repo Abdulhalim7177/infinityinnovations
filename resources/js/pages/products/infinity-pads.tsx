@@ -14,7 +14,37 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
 
     return (
         <div className="min-h-screen bg-white text-neutral-900 dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
-            <Head title={`${product.name} - Sustainable Hygiene`} />
+            <Head>
+                <title>{product.name} - Sustainable Hygiene</title>
+                <meta name="description" content="Infinity Reusable Menstrual Pad is a washable, eco-friendly menstrual pad providing a reliable alternative to disposable pads. Made with bamboo, organic cotton, and hemp." />
+                <meta name="keywords" content="Infinity Pads, reusable pads, eco-friendly menstrual pads, washable pads, sustainable hygiene, menstrual health" />
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        "@context": "https://schema.org/",
+                        "@type": "Product",
+                        "name": product.name,
+                        "image": product.images?.[0]?.url || "https://infinityinnovations.com.ng/images/pads.jpg",
+                        "description": product.short_description,
+                        "brand": {
+                            "@type": "Brand",
+                            "name": "Infinity Innovations"
+                        },
+                        "offers": {
+                            "@type": "Offer",
+                            "url": "https://infinityinnovations.com.ng/products/infinity-pad",
+                            "priceCurrency": "NGN",
+                            "price": product.price,
+                            "availability": "https://schema.org/InStock",
+                            "itemCondition": "https://schema.org/NewCondition"
+                        },
+                        "aggregateRating": totalReviews > 0 ? {
+                            "@type": "AggregateRating",
+                            "ratingValue": averageRating,
+                            "reviewCount": totalReviews
+                        } : undefined
+                    })}
+                </script>
+            </Head>
             
             <MarketingNavbar />
 
@@ -259,8 +289,26 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                     <Droplets className="absolute -bottom-20 -right-20 h-96 w-96 opacity-10 rotate-12 text-white" />
                 </div>
 
+                <div className="mt-24 mb-16 rounded-[3rem] bg-brand-pink/10 px-8 py-12 sm:px-16 sm:py-16 text-center dark:bg-brand-pink/5">
+                    <h2 className="mb-4 text-3xl font-bold">Join the Infinity Community!</h2>
+                    <p className="mb-8 text-lg opacity-80 max-w-2xl mx-auto">
+                        Follow us on our official Infinity Pads pages for the latest updates, hygiene tips, and stories of impact from our community.
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-4">
+                        <a href="https://instagram.com/your-infinity-pads-handle" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-brand-pink shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900">
+                            <span className="font-bold">Instagram</span> @infinitypads_placeholder
+                        </a>
+                        <a href="https://facebook.com/your-infinity-pads-handle" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-brand-blue shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900">
+                            <span className="font-bold">Facebook</span> /infinitypads_placeholder
+                        </a>
+                        <a href="https://tiktok.com/@your-infinity-pads-handle" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-neutral-900 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900 dark:text-white">
+                            <span className="font-bold">TikTok</span> @infinitypads_placeholder
+                        </a>
+                    </div>
+                </div>
+
                 {/* Reviews Section */}
-                <div className="mt-24">
+                <div>
                     <ProductReviews
                         productSlug={product.slug}
                         reviews={reviews}

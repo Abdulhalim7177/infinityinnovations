@@ -78,8 +78,11 @@ export default function AboutPage({ teamMembers, partners, certifications }: Abo
 
     return (
         <div className="min-h-screen bg-white text-[#1b1b18] dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
-            <Head title="About Us - Infinity Innovations" />
-
+            <Head>
+                <title>About Us - Infinity Innovations</title>
+                <meta name="description" content="Learn about A.S. Rajah Infinity Innovations. Discover our mission, vision, and the team driving sustainable health solutions in Africa." />
+                <meta name="keywords" content="about us, A.S. Rajah, Amina Suleiman Rajah, sustainable health, company profile, Nigeria" />
+            </Head>
             <MarketingNavbar />
 
             {/* Hero Section */}

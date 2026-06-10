@@ -1,0 +1,33 @@
+# A.S.RAJAH INFINITY INNOVATIONS LTD
+
+> Sustainable menstrual health solutions made in Nigeria for Africa and global markets.
+
+## Company Overview
+A.S.RAJAH INFINITY INNOVATIONS LTD is a Nigerian social enterprise and health-tech company dedicated to providing eco-friendly, accessible, and high-quality health products. The company focuses on addressing gaps in menstrual hygiene management and procedural pain relief through its two flagship products: Infinity Reusable Menstrual Pad and No Pain Pal.
+
+- **Founder & CEO**: Amina Suleiman Rajah
+- **Core Values**: Innovation, Sustainability, Quality, Women's Empowerment, Social Impact
+- **Location**: Nigeria
+- **Target Markets**: Nigeria, West Africa, wider African markets, and global digital markets.
+
+## Flagship Products
+
+### 1. Infinity Reusable Menstrual Pad
+A washable, reusable, and eco-friendly menstrual pad designed to provide women and girls with a reliable alternative to disposable pads. 
+- **Materials**: Bamboo, organic cotton, hemp, and plant-based fibres.
+- **Benefits**: Eco-friendly, cost-effective (saves money over time), high absorbency, zero-waste production.
+
+### 2. No Pain Pal
+A small, hand-held device that takes away the pain of injections and cannulation.
+- **How it works**: Uses three simple sensations – cold, vibration, and light pressure – to confuse the brain so it barely notices the needle prick.
+- **Target Audience**: Children, adults with needle phobia, parents, and healthcare professionals.
+
+## Tech Stack
+This web application is built with:
+- **Backend**: Laravel (PHP)
+- **Frontend**: React, Inertia.js, Tailwind CSS
+- **Database**: PostgreSQL / MySQL (via Eloquent ORM)
+- **Hosting**: Accessible via web browsers
+
+## Contact Information
+- **Email**: aminasulaymanrajah@gmail.com

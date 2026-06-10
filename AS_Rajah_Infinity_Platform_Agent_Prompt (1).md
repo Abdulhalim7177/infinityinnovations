@@ -586,3 +586,10 @@ Be exhaustive. Do not truncate. Every page, every feature, and every sprint must
 - No AI chatbot (future — Package 3)
 - No cycle/period tracker (future scope)
 - No affiliate/agent management (future scope)
+
+
+
+  • In  resources/js/pages/products/infinity-pads.tsx , you'll see things like  href="https://instagram.com/your-infinity-pads-handle"  and  @infinitypads_placeholder .
+  • In  resources/js/pages/products/no-pain-pal.tsx , you'll see things like  href="https://instagram.com/your-nopainpal-handle"  and  @nopainpal_placeholder .
+
+  Just replace those with your exact URLs and @ handles, and you are good to go!

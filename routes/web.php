@@ -12,6 +12,8 @@ use Laravel\Fortify\Features;
 // Admin Routes (Move to top or near top to ensure priority)
 require __DIR__.'/backoffice.php';
 
+Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
+
 Route::get('/', [StorefrontController::class, 'welcome'])->name('home');
 Route::get('/shop', [StorefrontController::class, 'shop'])->name('shop');
 Route::get('/products/{slug}', [StorefrontController::class, 'product'])->name('products.show');
