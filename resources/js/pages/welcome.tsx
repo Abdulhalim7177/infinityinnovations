@@ -17,7 +17,8 @@ import {
     MessageCircle,
     ArrowUp,
     Instagram,
-    Facebook
+    Facebook,
+    Linkedin
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import MarketingFooter from '@/components/marketing-footer';
@@ -274,6 +275,22 @@ export default function Welcome({
                                             {isNoPainPal && product.images?.length < 2 && (
                                                 <img src="/images/no-pain-pal/logo.png" alt="Logo" className="h-16 w-16 rounded-lg object-contain bg-neutral-50 border border-neutral-200" />
                                             )}
+                                        </div>
+
+                                        {/* Social Links */}
+                                        <div className="mt-4 flex gap-4 relative z-20 pt-4 border-t border-neutral-100 dark:border-neutral-800">
+                                            <a href={isNoPainPal ? 'https://www.instagram.com/nopainpal/' : socialLinks.instagram} target="_blank" rel="noreferrer" className="group p-2.5 rounded-full bg-neutral-50 hover:bg-brand-pink/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-neutral-800 dark:hover:bg-brand-pink/20" title="Follow us on Instagram">
+                                                <Instagram className="h-5 w-5 text-neutral-500 group-hover:text-brand-pink transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                                            </a>
+                                            <a href={socialLinks.tiktok} target="_blank" rel="noreferrer" className="group p-2.5 rounded-full bg-neutral-50 hover:bg-neutral-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-neutral-800 dark:hover:bg-neutral-700" title="Follow us on TikTok">
+                                                <TikTokIcon className="h-5 w-5 text-neutral-500 group-hover:text-neutral-900 dark:group-hover:text-white transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
+                                            </a>
+                                            <a href={socialLinks.facebook} target="_blank" rel="noreferrer" className="group p-2.5 rounded-full bg-neutral-50 hover:bg-[#1877F2]/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-neutral-800 dark:hover:bg-[#1877F2]/20" title="Follow us on Facebook">
+                                                <Facebook className="h-5 w-5 text-neutral-500 group-hover:text-[#1877F2] transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6" />
+                                            </a>
+                                            <a href={socialLinks.linkedin} target="_blank" rel="noreferrer" className="group p-2.5 rounded-full bg-neutral-50 hover:bg-[#0A66C2]/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-neutral-800 dark:hover:bg-[#0A66C2]/20" title="Follow us on LinkedIn">
+                                                <Linkedin className="h-5 w-5 text-neutral-500 group-hover:text-[#0A66C2] transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6" />
+                                            </a>
                                         </div>
 
                                         <div className="mt-8 flex gap-3 relative z-20">

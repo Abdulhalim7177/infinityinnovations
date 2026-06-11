@@ -1,6 +1,6 @@
 import { Link, router } from '@inertiajs/react';
 import AppLogoIcon from '@/components/app-logo-icon';
-import { Facebook, Instagram, Mail, Phone, MapPin, MessageCircle, Send } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin, MessageCircle, Send } from 'lucide-react';
 import { home, shop } from '@/routes';
 import resources from '@/routes/resources';
 import { socialLinks } from '@/lib/whatsapp';
@@ -91,37 +91,46 @@ export default function MarketingFooter() {
                                 href={socialLinks.instagram}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-brand-moss hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-brand-mint dark:hover:text-neutral-900"
+                                className="group flex h-12 w-12 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-all duration-300 hover:-translate-y-2 hover:scale-110 hover:bg-brand-pink hover:text-white hover:shadow-xl dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-brand-pink"
                                 aria-label="Instagram"
                             >
-                                <Instagram className="h-4 w-4" />
+                                <Instagram className="h-5 w-5 transition-transform duration-500 group-hover:scale-125 group-hover:rotate-[15deg]" />
                             </a>
                             <a
                                 href={socialLinks.tiktok}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-brand-moss hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-brand-mint dark:hover:text-neutral-900"
+                                className="group flex h-12 w-12 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-all duration-300 hover:-translate-y-2 hover:scale-110 hover:bg-neutral-900 hover:text-white hover:shadow-xl dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-white dark:hover:text-neutral-900"
                                 aria-label="TikTok"
                             >
-                                <TikTokIcon className="h-4 w-4" />
+                                <TikTokIcon className="h-5 w-5 transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-[15deg]" />
                             </a>
                             <a
                                 href={socialLinks.facebook}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-brand-moss hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-brand-mint dark:hover:text-neutral-900"
+                                className="group flex h-12 w-12 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-all duration-300 hover:-translate-y-2 hover:scale-110 hover:bg-[#1877F2] hover:text-white hover:shadow-xl dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-[#1877F2]"
                                 aria-label="Facebook"
                             >
-                                <Facebook className="h-4 w-4" />
+                                <Facebook className="h-5 w-5 transition-transform duration-500 group-hover:scale-125" />
+                            </a>
+                            <a
+                                href={socialLinks.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group flex h-12 w-12 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-all duration-300 hover:-translate-y-2 hover:scale-110 hover:bg-[#0A66C2] hover:text-white hover:shadow-xl dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-[#0A66C2]"
+                                aria-label="LinkedIn"
+                            >
+                                <Linkedin className="h-5 w-5 transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-[15deg]" />
                             </a>
                             <a
                                 href={socialLinks.whatsapp}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-green-600 hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-green-600"
+                                className="group flex h-12 w-12 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-all duration-300 hover:-translate-y-2 hover:scale-110 hover:bg-green-600 hover:text-white hover:shadow-xl dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-green-600"
                                 aria-label="WhatsApp"
                             >
-                                <MessageCircle className="h-4 w-4" />
+                                <MessageCircle className="h-5 w-5 transition-transform duration-500 group-hover:scale-125 group-hover:rotate-[15deg]" />
                             </a>
                         </div>
                     </div>

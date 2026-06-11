@@ -20,29 +20,8 @@ class PaymentMethod extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
+        'credentials' => 'array',
     ];
-
-    /**
-     * Get or set the payment method credentials.
-     */
-    protected function credentials(): Attribute
-    {
-        return Attribute::make(
-            get: function ($value) {
-                if (!$value) {
-                    return [];
-                }
-
-                try {
-                    $decrypted = decrypt($value);
-                    return is_string($decrypted) ? json_decode($decrypted, true) : $decrypted;
-                } catch (DecryptException $e) {
-                    return [];
-                }
-            },
-            set: fn ($value) => encrypt(is_array($value) ? json_encode($value) : $value),
-        );
-    }
 
     public function orders(): HasMany
     {

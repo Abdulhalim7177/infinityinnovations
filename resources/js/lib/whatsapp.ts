@@ -21,6 +21,7 @@ export const socialLinks = {
     instagram: 'https://instagram.com/infinityinnovations1',
     tiktok: 'https://tiktok.com/@infinityinnovations1',
     facebook: 'https://facebook.com/InfinityInnovations',
+    linkedin: 'https://linkedin.com/company/infinity-innovations',
     whatsapp: getWhatsAppLink(whatsappMessages.general),
     email: {
         founder: 'Founder@infinityinnovations.com.ng',

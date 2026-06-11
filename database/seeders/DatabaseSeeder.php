@@ -30,6 +30,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ProductSeeder::class,
             TeamMemberSeeder::class,
+            BlogSeeder::class,
+            PaymentMethodSeeder::class,
+            SocialImpactCounterSeeder::class,
         ]);
     }
 }

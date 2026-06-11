@@ -1,11 +1,19 @@
 import { Head, Link } from '@inertiajs/react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Droplets, ShieldCheck, Leaf, Globe, Heart, Recycle, X, CheckCircle2 } from 'lucide-react';
+import { Droplets, ShieldCheck, Leaf, Globe, Heart, Recycle, X, CheckCircle2, Instagram, Facebook, Linkedin } from 'lucide-react';
 import { useState } from 'react';
 import MarketingNavbar from '@/components/marketing-navbar';
 import MarketingFooter from '@/components/marketing-footer';
 import ProductReviews from '@/components/product-reviews';
 import { useCart } from '@/hooks/use-cart';
+import { socialLinks } from '@/lib/whatsapp';
+
+// TikTok icon component
+const TikTokIcon = ({ className }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+    </svg>
+);
 
 export default function InfinityPads({ product, reviews = [], averageRating = 0, totalReviews = 0 }: { product: any; reviews?: any[]; averageRating?: number; totalReviews?: number }) {
     const { addToCart } = useCart();
@@ -294,15 +302,30 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                     <p className="mb-8 text-lg opacity-80 max-w-2xl mx-auto">
                         Follow us on our official Infinity Pads pages for the latest updates, hygiene tips, and stories of impact from our community.
                     </p>
-                    <div className="flex flex-wrap justify-center gap-4">
-                        <a href="https://instagram.com/your-infinity-pads-handle" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-brand-pink shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900">
-                            <span className="font-bold">Instagram</span> @infinitypads_placeholder
+                    <div className="flex flex-wrap justify-center gap-8 mt-4">
+                        <a href={socialLinks.instagram} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-full bg-white px-8 py-5 font-bold text-brand-pink shadow-lg transition-all duration-300 hover:-translate-y-3 hover:scale-110 hover:shadow-2xl dark:bg-neutral-900">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-pink/10 transition-transform duration-500 group-hover:rotate-[15deg] group-hover:scale-110">
+                                <Instagram className="h-6 w-6" />
+                            </div>
+                            <span className="text-xl">@infinityinnovations1</span>
                         </a>
-                        <a href="https://facebook.com/your-infinity-pads-handle" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-brand-blue shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900">
-                            <span className="font-bold">Facebook</span> /infinitypads_placeholder
+                        <a href={socialLinks.tiktok} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-full bg-white px-8 py-5 font-bold text-neutral-900 shadow-lg transition-all duration-300 hover:-translate-y-3 hover:scale-110 hover:shadow-2xl dark:bg-neutral-900 dark:text-white">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-100 transition-transform duration-500 group-hover:-rotate-[15deg] group-hover:scale-110 dark:bg-neutral-800">
+                                <TikTokIcon className="h-6 w-6" />
+                            </div>
+                            <span className="text-xl">@infinityinnovations1</span>
                         </a>
-                        <a href="https://tiktok.com/@your-infinity-pads-handle" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-neutral-900 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900 dark:text-white">
-                            <span className="font-bold">TikTok</span> @infinitypads_placeholder
+                        <a href={socialLinks.facebook} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-full bg-white px-8 py-5 font-bold text-[#1877F2] shadow-lg transition-all duration-300 hover:-translate-y-3 hover:scale-110 hover:shadow-2xl dark:bg-neutral-900">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1877F2]/10 transition-transform duration-500 group-hover:scale-125">
+                                <Facebook className="h-6 w-6" />
+                            </div>
+                            <span className="text-xl">Infinity Innovations</span>
+                        </a>
+                        <a href={socialLinks.linkedin} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-full bg-white px-8 py-5 font-bold text-[#0A66C2] shadow-lg transition-all duration-300 hover:-translate-y-3 hover:scale-110 hover:shadow-2xl dark:bg-neutral-900">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0A66C2]/10 transition-transform duration-500 group-hover:rotate-[15deg] group-hover:scale-110">
+                                <Linkedin className="h-6 w-6" />
+                            </div>
+                            <span className="text-xl">Infinity Innovations</span>
                         </a>
                     </div>
                 </div>
