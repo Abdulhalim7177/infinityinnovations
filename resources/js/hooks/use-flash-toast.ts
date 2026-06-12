@@ -1,19 +1,37 @@
 import { router } from '@inertiajs/react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
-import type { FlashToast } from '@/types/ui';
+
+interface FlashProps {
+    success?: string;
+    error?: string;
+    info?: string;
+    warning?: string;
+    [key: string]: any;
+}
 
 export function useFlashToast(): void {
     useEffect(() => {
-        return router.on('flash', (event) => {
-            const flash = (event as CustomEvent).detail?.flash;
-            const data = flash?.toast as FlashToast | undefined;
+        const handleFlash = (flash?: FlashProps) => {
+            if (!flash) return;
+            
+            if (flash.success) toast.success(flash.success);
+            if (flash.error) toast.error(flash.error);
+            if (flash.info) toast.info(flash.info);
+            if (flash.warning) toast.warning(flash.warning);
+        };
 
-            if (!data) {
-                return;
+        // Check initial load
+        if (typeof window !== 'undefined') {
+            const initialPage = router.page;
+            if (initialPage?.props?.flash) {
+                handleFlash(initialPage.props.flash as FlashProps);
             }
+        }
 
-            toast[data.type](data.message);
+        return router.on('success', (event) => {
+            const flash = event.detail.page.props.flash as FlashProps | undefined;
+            handleFlash(flash);
         });
     }, []);
 }

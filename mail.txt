@@ -1,0 +1,5 @@
+From: "Infinity Innovations" <info@infinityinnovations.com.ng>
+To: "Test Recipient" <abdulhalim7177@gmail.com>
+Subject: SMTP Test via Curl
+
+This is a test email to verify that the SMTP connection and credentials are working correctly!

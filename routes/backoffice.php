@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SystemController;
+use App\Http\Controllers\Admin\NewsletterSubscriberController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -58,6 +59,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
         // System Commands
         Route::post('/system/command', [SystemController::class, 'runCommand'])->name('system.command');
+
+        // Newsletter Subscribers
+        Route::resource('newsletter-subscribers', NewsletterSubscriberController::class)->only(['index', 'destroy']);
 
         // Blog Management
         Route::prefix('blog')->group(function () {

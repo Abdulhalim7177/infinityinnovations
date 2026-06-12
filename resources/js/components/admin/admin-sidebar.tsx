@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { LayoutGrid, Package, ShoppingCart, Users, FileText, Settings, BarChart3, MessageSquare, Star } from 'lucide-react';
+import { LayoutGrid, Package, ShoppingCart, Users, FileText, Settings, BarChart3, MessageSquare, Star, Mail } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavFooter } from '@/components/nav-footer';
@@ -41,6 +41,11 @@ const adminNavItems: NavItem[] = [
         title: 'Blog / CMS',
         href: admin.blogPosts.index().url,
         icon: FileText,
+    },
+    {
+        title: 'Newsletter',
+        href: admin.newsletterSubscribers.index().url,
+        icon: Mail,
     },
     {
         title: 'Blog Categories',

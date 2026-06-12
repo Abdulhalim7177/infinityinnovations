@@ -25,15 +25,9 @@ class NewContactMessage extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->subject('New Contact Message: ' . $this->contactMessage->subject_label)
-            ->greeting('New Contact Message Received')
-            ->line('**From:** ' . $this->contactMessage->name)
-            ->line('**Email:** ' . $this->contactMessage->email)
-            ->line('**Phone:** ' . ($this->contactMessage->phone ?? 'Not provided'))
-            ->line('**Subject:** ' . $this->contactMessage->subject_label)
-            ->line('**Message:**')
-            ->line($this->contactMessage->message)
-            ->action('View in Admin', url('/admin/contact-messages/' . $this->contactMessage->id))
-            ->line('Please respond to this message within 24-48 hours.');
+            ->markdown('emails.new_contact_message', [
+                'contactMessage' => $this->contactMessage,
+            ]);
     }
 
     public function toArray(object $notifiable): array

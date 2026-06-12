@@ -25,13 +25,8 @@ class ContactMessageReceived extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->subject('We Received Your Message - A.S. Rajah Infinity Innovations')
-            ->greeting('Hello ' . $this->contactMessage->name . '!')
-            ->line('Thank you for contacting A.S. Rajah Infinity Innovations.')
-            ->line('We have received your message regarding: **' . $this->contactMessage->subject_label . '**')
-            ->line('Our team will review your message and get back to you within 24-48 hours.')
-            ->line('**Your Message:**')
-            ->line($this->contactMessage->message)
-            ->line('If you have any urgent concerns, please call us at +234 809 446 0001 or email info@infinityinnovations.com.ng')
-            ->salutation('Best regards, The Infinity Innovations Team');
+            ->markdown('emails.contact_received', [
+                'contactMessage' => $this->contactMessage,
+            ]);
     }
 }
