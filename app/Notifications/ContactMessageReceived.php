@@ -8,7 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class ContactMessageReceived extends Notification implements ShouldQueue
+class ContactMessageReceived extends Notification
 {
     use Queueable;
 

@@ -26,8 +26,7 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                 <title>{product.name} - Sustainable Hygiene</title>
                 <meta name="description" content="Infinity Reusable Menstrual Pad is a washable, eco-friendly menstrual pad providing a reliable alternative to disposable pads. Made with bamboo, organic cotton, and hemp." />
                 <meta name="keywords" content="Infinity Pads, reusable pads, eco-friendly menstrual pads, washable pads, sustainable hygiene, menstrual health" />
-                <script type="application/ld+json">
-                    {JSON.stringify({
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
                         "@context": "https://schema.org/",
                         "@type": "Product",
                         "name": product.name,
@@ -50,8 +49,7 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                             "ratingValue": averageRating,
                             "reviewCount": totalReviews
                         } : undefined
-                    })}
-                </script>
+                    }) }} />
             </Head>
             
             <MarketingNavbar />

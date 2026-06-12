@@ -91,8 +91,7 @@ export default function Welcome({
                 <title>Sustainable Health Solutions - Infinity Innovations</title>
                 <meta name="description" content="A.S. Rajah Infinity Innovations pioneers sustainable health solutions in Africa with a focus on menstrual hygiene and pain relief." />
                 <meta name="keywords" content="reusable pads, no pain pal, sustainable health, menstrual hygiene, Africa, Nigeria" />
-                <script type="application/ld+json">
-                    {JSON.stringify({
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
                         "@context": "https://schema.org",
                         "@graph": [
                             {
@@ -126,8 +125,7 @@ export default function Welcome({
                                 }
                             }
                         ]
-                    })}
-                </script>
+                    }) }} />
             </Head>
             <MarketingNavbar />
 

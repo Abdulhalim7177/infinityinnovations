@@ -32,8 +32,7 @@ export default function NoPainPal({ product, reviews = [], averageRating = 0, to
                 <title>{product.name} - Instant Pain Relief</title>
                 <meta name="description" content="No Pain Pal is a small, hand-held device that takes away the pain of injections and cannulation using cold, vibration, and light pressure." />
                 <meta name="keywords" content="No Pain Pal, pain relief, injection pain, cannulation pain, child pain relief, needle phobia" />
-                <script type="application/ld+json">
-                    {JSON.stringify({
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
                         "@context": "https://schema.org/",
                         "@type": "Product",
                         "name": product.name,
@@ -56,8 +55,7 @@ export default function NoPainPal({ product, reviews = [], averageRating = 0, to
                             "ratingValue": averageRating,
                             "reviewCount": totalReviews
                         } : undefined
-                    })}
-                </script>
+                    }) }} />
             </Head>
             
             <MarketingNavbar />
