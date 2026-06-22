@@ -88,8 +88,8 @@ export default function Welcome({
     return (
         <div className="min-h-screen bg-white text-[#1b1b18] selection:bg-brand-moss selection:text-white dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
             <Head>
-                <title>Sustainable Health Solutions - Infinity Innovations</title>
-                <meta name="description" content="A.S. Rajah Infinity Innovations pioneers sustainable health solutions in Africa with a focus on menstrual hygiene and pain relief." />
+                <title>Solving Africa's Health Needs - Infinity Innovations</title>
+                <meta name="description" content="A.S. Rajah Infinity Innovations is a social enterprise dedicated to providing solutions to Africa's pressing health needs." />
                 <meta name="keywords" content="reusable pads, no pain pal, sustainable health, menstrual hygiene, Africa, Nigeria" />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -119,7 +119,7 @@ export default function Welcome({
                                 "@id": "https://infinityinnovations.com.ng/#website",
                                 "url": "https://infinityinnovations.com.ng",
                                 "name": "Infinity Innovations",
-                                "description": "Sustainable menstrual health solutions made in Nigeria for Africa.",
+                                "description": "A social enterprise dedicated to providing solutions to Africa's pressing health needs.",
                                 "publisher": {
                                     "@id": "https://infinityinnovations.com.ng/#organization"
                                 }
@@ -151,14 +151,14 @@ export default function Welcome({
                         variants={itemVariants}
                         className="mb-6 text-5xl font-extrabold tracking-tight sm:text-7xl lg:text-8xl"
                     >
-                        Sustainable Health, <br />
-                        <span className="text-brand-moss dark:text-brand-mint">Redefined for Africa.</span>
+                        Solving Africa's <br />
+                        <span className="text-brand-moss dark:text-brand-mint">Pressing Health Needs.</span>
                     </motion.h1>
                     <motion.p 
                         variants={itemVariants}
                         className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed opacity-70 sm:text-xl"
                     >
-                        Sustainable menstrual health solutions made in Nigeria for Africa and global markets.
+                        A social enterprise dedicated to providing solutions to Africa's pressing health needs for the continent and global markets.
                     </motion.p>
                     <motion.div 
                         variants={itemVariants}
@@ -432,7 +432,7 @@ export default function Welcome({
                     <Heart className="mx-auto mb-8 h-12 w-12 text-brand-moss dark:text-brand-mint" />
                     <h2 className="mb-8 text-3xl font-bold sm:text-4xl">Driven by Social Enterprise</h2>
                     <p className="mb-10 text-xl italic leading-relaxed opacity-80">
-                        "A.S.RAJAH INFINITY INNOVATIONS LTD was established to respond to these linked problems through a reusable, affordable and sustainable menstrual health solution. We recognise that menstrual hygiene is not only a health issue, but also an education, gender equity, climate and economic empowerment issue."
+                        "A.S.RAJAH INFINITY INNOVATIONS LTD was established to respond to Africa's pressing health needs through innovative, affordable, and sustainable solutions. We recognise that access to health and wellness is not only a medical issue, but also an education, gender equity, climate, and economic empowerment issue."
                     </p>
                     <div className="flex flex-col items-center justify-center gap-4 border-t border-neutral-100 pt-10 dark:border-neutral-800">
                         <span className="font-bold text-brand-moss dark:text-brand-mint">Amina Suleiman Rajah</span>

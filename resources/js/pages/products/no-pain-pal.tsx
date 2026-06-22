@@ -29,7 +29,7 @@ export default function NoPainPal({ product, reviews = [], averageRating = 0, to
     return (
         <div className="min-h-screen bg-white text-neutral-900 dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
             <Head>
-                <title>{product.name} - Instant Pain Relief</title>
+                <title>{`${product.name} - Instant Pain Relief`}</title>
                 <meta name="description" content="No Pain Pal is a small, hand-held device that takes away the pain of injections and cannulation using cold, vibration, and light pressure." />
                 <meta name="keywords" content="No Pain Pal, pain relief, injection pain, cannulation pain, child pain relief, needle phobia" />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

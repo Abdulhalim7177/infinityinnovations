@@ -23,7 +23,7 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
     return (
         <div className="min-h-screen bg-white text-neutral-900 dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
             <Head>
-                <title>{product.name} - Sustainable Hygiene</title>
+                <title>{`${product.name} - Sustainable Hygiene`}</title>
                 <meta name="description" content="Infinity Reusable Menstrual Pad is a washable, eco-friendly menstrual pad providing a reliable alternative to disposable pads. Made with bamboo, organic cotton, and hemp." />
                 <meta name="keywords" content="Infinity Pads, reusable pads, eco-friendly menstrual pads, washable pads, sustainable hygiene, menstrual health" />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -180,24 +180,7 @@ export default function InfinityPads({ product, reviews = [], averageRating = 0,
                             The company's approach is locally relevant and scalable. By using plant-based fibres and local production skills, A.S.RAJAH INFINITY INNOVATIONS LTD builds a product model that can be adapted to African markets while supporting local livelihoods. The business continues to improve its product through user feedback, material selection, quality control and product development led by its textile and health-focused team.
                         </p>
                     </motion.div>
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="p-8 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800"
-                    >
-                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-pink/10 text-brand-pink dark:bg-brand-purple/20">
-                            <Globe className="h-5 w-5" />
-                        </div>
-                        <h3 className="text-xl font-bold mb-4">Market Opportunity</h3>
-                        <p className="opacity-70 leading-relaxed mb-4">
-                            The market for sustainable menstrual products is growing as women, schools, NGOs, governments and development organisations seek affordable and environmentally responsible menstrual hygiene solutions. Across Nigeria and Africa, there is strong need for products that are affordable, durable and suitable for low- and middle-income communities.
-                        </p>
-                        <p className="opacity-70 leading-relaxed">
-                            Infinity Reusable Menstrual Pad is positioned to serve individual customers, schools, pharmacies, supermarkets, community organisations, NGOs and regional distributors. The product also has export potential because menstrual hygiene challenges are shared across West Africa, East Africa and other emerging markets. Its lightweight nature, long shelf life and suitability for bulk procurement make it attractive for regional distribution and institutional partnerships.
-                        </p>
-                    </motion.div>
+
                 </div>
 
                 {/* FAQ Section */}
