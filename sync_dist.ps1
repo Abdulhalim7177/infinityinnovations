@@ -1,11 +1,11 @@
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 
 Write-Host "Rebuilding frontend assets..."
 npm run build
 
 Write-Host "Cleaning dist_shared directory..."
 # Remove everything except vendor to save time (unless you want to delete vendor too?)
-Get-ChildItem -Path "dist_shared" -Exclude "vendor" | Remove-Item -Recurse -Force
+Get-ChildItem -Path "dist_shared" -Exclude "vendor" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
 Write-Host "Creating necessary directories..."
 New-Item -ItemType Directory -Path "dist_shared\public_html" -Force | Out-Null
